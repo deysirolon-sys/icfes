@@ -1241,11 +1241,24 @@ let dbState = DBC.url && DBC.token ? 'wait' : 'off', dbErr = '', flushing = fals
 const dbOn = () => !!(DBC.url && DBC.token);
 function saveCfg() { try { localStorage.setItem(DBK, JSON.stringify(DBC)); } catch (e) {} }
 function saveOut() { try { localStorage.setItem(OUTK, JSON.stringify(OUT)); } catch (e) {} }
+// Envío a la base: primero por POST; si el navegador lo bloquea, por GET (?q=), que el script v1.1 acepta
 async function api(body, timeout) {
   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), timeout || 30000);
+  const viaGet = async () => {
+    const r = await fetch(DBC.url + (DBC.url.includes('?') ? '&' : '?') + 'q=' + encodeURIComponent(JSON.stringify(body)), { signal: ctl.signal, redirect: 'follow' });
+    return r.json();
+  };
   try {
-    const r = await fetch(DBC.url, { method: 'POST', body: JSON.stringify(body), signal: ctl.signal, redirect: 'follow' });
-    const j = await r.json(); return j;
+    if (DBC.modo === 'get') return await viaGet();
+    try {
+      const r = await fetch(DBC.url, { method: 'POST', body: JSON.stringify(body), signal: ctl.signal, redirect: 'follow' });
+      return await r.json();
+    } catch (e) {
+      if (e && e.name === 'AbortError') throw e;
+      const j = await viaGet();               // si esto funciona, este navegador usará siempre GET
+      if (j && (j.ok || j.codigo)) { DBC.modo = 'get'; saveCfg(); }
+      return j;
+    }
   } finally { clearTimeout(t); }
 }
 const opKey = o => o.accion === 'guardarSimulacro' ? 'S' + o.sim.id : o.accion === 'guardarClave' ? `K${o.simId}|${o.sesion}` : o.accion === 'guardarResultado' ? `R${o.simId}|${o.est.id}|${o.sesion}` : null;
@@ -1259,7 +1272,8 @@ async function flush() {
   if (!dbOn() || flushing) return;
   if (!OUT.length) { if (dbState !== 'err') dbState = 'on'; paintDb(); return; }
   flushing = true; dbState = 'wait'; paintDb();
-  const batch = OUT.slice(0, 30);
+  let batch = OUT.slice(0, DBC.modo === 'get' ? 8 : 30);
+  if (DBC.modo === 'get') { while (batch.length > 1 && encodeURIComponent(JSON.stringify(batch)).length > 6000) batch = batch.slice(0, batch.length - 1); }
   try {
     const r = await api({ accion: 'lote', token: DBC.token, docente: DBC.docente || '', ops: batch });
     if (r.codigo === 'clave') { dbState = 'err'; dbErr = 'La clave de acceso no es correcta. Revísala en la pestaña Base en línea.'; flushing = false; paintDb(); return; }
@@ -1328,10 +1342,15 @@ $('#dbConnect').onclick = async () => {
   if (!token) return msg('#dbMsg', 'Escribe la clave de acceso (está en la pestaña Config de la hoja).', 1);
   msg('#dbMsg', 'Probando la conexión…');
   const was = dbOn(); const old = { ...DBC };
-  DBC = { url, token, docente };
+  DBC = { url, token, docente, modo: old.url === url ? old.modo : undefined };
   let r, fallo = '';
   try { r = await api({ accion: 'ping', token }, 25000); } catch (e) { r = null; fallo = e && e.name === 'AbortError' ? 'tiempo' : (navigator.onLine === false ? 'sin' : 'acceso'); }
   const back = m => { DBC = old; paintDb(); return msg('#dbMsg', m, 1); };
+  if (!r && fallo === 'acceso') {
+    // ¿La base responde a una consulta simple? Entonces falta actualizar el script a la versión 1.1
+    let ping = null; try { ping = await (await fetch(url + '?accion=ping', { redirect: 'follow' })).json(); } catch (e) {}
+    if (ping && ping.ok) return back(`La base responde (versión ${ping.version || '1.0'}), pero este navegador bloquea el envío de datos. Pega el Codigo.gs nuevo (versión 1.1) en Apps Script, guarda y ve a Implementar › Administrar implementaciones › lápiz › Versión: Nueva versión › Implementar. Luego pulsa Conectar otra vez.`);
+  }
   if (!r) return back(fallo === 'sin' ? 'Este equipo no tiene internet.' : fallo === 'tiempo' ? 'Google tardó demasiado en responder. Intenta de nuevo.' :
     'Google no dejó entrar a la base. En Apps Script ve a Implementar › Administrar implementaciones › lápiz (editar) y en "Quién tiene acceso" elige "Cualquier persona" (no "con cuenta de Google"). Luego Implementar.');
   if (!r.ok) return back('La base respondió con un error: ' + (r.error || 'desconocido') + (/null|getSheetByName|getActive/.test(r.error || '') ? ' · El script debe estar dentro de la hoja (Extensiones › Apps Script desde la hoja).' : ''));

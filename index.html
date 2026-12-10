@@ -14855,6 +14855,8 @@ document.addEventListener('click', function(e) {
 <script>
 // ══════ PROGRESO DEL ESTUDIANTE EN LA BASE DEL COLEGIO ══════
 (function () {
+  async function dbFetch(url,body){try{return await(await fetch(url,{method:'POST',body:JSON.stringify(body)})).json()}catch(e){return await(await fetch(url+(url.includes('?')?'&':'?')+'q='+encodeURIComponent(JSON.stringify(body)))).json()}}
+
   const SK = 'icfes.estudiante.v1';
   const url = () => { if (window.ICFES_DB_URL) return window.ICFES_DB_URL; try { return JSON.parse(localStorage.getItem('icfes.db.v1') || '{}').url || ''; } catch (e) { return ''; } };
   const ld = () => { try { return JSON.parse(localStorage.getItem(SK) || '{}'); } catch (e) { return {}; } };
@@ -14882,7 +14884,7 @@ document.addEventListener('click', function(e) {
     if (!force && st.t && Date.now() - st.t < 30000) { clearTimeout(t); t = setTimeout(() => send(true), 30000); return; }
     sending = true;
     try {
-      const r = await (await fetch(u, { method: 'POST', body: JSON.stringify({ accion: 'progreso', documento: st.doc, datos: resumen() }) })).json();
+      const r = await dbFetch(u, { accion: 'progreso', documento: st.doc, datos: resumen() });
       const s2 = ld(); if (r.ok) { s2.t = Date.now(); s2.err = ''; } else { s2.err = r.error || 'Error'; if (r.codigo === 'noLista') s2.doc = ''; }
       sv(s2);
     } catch (e) { /* sin internet: se intenta en el próximo cambio */ }
@@ -14912,7 +14914,7 @@ document.addEventListener('click', function(e) {
     if (doc.length < 5) { m.textContent = 'Escribe tu número de documento completo.'; return; }
     m.textContent = 'Buscando…';
     try {
-      const r = await (await fetch(url(), { method: 'POST', body: JSON.stringify({ accion: 'progreso', documento: doc, soloVerificar: true }) })).json();
+      const r = await dbFetch(url(), { accion: 'progreso', documento: doc, soloVerificar: true });
       if (!r.ok) { m.textContent = r.error || 'No se pudo.'; return; }
       sv({ doc, nombre: r.nombre, curso: r.curso }); await send(true); paint();
     } catch (e) { m.textContent = 'No hay conexión con el colegio. Intenta más tarde.'; }

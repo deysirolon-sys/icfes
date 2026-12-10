@@ -288,10 +288,11 @@ function done(added,skipped){if(!added){msg('No encontré simulacros en esos arc
  sel=sims.length-1;msg(`Se cargaron ${added} simulacro${added>1?'s':''}.`+(skipped.length?` Hojas omitidas por no tener resultados: ${skipped.join(', ')}.`:''));renderAll();$('#repBand').scrollIntoView({behavior:'smooth'})}
 function msg(t,err){const m=$('#msg');m.textContent=t;m.className=err?'err':''}
 // ---------- base de datos en línea (Google Sheets) ----------
+async function dbFetch(url,body){try{return await(await fetch(url,{method:'POST',body:JSON.stringify(body)})).json()}catch(e){return await(await fetch(url+(url.includes('?')?'&':'?')+'q='+encodeURIComponent(JSON.stringify(body)))).json()}}
 async function loadFromDb(){let cfg={};try{cfg=JSON.parse(localStorage.getItem('icfes.db.v1')||'{}')}catch(e){}
  if(!cfg.url||!cfg.token){msg('Este dispositivo no está conectado a la base. Conéctalo en el Lector de hojas, pestaña "Base en línea", y vuelve aquí.',1);return}
  msg('Cargando simulacros desde la base en línea…');
- let r;try{r=await(await fetch(cfg.url,{method:'POST',body:JSON.stringify({accion:'puntajes',token:cfg.token})})).json()}catch(e){msg('No hubo respuesta de la base. Revisa tu conexión a internet.',1);return}
+ let r;try{r=await dbFetch(cfg.url,{accion:'puntajes',token:cfg.token})}catch(e){msg('No hubo respuesta de la base. Revisa tu conexión a internet.',1);return}
  if(!r.ok){msg(r.codigo==='clave'?'La clave de acceso guardada no es correcta. Revísala en el Lector de hojas.':'La base respondió con un error: '+(r.error||''),1);return}
  sims=sims.filter(x=>!x.demo&&!x.fromDb);
  const hdr=['Nombre del estudiante','Sede','Grado','Lectura Crítica','Matemáticas','Sociales y Ciudadanas','Ciencias Naturales','Inglés'];

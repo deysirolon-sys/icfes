@@ -10,7 +10,7 @@
  *  4. En la hoja, pestaña "Config", está la clave de acceso para los docentes.
  */
 
-const VERSION = '1.0';
+const VERSION = '1.1';
 const HOJAS = {
   Estudiantes: ['id', 'nombre', 'documento', 'curso', 'sede', 'actualizado'],
   Simulacros: ['id', 'nombre', 'fecha', 'orden_sesion1', 'orden_sesion2', 'actualizado'],
@@ -56,6 +56,7 @@ function cambiarClave() {
   SpreadsheetApp.getUi().alert('Nueva clave de acceso:\n\n' + c + '\n\nCada docente debe escribirla de nuevo en el lector.');
 }
 function nuevaClave_() { const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 10; i++) s += a[Math.floor(Math.random() * a.length)]; return s.slice(0, 5) + '-' + s.slice(5); }
+function claveOk_(t) { const c = clave_(); return !!t && !!c && String(t).trim().toUpperCase() === c.toUpperCase(); }
 function clave_() { const c = SpreadsheetApp.getActive().getSheetByName('Config'); return c ? String(c.getRange('B1').getValue()).trim() : ''; }
 function hoja_(nombre) {
   const ss = SpreadsheetApp.getActive(); let sh = ss.getSheetByName(nombre);
@@ -146,6 +147,8 @@ function actualizarPuntajes() {
 
 // ── API web ──────────────────────────────────────────
 function doGet(e) {
+  // Segunda vía: algunos navegadores bloquean el envío por POST; el lector manda la misma solicitud en ?q=
+  if (e && e.parameter && e.parameter.q) return doPost({ postData: { contents: e.parameter.q } });
   const a = e && e.parameter && e.parameter.accion;
   if (a === 'ping') return json_({ ok: true, version: VERSION, hoja: SpreadsheetApp.getActive().getName() });
   return json_({ ok: true, mensaje: 'Base de datos ICFES Saber 11 activa. Versión ' + VERSION });
@@ -167,8 +170,8 @@ function atender_(req) {
   const acc = req.accion;
   // Única acción sin clave: un estudiante guarda su propio progreso con su documento
   if (acc === 'progreso') return progreso_(req);
-  if (acc === 'ping') return { ok: true, version: VERSION, hoja: SpreadsheetApp.getActive().getName(), claveOk: !!req.token && req.token === clave_() };
-  if (!req.token || String(req.token).trim() !== clave_()) return { ok: false, error: 'Clave de acceso incorrecta', codigo: 'clave' };
+  if (acc === 'ping') return { ok: true, version: VERSION, hoja: SpreadsheetApp.getActive().getName(), claveOk: claveOk_(req.token) };
+  if (!claveOk_(req.token)) return { ok: false, error: 'Clave de acceso incorrecta', codigo: 'clave' };
   if (acc === 'leerTodo') return {
     ok: true, hora: ahora_(),
     estudiantes: leer_('Estudiantes').map(limpio_), simulacros: leer_('Simulacros').map(limpio_),
