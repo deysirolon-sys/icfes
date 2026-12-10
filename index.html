@@ -901,6 +901,78 @@ body{background:var(--ground)!important}
 @media(min-width:761px){.h-area .bd{display:flex;flex-direction:column;gap:10px;flex:1}}
 @media (prefers-reduced-motion:reduce){.h-track i{transition:none}}
 
+
+/* ══════ TÉCNICAS DE ESTUDIO ══════ */
+.tec{font-family:'Outfit',sans-serif;color:var(--brand-ink);max-width:1000px;margin:0 auto}
+.tec-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;margin-bottom:14px;position:sticky;top:-1px;background:var(--bg1);z-index:2}
+.tec-tabs::-webkit-scrollbar{display:none}
+.tec-tabs button{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--border2);background:#fff;color:var(--brand-ink);font:600 14.5px 'Outfit',sans-serif;cursor:pointer}
+.tec-tabs button[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.tec-lead{margin:0 0 14px;font-size:15.5px;line-height:1.5;color:var(--text2)}
+.tec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.tec-card{background:var(--ground);border-radius:20px;padding:4px 16px;border:1px solid var(--border)}
+.tec-card[open]{background:#fff;box-shadow:0 2px 0 var(--soft);padding-bottom:16px}
+.tec-card summary{list-style:none;display:flex;gap:12px;align-items:center;min-height:56px;cursor:pointer}
+.tec-card summary::-webkit-details-marker{display:none}
+.tec-card summary::after{content:"+";margin-left:auto;font:600 22px var(--font-title);color:var(--brand)}
+.tec-card[open] summary::after{content:"–"}
+.tec-card summary b{display:block;font:600 17px var(--font-title)}
+.tec-card summary small{font-size:13px;color:var(--text3)}
+.tec-n{width:36px;height:36px;border-radius:12px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font:700 16px var(--font-title);flex:none}
+.tec-card p{margin:4px 0 8px;font-size:15px;line-height:1.5;color:var(--text2)}
+.tec-ol,.tec-ul{margin:0 0 10px;padding-left:20px;font-size:15px;line-height:1.55}
+.tec-ol li,.tec-ul li{margin-bottom:5px}
+.tec-btn{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--brand);color:#fff;font:700 14.5px 'Outfit',sans-serif;cursor:pointer}
+.tec-btn.ghost{background:var(--soft);color:var(--brand-ink)}
+.tec-btn.big{min-width:150px;min-height:50px;font-size:16px;background:var(--accent);color:#141414}
+.tec-row{display:flex;flex-wrap:wrap;gap:8px}
+.tec-row.c{justify-content:center}
+.tec-warn{margin-top:16px;background:#FFF4F7;border:1px solid #F6C9D8;border-radius:20px;padding:16px 18px}
+.tec-warn b{font:600 17px var(--font-title);display:block;margin-bottom:6px;color:var(--pop)}
+.tec-warn p{margin:0;font-size:14px;color:var(--text2)}
+.tec-steps{list-style:none;counter-reset:s;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tec-steps li{counter-increment:s;background:#fff;border:1px solid var(--border);border-radius:18px;padding:14px 16px 14px 58px;position:relative;font-size:15px;line-height:1.45}
+.tec-steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:32px;height:32px;border-radius:11px;background:var(--accent);color:#141414;display:flex;align-items:center;justify-content:center;font:700 15px var(--font-title)}
+.tec-steps b{display:block;font:600 16.5px var(--font-title);margin-bottom:3px}
+.tec-steps span{color:var(--text2)}
+.tec-areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.tec-area{background:#fff;border:1px solid var(--border);border-top:6px solid var(--c);border-radius:20px;padding:14px 18px}
+.tec-area h3{margin:0 0 8px;font:600 19px var(--font-title);color:var(--brand-ink)}
+.tec-plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px;align-items:start}
+.tec-pomo{background:var(--brand);color:#fff;border-radius:24px;padding:20px;text-align:center}
+.tec-pomo[data-mode="pausa"]{background:var(--en)}
+.tec-pomo h3,.tec-week h3{margin:0 0 12px;font:600 20px var(--font-title)}
+.tec-seg{display:inline-flex;background:rgba(255,255,255,.16);border-radius:999px;padding:4px;gap:4px;flex-wrap:wrap;justify-content:center}
+.tec-seg button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:#fff;font:600 14px 'Outfit',sans-serif;cursor:pointer}
+.tec-seg button[aria-pressed="true"]{background:#fff;color:var(--brand-ink)}
+.tec-clock{font:700 clamp(56px,12vw,84px)/1 var(--font-title);margin:16px 0 4px;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.tec-mode{font-size:15px;opacity:.9;margin-bottom:14px}
+.tec-pomo .tec-btn.ghost{background:rgba(255,255,255,.18);color:#fff}
+.tec-alert{min-height:1.2em;margin:12px 0 0;font-weight:700}
+.tec-pomo .tec-small{color:rgba(255,255,255,.9)}
+.tec-small{font-size:13.5px;line-height:1.45;color:var(--text3);margin:8px 0 0}
+.tec-week{background:#fff;border:1px solid var(--border);border-radius:24px;padding:20px}
+.tec-days{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.tec-days li{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--ground);border-left:5px solid var(--c);font-size:14.5px;line-height:1.4}
+.tec-days b{flex:none;width:78px;font-weight:700}
+.tec-days strong{display:block;color:var(--brand-ink)}
+.tec-days span{color:var(--text2)}
+/* Inicio: franja de técnicas */
+.h-tec{margin-top:28px;background:var(--soft);border-radius:26px;padding:22px}
+.h-tec-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.h-tec-grid button{background:#fff;border:0;border-radius:18px;padding:16px;text-align:left;cursor:pointer;font-family:'Outfit',sans-serif;color:var(--brand-ink);min-height:44px}
+.h-tec-grid b{display:block;font:600 17px var(--font-title);margin-bottom:3px}
+.h-tec-grid small{font-size:13.5px;color:var(--text2);line-height:1.35}
+@media(max-width:1000px){.h-tec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .tec-grid,.tec-steps,.tec-plan{grid-template-columns:minmax(0,1fr)}
+  .bottomnav{grid-template-columns:repeat(5,minmax(0,1fr));padding:6px}
+  .bottomnav button{font-size:11.5px}
+  .h-tec{padding:18px}
+  .h-tec-grid{gap:10px}
+  .h-tec-grid button{padding:14px}
+}
+
 </style>
 </head>
 <body>
@@ -943,6 +1015,7 @@ body{background:var(--ground)!important}
     <button class="tab-btn" data-nav="areas" onclick="homeNav('areas')">Áreas</button>
     <button class="tab-btn" data-nav="sim" onclick="homeNav('sim')">Simulacros</button>
     <button class="tab-btn" data-nav="prog" onclick="homeNav('prog')">Progreso</button>
+    <button class="tab-btn" data-nav="tec" onclick="homeNav('tec')">Técnicas</button>
     <a class="tab-btn" href="https://drive.google.com/drive/folders/1SYUtjHsSB9DkiBGedX-c7iKHvFoRd7XO?usp=drive_link" target="_blank" rel="noopener" style="text-decoration:none">Material</a>
     <a class="tab-btn" href="informes.html" style="text-decoration:none">Informes docentes</a>
   </div>
@@ -995,6 +1068,16 @@ body{background:var(--ground)!important}
     <section class="h-sec" id="h-areas-sec" aria-labelledby="h-areas-t">
       <div class="h-sec-h"><h2 id="h-areas-t">Tus áreas</h2><span class="h-note">Toca un área para estudiar</span></div>
       <div class="h-areas" id="h-areas"><!-- lo llena homeRender() --></div>
+    </section>
+
+    <section class="h-tec" aria-labelledby="h-tec-t">
+      <div class="h-sec-h" style="margin:0"><h2 id="h-tec-t" style="margin:0;font-family:var(--font-title);font-weight:600;font-size:22px">Aprende a estudiar mejor</h2></div>
+      <div class="h-tec-grid">
+        <button type="button" onclick="openTecnicas('estudiar')"><b>Cómo estudiar</b><small>8 técnicas que sí funcionan</small></button>
+        <button type="button" onclick="openTecnicas('examen')"><b>En el examen</b><small>Estrategias para responder</small></button>
+        <button type="button" onclick="openTecnicas('area')"><b>Por área</b><small>Claves de cada prueba</small></button>
+        <button type="button" onclick="openTecnicas('plan')"><b>Mi plan</b><small>Temporizador y semana sugerida</small></button>
+      </div>
     </section>
 
     <section class="h-sim" aria-labelledby="h-sim-t">
@@ -14505,18 +14588,20 @@ document.addEventListener('click', function(e) {
     else if (id === 'areas') homeScrollAreas();
     else if (id === 'sim') { navClose(); homeSimPicker(); }
     else if (id === 'prog') { navClose(); homeProgress(); }
+    else if (id === 'tec') { navClose(); openTecnicas('estudiar'); }
     setNav(id);
   };
   const I = {
     home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
     areas: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
     sim: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',
-    prog: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'
+    prog: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    tec: '<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/>'
   };
   const ico = k => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${I[k]}</svg>`;
   const bn = document.createElement('nav');
   bn.className = 'bottomnav'; bn.setAttribute('aria-label', 'Menú principal');
-  bn.innerHTML = [['home', 'Inicio'], ['areas', 'Áreas'], ['sim', 'Simulacros'], ['prog', 'Progreso']]
+  bn.innerHTML = [['home', 'Inicio'], ['areas', 'Áreas'], ['sim', 'Simulacros'], ['tec', 'Técnicas'], ['prog', 'Progreso']]
     .map(([k, t]) => `<button type="button" data-nav="${k}" onclick="homeNav('${k}')">${ico(k)}<span>${t}</span></button>`).join('');
   document.body.appendChild(bn);
   // Al cerrar el panel, el menú vuelve a "Inicio"
@@ -14525,6 +14610,238 @@ document.addEventListener('click', function(e) {
 
   function boot() { updateScoreDisplay(); updateAllProgress(); render(); setNav('home'); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(boot, 0)); else boot();
+})();
+</script>
+<script>
+// ══════ TÉCNICAS DE ESTUDIO Y ESTRATEGIAS ══════
+(function () {
+  const TABS = [
+    { id: 'estudiar', t: 'Cómo estudiar' },
+    { id: 'examen', t: 'En el examen' },
+    { id: 'area', t: 'Por área' },
+    { id: 'dia', t: 'Día del examen' },
+    { id: 'plan', t: 'Mi plan' }
+  ];
+
+  const TECNICAS = [
+    { n: 'Ponte a prueba', s: 'Práctica de recuperación',
+      d: 'Tu memoria se fortalece cuando intentas recordar, no cuando relees. Responder preguntas es estudiar.',
+      p: ['Lee un tema una sola vez.', 'Cierra el material y responde las preguntas del tema.', 'Revisa la explicación de las que fallaste.'],
+      b: ['Hacer un simulacro corto', "homeQuickSim()"] },
+    { n: 'Repasa en días separados', s: 'Repaso espaciado',
+      d: 'Repasar un poco varias veces rinde más que mucho en un solo día. El olvido es normal; volver a recordar lo fija.',
+      p: ['Estudia un tema hoy.', 'Vuelve a él al día siguiente, a los 3 días y a la semana.', 'En cada repaso, primero intenta recordar y luego revisa.'],
+      b: ['Ver mi plan semanal', "openTecnicas('plan')"] },
+    { n: 'Mezcla temas', s: 'Práctica intercalada',
+      d: 'En el ICFES las preguntas no vienen agrupadas por tema. Practicar mezclado te enseña a reconocer qué tipo de problema tienes enfrente.',
+      p: ['Después de estudiar varios temas, practícalos revueltos.', 'Antes de resolver, di qué tema es y qué herramienta usarías.', 'Los simulacros de la plataforma ya mezclan temas.'],
+      b: ['Elegir un simulacro', "homeSimPicker()"] },
+    { n: 'Pregúntate por qué', s: 'Autoexplicación',
+      d: 'Saber la respuesta no basta: entender por qué las otras opciones están mal es lo que sirve en la siguiente pregunta.',
+      p: ['Al responder, di en voz baja por qué elegiste esa opción.', 'Explica por qué descartaste cada una de las demás.', 'Compara con la explicación de la plataforma.'] },
+    { n: 'Explícalo como a un amigo', s: 'Método Feynman',
+      d: 'Si puedes explicar un tema con palabras sencillas, lo entiendes. Si te trabas, ahí está lo que te falta.',
+      p: ['Escoge un concepto (por ejemplo, densidad o la tutela).', 'Explícalo en voz alta o por escrito como si fuera para alguien de grado 7.', 'Donde te trabes, vuelve al tema y simplifica.'] },
+    { n: 'Bloques de 25 minutos', s: 'Técnica Pomodoro',
+      d: 'Estudiar con un tiempo fijo y sin celular ayuda a concentrarse y a empezar aunque no tengas ganas.',
+      p: ['Pon el temporizador en 25 minutos y deja el celular lejos.', 'Trabaja en una sola cosa hasta que suene.', 'Descansa 5 minutos. Cada 4 bloques, un descanso largo.'],
+      b: ['Abrir el temporizador', "openTecnicas('plan')"] },
+    { n: 'Cuaderno de errores', s: 'Aprender de lo que fallas',
+      d: 'Tus errores te dicen exactamente qué estudiar. Anotarlos evita repetirlos el día del examen.',
+      p: ['Cada vez que falles, anota el tema y la idea clave que te faltó.', 'Escribe una frase con la forma correcta de pensarlo.', 'Antes de cada simulacro, relee el cuaderno.'],
+      b: ['Simulacro en modo examen', "homeSimPicker()"] },
+    { n: 'Resume en una hoja', s: 'Notas Cornell',
+      d: 'Dividir la hoja te obliga a resumir y te deja preguntas listas para repasar.',
+      p: ['Divide la hoja: columna izquierda angosta, derecha ancha y una franja abajo.', 'A la derecha, tus notas. A la izquierda, preguntas sobre ellas.', 'Abajo, un resumen de 2 o 3 líneas. Para repasar, tapa la derecha y responde.'] }
+  ];
+  const POCO = ['Releer el mismo texto muchas veces', 'Subrayar casi todo', 'Estudiar toda la noche antes del examen', 'Estudiar con el celular al lado', 'Ver videos sin hacer preguntas después'];
+
+  const EXAMEN = [
+    ['Lee primero qué te preguntan', 'Antes del texto o la gráfica, mira el enunciado. Así sabes qué buscar mientras lees.'],
+    ['Lee todas las opciones', 'No marques la primera que suene bien: a veces hay otra más completa o más precisa.'],
+    ['Descarta y tacha', 'En el cuadernillo, tacha las opciones que seguro no son. Elegir entre dos es más fácil que entre cuatro.'],
+    ['Ojo con las palabras absolutas', '"Siempre", "nunca", "todos" o "únicamente" vuelven falsa una frase con un solo caso que no cumpla. No siempre son incorrectas, pero revísalas dos veces.'],
+    ['Cierta no es lo mismo que correcta', 'Una opción puede decir algo verdadero y aun así no responder lo que te preguntan.'],
+    ['Da dos vueltas', 'Primera vuelta: responde lo que sabes y marca las dudosas. Segunda vuelta: regresa a las marcadas con el tiempo que te sobró.'],
+    ['No dejes preguntas en blanco', 'Una pregunta vacía nunca suma. Si no sabes, descarta lo que puedas y elige la más probable.'],
+    ['Cuida tu ritmo', 'Son unas 254 preguntas en dos sesiones de 4 horas y media: en promedio, poco más de 2 minutos por pregunta. Mira la hora cada 20 preguntas.'],
+    ['Pasa las respuestas con cuidado', 'Si marcas primero en el cuadernillo, pásalas a la hoja por bloques y revisa que el número de la pregunta coincida. Rellena bien cada óvalo.']
+  ];
+
+  const AREAS = [
+    { s: 'lc', nm: 'Lectura Crítica', tips: [
+      'Identifica qué tipo de texto es y para qué lo escribió el autor: informar, convencer, narrar.',
+      'Separa lo que el texto dice de lo que tú opinas. La respuesta sale del texto.',
+      'Fíjate en los conectores ("sin embargo", "por lo tanto", "en cambio"): cambian el sentido.',
+      'En las preguntas de evaluar, ubica la tesis y pregúntate si la evidencia la sostiene.',
+      'En infografías y tablas, relaciona título, datos y fuente antes de responder.'] },
+    { s: 'mat', nm: 'Matemáticas', tips: [
+      'Lee qué te piden antes de calcular: muchas preguntas no requieren hacer toda la cuenta.',
+      'Usa la hoja de operaciones y escribe los datos con sus unidades.',
+      'Estima: un cálculo aproximado basta para descartar opciones imposibles.',
+      'En gráficas, revisa ejes, escala y unidades antes de leer valores.',
+      'En las de argumentar, la opción correcta es verdadera y además explica la afirmación.'] },
+    { s: 'cs', nm: 'Sociales y Ciudadanas', tips: [
+      'Casi todo es análisis de situaciones, no memoria. Pregúntate quiénes participan, qué quiere cada uno y qué consecuencias hay.',
+      'Distingue hechos de opiniones y reconoce desde qué perspectiva habla cada actor.',
+      'Repasa derechos fundamentales y mecanismos como la tutela y el derecho de petición.',
+      'Piensa en varias dimensiones a la vez: económica, política, ambiental y cultural.',
+      'Desconfía de las opciones que culpan a un solo actor de un problema complejo.'] },
+    { s: 'cn', nm: 'Ciencias Naturales', tips: [
+      'Indagación es la competencia con más peso: en un experimento, identifica qué se cambia, qué se mide y qué se deja igual.',
+      'Lee las gráficas de resultados antes de mirar las opciones y describe la tendencia con tus palabras.',
+      'Para explicar un fenómeno, relaciónalo con un modelo: partículas, fuerzas, energía, célula.',
+      'Revisa unidades y órdenes de magnitud: muchas opciones se descartan por eso.',
+      'Una conclusión válida solo dice lo que los datos permiten afirmar, nada más.'] },
+    { s: 'en', nm: 'Inglés', tips: [
+      'No necesitas entender cada palabra: busca la idea general y las palabras clave.',
+      'Las primeras partes (vocabulario, avisos, diálogos) son rápidas; guarda tiempo para los textos largos.',
+      'En los textos con espacios, lee la oración completa antes de elegir la palabra.',
+      'Aprovecha los cognados (information, important), pero ojo con los falsos: actually = en realidad.',
+      'Practica todos los días un poco de vocabulario de la sección de Inglés.'] }
+  ];
+
+  const ANTES = [
+    'Consulta tu citación en icfes.gov.co: ahí están el lugar, la hora y el salón.',
+    'Planea la ruta con tiempo y llega temprano.',
+    'Ten listo tu documento de identidad original. Sin documento válido no puedes presentar el examen.',
+    'Lleva lápiz de mina No. 2, borrador de nata y tajalápiz. No se pueden prestar ni intercambiar en el salón.',
+    'Duerme bien la noche anterior: no es momento de estudiar hasta tarde.',
+    'Desayuna y lleva agua y algo de comer para el descanso, si está permitido en tu sitio.'];
+  const DURANTE = [
+    'El celular y cualquier aparato electrónico están prohibidos durante la prueba: usarlos puede anular tu examen.',
+    'Recibes cuadernillo, hoja de respuestas y hoja de operaciones. Úsala para tus cálculos.',
+    'El cuestionario socioeconómico no afecta tu resultado; respóndelo con tranquilidad.',
+    'Cada cierto número de preguntas, verifica que vas marcando en la fila correcta de la hoja.'];
+  const NERVIOS = [
+    'Respira: inhala en 4 tiempos, sostén 4 y exhala en 6. Repite tres veces.',
+    'Si una pregunta te bloquea, márcala y sigue. Es una entre más de doscientas.',
+    'Cambia "me va a ir mal" por "voy pregunta por pregunta".',
+    'Estar algo nervioso es normal: es tu cuerpo preparándose.'];
+
+  const SEMANA = [
+    ['Lunes', 'lc', 'Lectura Crítica', 'Un tema nuevo + repaso del tema del lunes pasado'],
+    ['Martes', 'mat', 'Matemáticas', 'Un tema nuevo + 5 preguntas de lo visto el sábado'],
+    ['Miércoles', 'cn', 'Ciencias Naturales', 'Un tema nuevo + repaso de tu cuaderno de errores'],
+    ['Jueves', 'cs', 'Sociales y Ciudadanas', 'Un tema nuevo + repaso del lunes (3 días después)'],
+    ['Viernes', 'en', 'Inglés', 'Un bloque de vocabulario + una de las 7 partes'],
+    ['Sábado', 'brand', 'Simulacro mezclado', 'Simulacro corto de un área distinta cada semana + anotar errores'],
+    ['Domingo', 'muted', 'Descanso', 'Si quieres, solo relee tu cuaderno de errores']];
+
+  // ── Temporizador Pomodoro ───────────────────────────
+  const PKEY = 'icfes.pomodoro.v1';
+  const P = { mode: 'foco', left: 25 * 60, run: false, iv: null };
+  const LEN = { foco: 25 * 60, pausa: 5 * 60 };
+  const today = () => new Date().toISOString().slice(0, 10);
+  function pCount() { try { const d = JSON.parse(localStorage.getItem(PKEY) || '{}'); return d.day === today() ? d.n : 0; } catch (e) { return 0; } }
+  function pAdd() { try { localStorage.setItem(PKEY, JSON.stringify({ day: today(), n: pCount() + 1 })); } catch (e) {} }
+  const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  function pPaint() {
+    const t = document.getElementById('pomo-t'); if (!t) return;
+    t.textContent = fmt(P.left);
+    const m = document.getElementById('pomo-m'); if (m) m.textContent = P.mode === 'foco' ? 'Tiempo de estudio' : 'Descanso';
+    const g = document.getElementById('pomo-go'); if (g) g.textContent = P.run ? 'Pausar' : (P.left < LEN[P.mode] ? 'Seguir' : 'Empezar');
+    const c = document.getElementById('pomo-c'); if (c) c.textContent = pCount();
+    const box = document.getElementById('pomo'); if (box) box.dataset.mode = P.mode;
+    document.querySelectorAll('[data-pomo-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pomoMode === P.mode));
+  }
+  function pBeep() {
+    try { const a = new (window.AudioContext || window.webkitAudioContext)(); [0, .35, .7].forEach(t => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.2, a.currentTime + t); o.start(a.currentTime + t); o.stop(a.currentTime + t + .2); }); } catch (e) {}
+    try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {}
+  }
+  function pTick() {
+    P.left--;
+    if (P.left <= 0) {
+      clearInterval(P.iv); P.run = false; pBeep();
+      if (P.mode === 'foco') { pAdd(); P.mode = 'pausa'; } else P.mode = 'foco';
+      P.left = LEN[P.mode];
+      const a = document.getElementById('pomo-a'); if (a) a.textContent = P.mode === 'pausa' ? '¡Bloque terminado! Toma 5 minutos de descanso.' : 'Se acabó el descanso. ¿Otro bloque?';
+    }
+    pPaint();
+  }
+  function pomo(act) {
+    if (act === 'go') { if (P.run) { clearInterval(P.iv); P.run = false; } else { P.run = true; P.iv = setInterval(pTick, 1000); const a = document.getElementById('pomo-a'); if (a) a.textContent = ''; } }
+    else if (act === 'reset') { clearInterval(P.iv); P.run = false; P.left = LEN[P.mode]; }
+    else if (act === 'foco' || act === 'pausa') { clearInterval(P.iv); P.run = false; P.mode = act; P.left = LEN[act]; }
+    pPaint();
+  }
+
+  // ── Contenido de cada pestaña ───────────────────────
+  const list = a => `<ul class="tec-ul">${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  function body(id) {
+    if (id === 'estudiar') return `
+      <p class="tec-lead">Estas técnicas tienen respaldo en la investigación sobre el aprendizaje. Toca una para ver cómo aplicarla.</p>
+      <div class="tec-grid">${TECNICAS.map((t, i) => `<details class="tec-card"${i === 0 ? ' open' : ''}>
+        <summary><span class="tec-n">${i + 1}</span><span><b>${t.n}</b><small>${t.s}</small></span></summary>
+        <p>${t.d}</p><ol class="tec-ol">${t.p.map(x => `<li>${x}</li>`).join('')}</ol>
+        ${t.b ? `<button type="button" class="tec-btn" onclick="${t.b[1]}">${t.b[0]}</button>` : ''}</details>`).join('')}</div>
+      <div class="tec-warn"><b>Parece útil, pero rinde poco</b>${list(POCO)}<p>No están prohibidas: solo funcionan mucho mejor si después te pones a prueba.</p></div>`;
+    if (id === 'examen') return `
+      <p class="tec-lead">Estrategias que sirven en cualquier prueba del ICFES. Practícalas en los simulacros para que el día del examen te salgan solas.</p>
+      <ol class="tec-steps">${EXAMEN.map(([h, p]) => `<li><b>${h}</b><span>${p}</span></li>`).join('')}</ol>
+      <button type="button" class="tec-btn" onclick="homeSimPicker()">Practicar en un simulacro</button>`;
+    if (id === 'area') return `
+      <p class="tec-lead">Cada prueba pide algo distinto. Estas son las claves de cada una.</p>
+      <div class="tec-areas">${AREAS.map(a => `<section class="tec-area" style="--c:var(--${a.s})"><h3>${a.nm}</h3>${list(a.tips)}
+        <div class="tec-row"><button type="button" class="tec-btn ghost" onclick="goSubject('${a.s}')">Estudiar temas</button><button type="button" class="tec-btn ghost" onclick="navOpenExam('${a.s}')">Simulacro</button></div></section>`).join('')}</div>`;
+    if (id === 'dia') return `
+      <p class="tec-lead">Lo práctico para llegar tranquilo. Revisa siempre las indicaciones de tu citación, porque pueden cambiar.</p>
+      <div class="tec-areas">
+        <section class="tec-area" style="--c:var(--brand)"><h3>Antes</h3>${list(ANTES)}</section>
+        <section class="tec-area" style="--c:var(--pop)"><h3>Durante</h3>${list(DURANTE)}</section>
+        <section class="tec-area" style="--c:var(--en)"><h3>Si te pones nervioso</h3>${list(NERVIOS)}</section>
+      </div>`;
+    if (id === 'plan') return `
+      <div class="tec-plan">
+        <section id="pomo" class="tec-pomo" data-mode="foco" aria-labelledby="pomo-h">
+          <h3 id="pomo-h">Temporizador de estudio</h3>
+          <div class="tec-seg" role="group" aria-label="Tipo de bloque">
+            <button type="button" data-pomo="foco" data-pomo-mode="foco">Estudio · 25 min</button>
+            <button type="button" data-pomo="pausa" data-pomo-mode="pausa">Descanso · 5 min</button>
+          </div>
+          <div class="tec-clock" id="pomo-t" role="timer" aria-live="off">25:00</div>
+          <div class="tec-mode" id="pomo-m">Tiempo de estudio</div>
+          <div class="tec-row c"><button type="button" class="tec-btn big" id="pomo-go" data-pomo="go">Empezar</button><button type="button" class="tec-btn ghost" data-pomo="reset">Reiniciar</button></div>
+          <p class="tec-alert" id="pomo-a" role="status"></p>
+          <p class="tec-small">Bloques terminados hoy: <b id="pomo-c">0</b>. Deja el celular lejos mientras corre el tiempo (o úsalo solo para esta página).</p>
+        </section>
+        <section class="tec-week" aria-labelledby="sem-h">
+          <h3 id="sem-h">Semana sugerida · unos 45 minutos al día</h3>
+          <p class="tec-small">Cada día: un bloque de 25 minutos con un tema nuevo y otro corto de repaso de días anteriores. Ajústalo a tu horario.</p>
+          <ul class="tec-days">${SEMANA.map(([d, s, a, p]) => `<li style="--c:${s === 'brand' ? 'var(--brand)' : s === 'muted' ? 'var(--text3)' : 'var(--' + s + ')'}"><b>${d}</b><span><strong>${a}</strong>${p}</span></li>`).join('')}</ul>
+          <p class="tec-small">Repaso espaciado: lo que estudias hoy, repásalo mañana, en 3 días y en una semana.</p>
+        </section>
+      </div>`;
+    return '';
+  }
+  function html(tab) {
+    return `<div class="tec" data-tab="${tab}">
+      <div class="tec-tabs" role="tablist" aria-label="Secciones">${TABS.map(t => `<button type="button" role="tab" data-tec-tab="${t.id}" aria-selected="${t.id === tab}">${t.t}</button>`).join('')}</div>
+      <div class="tec-body" role="tabpanel">${body(tab)}</div></div>`;
+  }
+
+  window.openTecnicas = function (tab) {
+    tab = tab || 'estudiar';
+    const box = document.querySelector('#nav-content .tec');
+    if (box && document.getElementById('nav-overlay').classList.contains('open')) { swap(box, tab); return; }
+    navOpen('💡 Técnicas y estrategias', 'Aprende a estudiar mejor', html(tab));
+    pPaint();
+  };
+  function swap(box, tab) {
+    box.dataset.tab = tab;
+    box.querySelectorAll('[data-tec-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tecTab === tab));
+    box.querySelector('.tec-body').innerHTML = body(tab);
+    const nc = document.getElementById('nav-content'); if (nc) nc.scrollTop = 0;
+    // Mantener la pestaña elegida si se vuelve atrás en el historial
+    try { if (NAV.stack[NAV.current]) NAV.stack[NAV.current].html = html(tab); } catch (e) {}
+    pPaint();
+  }
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-tec-tab]'); if (t) { const box = t.closest('.tec'); if (box) swap(box, t.dataset.tecTab); return; }
+    const p = e.target.closest('[data-pomo]'); if (p) pomo(p.dataset.pomo);
+  });
+  const nc = document.getElementById('nav-content');
+  if (nc) new MutationObserver(() => { if (document.getElementById('pomo')) pPaint(); }).observe(nc, { childList: true });
 })();
 </script>
 </body>
