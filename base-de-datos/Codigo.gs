@@ -35,6 +35,7 @@ function configurar() {
   const ss = SpreadsheetApp.getActive();
   Object.keys(HOJAS).forEach(n => hoja_(n));
   let cfg = ss.getSheetByName('Config');
+  if (cfg && !String(cfg.getRange('B1').getValue()).trim()) cfg.getRange('B1').setValue(nuevaClave_());
   if (!cfg) {
     cfg = ss.insertSheet('Config');
     cfg.getRange('A1:B4').setValues([
@@ -73,7 +74,9 @@ function hoja_(nombre) {
 function leer_(nombre) {
   const sh = hoja_(nombre), n = sh.getLastRow(); if (n < 2) return [];
   const h = HOJAS[nombre], v = sh.getRange(2, 1, n - 1, h.length).getValues();
-  return v.map((r, i) => { const o = { _fila: i + 2 }; h.forEach((k, j) => o[k] = r[j] === null || r[j] === undefined ? '' : String(r[j])); return o; });
+  return v.map((r, i) => { const o = { _fila: i + 2 }; h.forEach((k, j) => o[k] = r[j] === null || r[j] === undefined ? '' : String(r[j]).trim()); return o; })
+    .filter(o => h.some(k => o[k] !== ''))
+    .map(o => { if (nombre === 'Estudiantes' && !o.id) o.id = o.documento ? String(o.documento).replace(/\D/g, '') : 'F' + o._fila; return o; }); // filas escritas a mano
 }
 // Inserta o actualiza filas según las columnas clave
 function upsert_(nombre, filas, claves) {
