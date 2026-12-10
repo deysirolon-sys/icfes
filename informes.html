@@ -57,6 +57,7 @@ input,select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border
     <label>Sede<input id="fSede" placeholder="Ej.: Sede Cundinamarca"></label>
     <label>Grado<input id="fGrado" placeholder="Ej.: 11.°"></label>
     <label>Docente responsable<input id="fDoc" placeholder="Nombre de quien firma"></label>
+    <label style="grid-column:1/-1">Enlace del código QR en las fichas<input id="fQr" type="url" value="https://deysirolon-sys.github.io/icfes/"></label>
    </div>
   </div>
   <div class="drop" id="drop">
@@ -172,15 +173,20 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .firma{display:flex;gap:40px;flex-wrap:wrap;margin-top:30px;font-size:13px;color:var(--mute)}
 .firma span{border-top:1px solid var(--ink2);padding-top:4px;min-width:220px}
 .spark{height:44px;width:160px;display:block;margin-left:auto}
+.qr{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);margin-top:16px;max-width:340px}
+.qr-img svg{width:96px;height:96px;display:block}.qr strong{display:block;font-size:14px;color:var(--navy)}.qr span{display:block;font-size:12.5px;line-height:1.35;color:var(--ink2)}.qr .qr-url{color:var(--mute);margin-top:4px;overflow-wrap:anywhere}
+
 @media print{
- @page{size:letter;margin:14mm}
+ @page{size:letter;margin:12mm}
  :root{--bg:#fff;--card:#fff}#rep{border:0;padding:0;margin:0}
  header,#simsBand,.bar,.fichasTools,#tip,.noprint{display:none!important}
  .band{padding:0}#repBand{display:block!important}
  .fi{border:0;border-top:6px solid var(--navy);border-radius:0;box-shadow:none;margin:0;break-after:page;padding:8px 0 0;font-size:11pt;line-height:1.38}
  .fi h2{font-size:21pt!important}.fi h3{font-size:12.5pt}.fi-g b{font-size:42pt}.fi-top{margin:10px 0 10px}
  .fi .ab{gap:5px;margin-top:6px}.fi .ab-t{height:15px}.fi .note{margin:2px 0}.fi ul{margin-top:3px}.fi li{margin-bottom:2px}
- .fi-cols{margin-top:10px;gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.fi-cols p{margin:4px 0}.msgbox{margin-top:10px;padding:8px 12px}.firma{margin-top:30px}.spark{height:34px}
+ .fi-cols{margin-top:10px;gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.fi-cols p{margin:4px 0}.msgbox{margin-top:10px;padding:8px 12px}.firma{margin-top:24px}.spark{height:34px}
+ .fi{height:252mm;overflow:hidden;display:flex;flex-direction:column}.firma{margin-top:auto!important;padding-top:20px;flex-wrap:nowrap;gap:24px}.firma span{flex:1;min-width:0}.qr{grid-template-columns:84px minmax(0,1fr);padding:8px;margin-top:10px}.qr-img svg{width:84px;height:84px}.fi .ab-r,.fi .axis{grid-template-columns:11.5em minmax(0,1fr) 3em}
+
  .grid2,.recs article,.ind div,table tr{break-inside:avoid}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
@@ -188,6 +194,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 <div id="tip" role="tooltip"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -374,7 +381,9 @@ function renderEvol(){if(sims.length<2)return head('Evolución entre simulacros'
 function sparkline(v){const p=v.map((x,i)=>x==null?null:[i,x]).filter(Boolean);if(p.length<2)return '';
  const mn=Math.min(...p.map(q=>q[1]))-10,mx=Math.max(...p.map(q=>q[1]))+10,X=i=>6+i*(148/(v.length-1)),Y=x=>40-(x-mn)/(mx-mn)*36;
  return `<svg class="spark" viewBox="0 0 160 44" aria-hidden="true"><polyline fill="none" stroke="var(--n3)" stroke-width="2" points="${p.map(q=>X(q[0])+','+Y(q[1])).join(' ')}"/>${p.map(q=>`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="3.5" fill="var(--n3)"/>`).join('')}</svg>`}
-function ficha(s,hist){const h=H(),b=band(s.g);
+function qrSvg(){const u=$('#fQr').value.trim();if(!u||!window.qrcode)return '';
+ try{const q=qrcode(0,'M');q.addData(u);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return ''}}
+function ficha(s,hist,qr){const h=H(),b=band(s.g);
  const rel=AREAS.filter(a=>s.sc[a.k]!=null).map(a=>({a,v:s.sc[a.k],rel:s.sc[a.k]-a.cut[1]})).sort((x,y)=>y.rel-x.rel);
  const best=rel[0],weak=rel.slice(-2).reverse().filter(w=>w!==best);
  const prevG=hist.length>1?hist.at(-2):null;
@@ -384,15 +393,16 @@ function ficha(s,hist){const h=H(),b=band(s.g);
  <h3>Resultados por prueba</h3><p class="note">La línea punteada marca la entrada al nivel 3 (A2 en Inglés), la meta para cada prueba.</p>
  ${areaBars(a=>s.sc[a.k],1)}
  <div class="small mute" style="margin-top:8px">${AREAS.filter(a=>s.sc[a.k]!=null).map(a=>`${a.s}: ${lvName(a,lvl(a,s.sc[a.k]))}`).join(' · ')}</div>
- <div class="fi-cols"><div><h3>Tu fortaleza</h3><p>${best?`<strong>${best.a.n}</strong>, con ${fmt(best.v,0)} puntos (${lvName(best.a,lvl(best.a,best.v))}). Sigue practicándola: también te ayuda en las demás pruebas.`:'Sin datos suficientes.'}</p></div>
- <div><h3>Tus prioridades</h3>${weak.map(w=>`<p style="margin:0"><strong>${w.a.n}</strong> · ${fmt(w.v,0)} puntos (${lvName(w.a,lvl(w.a,w.v))})</p><ul>${STRAT[w.a.k][lvl(w.a,w.v)<=1?0:1].map(t=>`<li>${t}</li>`).join('')}</ul>`).join('')}</div></div>
+ <div class="fi-cols"><div><h3>Tu fortaleza</h3><p>${best?`<strong>${best.a.n}</strong>, con ${fmt(best.v,0)} puntos (${lvName(best.a,lvl(best.a,best.v))}). Sigue practicándola: también te ayuda en las demás pruebas.`:'Sin datos suficientes.'}</p>
  <div class="msgbox">${s.first?esc(s.first)+': ':''}${MSG[b]||''}</div>
+ ${qr?`<div class="qr"><div class="qr-img">${qr}</div><div><strong>Estudia tus prioridades</strong><span>Escanea el código para entrar al material ICFES de la plataforma.</span><span class="qr-url">${esc($('#fQr').value.trim().replace(/^https?:\/\//,''))}</span></div></div>`:''}</div>
+ <div><h3>Tus prioridades</h3>${weak.map(w=>`<p style="margin:0"><strong>${w.a.n}</strong> · ${fmt(w.v,0)} puntos (${lvName(w.a,lvl(w.a,w.v))})</p><ul>${STRAT[w.a.k][lvl(w.a,w.v)<=1?0:1].map(t=>`<li>${t}</li>`).join('')}</ul>`).join('')}</div></div>
  <div class="firma"><span>${h.doc||'Docente responsable'}</span><span>Firma del estudiante</span><span>Firma del acudiente</span></div></article>`}
 function renderFichas(){const st=compute(sims[sel]).sort((a,b)=>a.name.localeCompare(b.name,'es'));
  const hist=s=>sims.slice(0,sel+1).map(x=>{const f=compute(x).find(y=>y.key===s.key);return f?f.g:null});
  const list=filtro?st.filter(s=>norm(s.name).includes(norm(filtro))):st;
  return `<div class="fichasTools"><label>Buscar estudiante<input id="q" value="${esc(filtro)}" placeholder="Escribe un nombre"></label><span class="small mute">${list.length} de ${st.length} fichas. Al imprimir, cada ficha sale en una hoja.</span></div>`+
- (list.length?list.map(s=>ficha(s,hist(s))).join(''):'<p class="note">No hay estudiantes con ese nombre.</p>')}
+ (list.length?(qr=>list.map(s=>ficha(s,hist(s),qr)).join(''))(qrSvg()):'<p class="note">No hay estudiantes con ese nombre.</p>')}
 function renderRep(){if(!sims.length)return;const el=$('#rep');
  el.innerHTML=tab==='general'?renderGeneral():tab==='evol'?renderEvol():renderFichas();
  document.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
@@ -407,7 +417,7 @@ $('#file').onchange=e=>{if(e.target.files.length)readFiles(e.target.files);e.tar
 const drop=$('#drop');['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
 ['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
 drop.addEventListener('drop',e=>{if(e.dataTransfer.files.length)readFiles(e.dataTransfer.files)});
-['#fInst','#fSede','#fGrado','#fDoc'].forEach(id=>{const el=$(id);try{const v=JSON.parse(localStorage.getItem('icfesInformes.v1')||'{}')[id];if(v!=null)el.value=v}catch(e){}
+['#fInst','#fSede','#fGrado','#fDoc','#fQr'].forEach(id=>{const el=$(id);try{const v=JSON.parse(localStorage.getItem('icfesInformes.v1')||'{}')[id];if(v!=null)el.value=v}catch(e){}
  el.addEventListener('input',()=>{try{const o=JSON.parse(localStorage.getItem('icfesInformes.v1')||'{}');o[id]=el.value;localStorage.setItem('icfesInformes.v1',JSON.stringify(o))}catch(e){}renderRep()})});
 const tip=$('#tip');
 document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(!t){tip.style.opacity=0;return}
