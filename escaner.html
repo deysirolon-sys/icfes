@@ -1323,15 +1323,19 @@ function paintDb() {
 $('#dbPill').onclick = () => showTab('base');
 function fillDbForm() { $('#dbUrl').value = DBC.url || ''; $('#dbTok').value = DBC.token || ''; $('#dbDoc').value = DBC.docente || ''; }
 $('#dbConnect').onclick = async () => {
-  const url = $('#dbUrl').value.trim(), token = $('#dbTok').value.trim().toUpperCase(), docente = $('#dbDoc').value.trim();
+  const url = $('#dbUrl').value.trim(), token = $('#dbTok').value.trim(), docente = $('#dbDoc').value.trim();
   if (!/^https:\/\/script\.google(usercontent)?\.com\/.+\/exec$/.test(url) && !/^http:\/\/localhost/.test(url)) return msg('#dbMsg', 'La dirección debe ser la URL de la aplicación web y terminar en /exec.', 1);
   if (!token) return msg('#dbMsg', 'Escribe la clave de acceso (está en la pestaña Config de la hoja).', 1);
   msg('#dbMsg', 'Probando la conexión…');
   const was = dbOn(); const old = { ...DBC };
   DBC = { url, token, docente };
-  let r; try { r = await api({ accion: 'ping', token }, 20000); } catch (e) { r = null; }
-  if (!r || !r.ok) { DBC = old; return msg('#dbMsg', 'No pude conectar. Revisa la dirección y que la implementación diga "Cualquier persona".', 1); }
-  if (!r.claveOk) { DBC = old; return msg('#dbMsg', 'La base respondió, pero la clave de acceso no es correcta.', 1); }
+  let r, fallo = '';
+  try { r = await api({ accion: 'ping', token }, 25000); } catch (e) { r = null; fallo = e && e.name === 'AbortError' ? 'tiempo' : (navigator.onLine === false ? 'sin' : 'acceso'); }
+  const back = m => { DBC = old; paintDb(); return msg('#dbMsg', m, 1); };
+  if (!r) return back(fallo === 'sin' ? 'Este equipo no tiene internet.' : fallo === 'tiempo' ? 'Google tardó demasiado en responder. Intenta de nuevo.' :
+    'Google no dejó entrar a la base. En Apps Script ve a Implementar › Administrar implementaciones › lápiz (editar) y en "Quién tiene acceso" elige "Cualquier persona" (no "con cuenta de Google"). Luego Implementar.');
+  if (!r.ok) return back('La base respondió con un error: ' + (r.error || 'desconocido') + (/null|getSheetByName|getActive/.test(r.error || '') ? ' · El script debe estar dentro de la hoja (Extensiones › Apps Script desde la hoja).' : ''));
+  if (!r.claveOk) return back('La base respondió, pero la clave de acceso no coincide con la celda B1 de la pestaña Config. Revisa mayúsculas, guiones y espacios.');
   saveCfg(); msg('#dbMsg', `Conectado a "${r.hoja}".`);
   const hasLocal = DATA.lista.length || DATA.sims.some(s => Object.keys(s.res).length || s.keys[1] || s.keys[2]);
   if (!was && hasLocal && confirm('Este celular tiene datos guardados (lista, claves o resultados). ¿Quieres subirlos a la base en línea? Si eliges Cancelar, este celular mostrará solo lo que hay en la base.')) pushAll();
