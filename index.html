@@ -946,7 +946,7 @@ body{font-family:'Outfit',sans-serif;background:#f0f4f8;color:#1a2233;min-height
       <div class="subject-card en" onclick="goSubject('en')">
         <div class="sc-header">
           <div class="sc-icon">🇬🇧</div>
-          <div><div class="sc-title">English</div><div class="sc-sub">Vocabulary · Grammar · Reading · Listening</div></div>
+          <div><div class="sc-title">English</div><div class="sc-sub">Las 7 partes · Vocabulary · Grammar · Reading</div></div>
         </div>
         <div class="sc-topics">
           <span class="sc-topic-tag">Verb Tenses</span><span class="sc-topic-tag">Modals</span><span class="sc-topic-tag">Conditionals</span><span class="sc-topic-tag">Phrasal Verbs</span><span class="sc-topic-tag">+12 más</span>
@@ -1192,7 +1192,7 @@ body{font-family:'Outfit',sans-serif;background:#f0f4f8;color:#1a2233;min-height
   <div class="screen" id="screen-en">
     <div class="subject-header en">
       <div class="sh-icon">🇬🇧</div>
-      <div class="sh-text"><h2>English for ICFES</h2><p>Vocabulary · Grammar · Reading · Listening</p></div>
+      <div class="sh-text"><h2>English for ICFES</h2><p>Las 7 partes · Vocabulary · Grammar · Reading</p></div>
       <div class="sh-score"><div class="val" id="en-pts" style="color:var(--en)">0</div><div class="lbl">points</div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:.6rem 1rem;margin-bottom:1.1rem">
@@ -1211,20 +1211,20 @@ body{font-family:'Outfit',sans-serif;background:#f0f4f8;color:#1a2233;min-height
       <div style="flex:1;min-width:70px;background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:.6rem .9rem"><div style="font-size:10px;color:var(--text3);margin-bottom:4px;font-weight:600;text-transform:uppercase">Vocabulary</div><div style="height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-bottom:3px"><div id="pb-en-voc" style="height:100%;background:var(--en);border-radius:3px;width:0%;transition:width .5s"></div></div><div style="font-size:11px;font-weight:700;color:var(--en);font-family:'Space Mono',monospace" id="pv-en-voc">0%</div></div>
       <div style="flex:1;min-width:70px;background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:.6rem .9rem"><div style="font-size:10px;color:var(--text3);margin-bottom:4px;font-weight:600;text-transform:uppercase">Grammar</div><div style="height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-bottom:3px"><div id="pb-en-gram" style="height:100%;background:var(--en);border-radius:3px;width:0%;transition:width .5s"></div></div><div style="font-size:11px;font-weight:700;color:var(--en);font-family:'Space Mono',monospace" id="pv-en-gram">0%</div></div>
       <div style="flex:1;min-width:70px;background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:.6rem .9rem"><div style="font-size:10px;color:var(--text3);margin-bottom:4px;font-weight:600;text-transform:uppercase">Reading</div><div style="height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-bottom:3px"><div id="pb-en-read" style="height:100%;background:var(--en);border-radius:3px;width:0%;transition:width .5s"></div></div><div style="font-size:11px;font-weight:700;color:var(--en);font-family:'Space Mono',monospace" id="pv-en-read">0%</div></div>
-      <div style="flex:1;min-width:70px;background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:.6rem .9rem"><div style="font-size:10px;color:var(--text3);margin-bottom:4px;font-weight:600;text-transform:uppercase">Listening</div><div style="height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-bottom:3px"><div id="pb-en-list" style="height:100%;background:var(--en);border-radius:3px;width:0%;transition:width .5s"></div></div><div style="font-size:11px;font-weight:700;color:var(--en);font-family:'Space Mono',monospace" id="pv-en-list">0%</div></div>
+      <div style="flex:1;min-width:70px;background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:.6rem .9rem"><div style="font-size:10px;color:var(--text3);margin-bottom:4px;font-weight:600;text-transform:uppercase">7 partes</div><div style="height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-bottom:3px"><div id="pb-en-partes" style="height:100%;background:var(--en);border-radius:3px;width:0%;transition:width .5s"></div></div><div style="font-size:11px;font-weight:700;color:var(--en);font-family:'Space Mono',monospace" id="pv-en-partes">0%</div></div>
     </div>
     <div class="sub-nav">
       <button class="sub-tab act-en" onclick="showSubsec('en','voc')">📚 Vocabulary</button>
       <button class="sub-tab" onclick="showSubsec('en','gram')">⚙️ Grammar</button>
       <button class="sub-tab" onclick="showSubsec('en','read')">📖 Reading</button>
-      <button class="sub-tab" onclick="showSubsec('en','list')">🎧 Listening</button>
+      <button class="sub-tab" onclick="showSubsec('en','partes')">🧭 Las 7 partes</button>
       <button class="sub-tab" onclick="showSubsec('en','vocicfes')">🔤 Vocab ICFES</button>
       <button class="sub-tab" onclick="showSubsec('en','exam')">📝 Mock Exam</button>
     </div>
     <div class="subsection active" id="ss-en-voc"><div id="topics-en-voc"></div><div id="lesson-en-voc" class="hidden"></div></div>
     <div class="subsection" id="ss-en-gram"><div id="topics-en-gram"></div><div id="lesson-en-gram" class="hidden"></div></div>
     <div class="subsection" id="ss-en-read"><div id="topics-en-read"></div><div id="lesson-en-read" class="hidden"></div></div>
-    <div class="subsection" id="ss-en-list"><div id="topics-en-list"></div><div id="lesson-en-list" class="hidden"></div></div>
+    <div class="subsection" id="ss-en-partes"><div id="topics-en-partes"></div><div id="lesson-en-partes" class="hidden"></div></div>
     <div class="subsection" id="ss-en-vocicfes"><div id="en-vocicfes-content"></div></div>
     <div class="subsection" id="ss-en-exam"></div>
   </div>
@@ -5912,6 +5912,458 @@ const DB = {
   ]
  },
  "en": {
+  "partes": {
+   "parte1": {
+    "tagClass": "badge-en",
+    "tag": "Prueba de Inglés",
+    "title": "Parte 1: Descripciones y Palabras",
+    "def": "Se leen descripciones cortas en inglés y se elige, de una lista de palabras (A a H), la que corresponde a cada una. Mide vocabulario de la vida diaria: lugares, profesiones, objetos, animales. En el examen son <strong>10 preguntas</strong> (partes 1.A y 1.B).",
+    "points": [
+     "Lee la descripción completa antes de mirar la lista de palabras",
+     "Identifica la categoría: ¿describe un lugar, una persona, un objeto o un animal?",
+     "Cada palabra se usa una sola vez y sobran palabras: tacha las que ya usaste",
+     "Busca pistas en la descripción: \"you can buy…\" apunta a una tienda; \"a person who…\", a una profesión",
+     "Cuidado con los falsos amigos: library es biblioteca, no librería (bookshop)"
+    ],
+    "strategies": [
+     {
+      "type": "tip",
+      "icon": "💡",
+      "text": "<strong>Primero las fáciles:</strong> responde las descripciones que entiendes de inmediato; así quedan menos palabras para las difíciles."
+     },
+     {
+      "type": "warn",
+      "icon": "⚠️",
+      "text": "<strong>La opción del ejemplo ya está usada:</strong> en el examen, una de las palabras aparece en el ejemplo y no se vuelve a usar."
+     }
+    ],
+    "quiz": [
+     {
+      "q": "Which word matches this description?\n\"A person who takes care of people's teeth.\"",
+      "opts": [
+       "dentist",
+       "nurse",
+       "pilot",
+       "farmer"
+      ],
+      "ans": 0,
+      "exp": "Teeth significa dientes. La persona que cuida los dientes es el dentist (odontólogo). Nurse es enfermera, pilot es piloto y farmer es campesino o granjero."
+     },
+     {
+      "q": "Which word matches this description?\n\"You use this to keep the rain off you.\"",
+      "opts": [
+       "umbrella",
+       "wallet",
+       "pillow",
+       "ladder"
+      ],
+      "ans": 0,
+      "exp": "Keep the rain off you: protegerte de la lluvia. Es el umbrella (paraguas). Wallet es billetera, pillow es almohada y ladder es escalera de mano."
+     },
+     {
+      "q": "Which word matches this description?\n\"A place where you can borrow books for free.\"",
+      "opts": [
+       "bookshop",
+       "museum",
+       "stadium",
+       "library"
+      ],
+      "ans": 3,
+      "exp": "Borrow significa pedir prestado. El lugar donde se prestan libros gratis es la library (biblioteca). La bookshop es la librería, donde se compran."
+     },
+     {
+      "q": "Which word matches this description?\n\"An animal that lives in the sea and has eight arms.\"",
+      "opts": [
+       "shark",
+       "whale",
+       "turtle",
+       "octopus"
+      ],
+      "ans": 3,
+      "exp": "Eight arms: ocho brazos. Es el octopus (pulpo). Shark es tiburón, turtle es tortuga y whale es ballena."
+     }
+    ]
+   },
+   "parte2": {
+    "tagClass": "badge-en",
+    "tag": "Prueba de Inglés",
+    "title": "Parte 2: ¿Dónde Ves Este Aviso?",
+    "def": "Se muestran avisos o letreros cortos y se pregunta dónde se podrían ver. Hay tres opciones (A, B, C). En el examen son <strong>5 preguntas</strong>.",
+    "points": [
+     "Encuentra la palabra clave del aviso: QUIET, PLATFORM, CHECK-IN, SEATBELT",
+     "Piensa quién necesita leer ese aviso y en qué lugar estaría",
+     "Palabras frecuentes: exit, entrance, closed, staff only, keep off the grass, out of order, no parking",
+     "Las tres opciones son lugares: descarta los que no tienen relación con la palabra clave"
+    ],
+    "strategies": [
+     {
+      "type": "ok",
+      "icon": "✅",
+      "text": "<strong>Imagina la escena:</strong> si el aviso habla de cinturones de seguridad, piensa en un vehículo; si habla de turnos y trenes, en una estación."
+     }
+    ],
+    "quiz": [
+     {
+      "q": "Where can you see this notice?\n«PLEASE KEEP YOUR SEATBELT FASTENED»",
+      "opts": [
+       "in a library",
+       "in a supermarket",
+       "on a plane"
+      ],
+      "ans": 2,
+      "exp": "Seatbelt es cinturón de seguridad. El aviso pide mantenerlo abrochado: se ve en un avión (o en un vehículo)."
+     },
+     {
+      "q": "Where can you see this notice?\n«PLATFORM 3 — TRAINS TO THE AIRPORT»",
+      "opts": [
+       "at a train station",
+       "at a hospital",
+       "at a beach"
+      ],
+      "ans": 0,
+      "exp": "Platform es andén y trains son trenes: el aviso está en una estación de tren."
+     },
+     {
+      "q": "Where can you see this notice?\n«OUT OF ORDER — PLEASE USE THE STAIRS»",
+      "opts": [
+       "on a bus",
+       "on a restaurant menu",
+       "next to a lift (elevator)"
+      ],
+      "ans": 2,
+      "exp": "Out of order significa dañado, y el aviso pide usar las escaleras: el ascensor (lift o elevator) no funciona."
+     },
+     {
+      "q": "Where can you see this notice?\n«TAKE ONE TABLET TWICE A DAY AFTER MEALS»",
+      "opts": [
+       "on a medicine box",
+       "on a football field",
+       "on a classroom door"
+      ],
+      "ans": 0,
+      "exp": "Tablet es pastilla y twice a day, dos veces al día: son instrucciones de un medicamento."
+     }
+    ]
+   },
+   "parte3": {
+    "tagClass": "badge-en",
+    "tag": "Prueba de Inglés",
+    "title": "Parte 3: Completar Conversaciones",
+    "def": "Se lee una frase o pregunta y se elige la respuesta más natural (A, B o C). Mide el uso del idioma en situaciones cotidianas: saludar, agradecer, disculparse, aceptar o rechazar. En el examen son <strong>5 preguntas</strong>.",
+    "points": [
+     "No basta con que la respuesta sea gramaticalmente correcta: tiene que tener sentido en la conversación",
+     "Identifica qué tipo de frase es: pregunta de sí o no, pedido, agradecimiento, disculpa, invitación",
+     "Respuestas típicas: \"Thank you\" → \"You're welcome\"; \"Sorry!\" → \"Don't worry\"; \"Would you like…?\" → \"Yes, please\" o \"No, thanks\"",
+     "Desconfía de las opciones que repiten palabras de la pregunta pero no responden lo que se pregunta"
+    ],
+    "table": {
+     "headers": [
+      "Si alguien dice…",
+      "Respuesta natural"
+     ],
+     "rows": [
+      [
+       "How are you?",
+       "Fine, thanks. And you?"
+      ],
+      [
+       "Thank you so much!",
+       "You're welcome. / No problem."
+      ],
+      [
+       "Would you like a drink?",
+       "Yes, please. / No, thanks."
+      ],
+      [
+       "Sorry, I'm late.",
+       "Don't worry. / That's OK."
+      ],
+      [
+       "Can I borrow your pen?",
+       "Sure, here you are."
+      ]
+     ]
+    },
+    "quiz": [
+     {
+      "q": "Complete the conversation.\n\"Would you like some more juice?\"",
+      "opts": [
+       "Yes, I would like it yesterday.",
+       "No, thanks. I'm fine.",
+       "I like juice too."
+      ],
+      "ans": 1,
+      "exp": "Would you like…? es un ofrecimiento; se responde aceptando o rechazando con cortesía: \"No, thanks. I'm fine\". Las otras opciones repiten palabras pero no responden."
+     },
+     {
+      "q": "Complete the conversation.\n\"I'm sorry I'm late.\"",
+      "opts": [
+       "Don't worry. We haven't started yet.",
+       "Yes, I am.",
+       "It's ten o'clock."
+      ],
+      "ans": 0,
+      "exp": "Ante una disculpa, lo natural es tranquilizar a la otra persona: \"Don't worry\" (no te preocupes)."
+     },
+     {
+      "q": "Complete the conversation.\n\"How long have you lived here?\"",
+      "opts": [
+       "By bus.",
+       "Very far.",
+       "Since I was five."
+      ],
+      "ans": 2,
+      "exp": "How long pregunta por cuánto tiempo. La respuesta debe expresar duración: \"Since I was five\" (desde que tenía cinco años)."
+     },
+     {
+      "q": "Complete the conversation.\n\"Can you help me carry these boxes?\"",
+      "opts": [
+       "Yes, it is.",
+       "Sure, where do you want them?",
+       "They are very heavy boxes."
+      ],
+      "ans": 1,
+      "exp": "Es un pedido de ayuda; la respuesta natural acepta y continúa la conversación: \"Sure, where do you want them?\""
+     }
+    ]
+   },
+   "parte4": {
+    "tagClass": "badge-en",
+    "tag": "Prueba de Inglés",
+    "title": "Parte 4: Completar un Texto (Gramática)",
+    "def": "Se lee un texto corto con espacios y se elige la palabra correcta (A, B o C) para cada uno. Mide gramática: tiempos verbales, preposiciones, pronombres, artículos y conectores. En el examen son <strong>8 preguntas</strong>.",
+    "points": [
+     "Lee la oración completa, no solo la palabra que está antes del espacio",
+     "Mira el tiempo de la oración: yesterday o last year piden pasado; every day pide presente simple",
+     "Preposiciones de tiempo: at 7 o'clock, on Monday, in July",
+     "Con he, she o it, el verbo en presente simple lleva -s: she plays, he goes",
+     "Conectores: and (suma), but (contraste), because (causa), so (consecuencia)"
+    ],
+    "passage": {
+     "title": "My Town",
+     "meta": "Texto escrito para esta plataforma — elige la palabra para cada espacio",
+     "text": "I live in a small town near the mountains. Every Saturday, my family and I (1) ______ to the market to buy fruit. Last year, a new library opened (2) ______ the main square. I go there after school (3) ______ it is quiet and I can do my homework. My little brother doesn't like reading, (4) ______ he loves the computer games there."
+    },
+    "quiz": [
+     {
+      "q": "Space (1): \"Every Saturday, my family and I ______ to the market.\"",
+      "opts": [
+       "goes",
+       "go",
+       "went"
+      ],
+      "ans": 1,
+      "exp": "El sujeto es plural (my family and I) y la acción se repite cada sábado: presente simple sin -s, \"go\". \"Went\" es pasado y \"goes\" es para he, she o it."
+     },
+     {
+      "q": "Space (2): \"A new library opened ______ the main square.\"",
+      "opts": [
+       "in",
+       "on",
+       "at"
+      ],
+      "ans": 0,
+      "exp": "Para hablar de un lugar dentro de una plaza se dice \"in the main square\"."
+     },
+     {
+      "q": "Space (3): \"I go there after school ______ it is quiet.\"",
+      "opts": [
+       "but",
+       "so",
+       "because"
+      ],
+      "ans": 2,
+      "exp": "Se explica la razón por la que va a la biblioteca: que es tranquila. Para expresar causa se usa \"because\"."
+     },
+     {
+      "q": "Space (4): \"My little brother doesn't like reading, ______ he loves the computer games there.\"",
+      "opts": [
+       "because",
+       "but",
+       "or"
+      ],
+      "ans": 1,
+      "exp": "Las dos ideas se oponen: no le gusta leer, pero le encantan los juegos. El conector de contraste es \"but\"."
+     }
+    ]
+   },
+   "parte5": {
+    "tagClass": "badge-en",
+    "tag": "Prueba de Inglés",
+    "title": "Parte 5: Comprensión de Lectura",
+    "def": "Se lee un texto (un correo, una historia corta, un artículo) y se responden preguntas sobre información que aparece en él. Mide comprensión literal. En el examen son <strong>7 preguntas</strong>.",
+    "points": [
+     "Lee primero las preguntas: así sabes qué información buscar en el texto",
+     "Las respuestas están en el texto, pero dichas con otras palabras",
+     "Fíjate en las palabras de pregunta: who (quién), where (dónde), when (cuándo), why (por qué), how (cómo)",
+     "Las preguntas suelen seguir el orden del texto"
+    ],
+    "passage": {
+     "title": "A Letter from the Coffee Farm",
+     "meta": "Texto escrito para esta plataforma",
+     "text": "Hi Laura,\nI'm writing from my grandparents' farm in Quindío. We arrived on Tuesday after a six-hour bus trip. Every morning we wake up at 5:30 to pick coffee with the workers. It's hard work, but the view of the mountains is amazing. My grandmother taught me to choose only the red coffee cherries, because the green ones are not ready yet. In the afternoons, I help my grandfather feed the chickens. We are going back to Cúcuta next Sunday. I'll bring you a bag of coffee!\nLove,\nSofía"
+    },
+    "quiz": [
+     {
+      "q": "How did Sofía travel to the farm?",
+      "opts": [
+       "By bus.",
+       "By plane.",
+       "By car."
+      ],
+      "ans": 0,
+      "exp": "El texto dice \"after a six-hour bus trip\": viajó en bus."
+     },
+     {
+      "q": "Why does Sofía pick only the red cherries?",
+      "opts": [
+       "Because they are bigger.",
+       "Because the green ones are not ready yet.",
+       "Because her grandfather sells them."
+      ],
+      "ans": 1,
+      "exp": "Su abuela le enseñó a escoger solo las rojas \"because the green ones are not ready yet\": las verdes todavía no están listas."
+     },
+     {
+      "q": "What does Sofía do in the afternoons?",
+      "opts": [
+       "She picks coffee.",
+       "She writes letters.",
+       "She helps feed the chickens."
+      ],
+      "ans": 2,
+      "exp": "\"In the afternoons, I help my grandfather feed the chickens.\" Recoger café lo hace en las mañanas."
+     }
+    ]
+   },
+   "parte6": {
+    "tagClass": "badge-en",
+    "tag": "Prueba de Inglés",
+    "title": "Parte 6: Lectura con Inferencias",
+    "def": "Se lee un texto más largo y se responden preguntas sobre la idea principal, la opinión del autor, el significado de una palabra por el contexto o lo que se puede inferir. Hay cuatro opciones (A, B, C, D). En el examen son <strong>10 preguntas</strong> sobre dos textos.",
+    "points": [
+     "Idea principal: lo que el texto entero defiende o explica, no un detalle",
+     "Opinión del autor: busca expresiones como I think, I disagree, unfortunately, of course",
+     "Palabra por contexto: reemplázala por cada opción y mira cuál conserva el sentido de la oración",
+     "Inferir es deducir algo que el texto no dice directamente, pero que se sigue de lo que dice"
+    ],
+    "passage": {
+     "title": "Why Teenagers Should Learn to Cook",
+     "meta": "Texto de opinión escrito para esta plataforma",
+     "text": "Many teenagers today can use a smartphone in seconds but cannot fry an egg. Some parents think cooking is a waste of time when there are fast-food restaurants on every corner. I disagree. Learning to cook teaches young people to plan, to follow instructions and to manage money, because they need to buy ingredients and avoid waste. It is also healthier: when you cook, you know exactly what is in your food.\nOf course, cooking is not always easy. The first attempts can be disastrous, and someone has to wash the dishes! But mistakes are part of learning. Schools could help by offering short cooking workshops, and families could invite teenagers to prepare one meal a week. In a few years, those teenagers will be independent adults who can take care of themselves."
+    },
+    "quiz": [
+     {
+      "q": "What is the main idea of the text?",
+      "opts": [
+       "Fast food is cheaper than home-made food.",
+       "Teenagers should learn to cook because it develops useful skills.",
+       "Parents should cook every meal for their children.",
+       "Smartphones are more important than cooking."
+      ],
+      "ans": 1,
+      "exp": "El autor defiende que los adolescentes aprendan a cocinar porque desarrolla habilidades (planear, seguir instrucciones, manejar dinero) y es más saludable. Las demás opciones son detalles o ideas que el texto no sostiene."
+     },
+     {
+      "q": "The word \"disastrous\" in the text probably means…",
+      "opts": [
+       "very successful",
+       "very expensive",
+       "very fast",
+       "very bad"
+      ],
+      "ans": 3,
+      "exp": "El texto dice que cocinar \"no siempre es fácil\" y que los primeros intentos pueden ser disastrous: es decir, salir muy mal. \"Very bad\" conserva el sentido de la oración."
+     },
+     {
+      "q": "What is the writer's opinion about fast-food restaurants as an alternative to cooking?",
+      "opts": [
+       "They are the best option for teenagers.",
+       "They are not a good reason to stop learning to cook.",
+       "The writer works in one of them.",
+       "All of them should be closed."
+      ],
+      "ans": 1,
+      "exp": "Ante la idea de que cocinar es una pérdida de tiempo porque hay comida rápida en todas partes, el autor responde \"I disagree\". No dice que haya que cerrarlos ni que trabaje en uno."
+     },
+     {
+      "q": "According to the writer, how could schools help?",
+      "opts": [
+       "By banning smartphones.",
+       "By selling fast food.",
+       "By offering short cooking workshops.",
+       "By giving more homework."
+      ],
+      "ans": 2,
+      "exp": "El texto dice \"Schools could help by offering short cooking workshops\": talleres cortos de cocina."
+     }
+    ]
+   },
+   "parte7": {
+    "tagClass": "badge-en",
+    "tag": "Prueba de Inglés",
+    "title": "Parte 7: Completar un Texto (Vocabulario y Gramática)",
+    "def": "Se completa un texto más largo eligiendo entre cuatro opciones (A, B, C, D) para cada espacio. Combina gramática y vocabulario en contexto: comparativos, tiempos verbales, expresiones fijas y palabras que se confunden. En el examen son <strong>10 preguntas</strong>.",
+    "points": [
+     "Lee el texto completo una vez antes de responder: el tema ayuda a elegir el vocabulario",
+     "Comparativos: bigger than, more important than (siempre \"than\", no \"that\")",
+     "Expresiones fijas: play a role, make a decision, take care of, pay attention",
+     "Concordancia: sujeto plural → verbo sin -s en presente (condors live)",
+     "Conectores: because (causa), although (concesión), so (consecuencia), unless (condición negativa)"
+    ],
+    "passage": {
+     "title": "The Andean Condor",
+     "meta": "Texto escrito para esta plataforma — elige la palabra para cada espacio",
+     "text": "The Andean condor is one of the largest flying birds in the world. Its wings can measure more (1) ______ three metres. Condors (2) ______ in the Andes mountains, from Venezuela to Patagonia. They do not hunt; instead, they eat animals that are already dead. For this reason, they (3) ______ an important role in keeping ecosystems clean. Unfortunately, there are fewer condors every year, (4) ______ some people poison them. In Colombia, several projects have released condors into the wild to help the population recover."
+    },
+    "quiz": [
+     {
+      "q": "Space (1): \"Its wings can measure more ______ three metres.\"",
+      "opts": [
+       "that",
+       "than",
+       "then",
+       "as"
+      ],
+      "ans": 1,
+      "exp": "Para comparar se usa \"more … than\". \"That\" y \"then\" son errores frecuentes por su parecido."
+     },
+     {
+      "q": "Space (2): \"Condors ______ in the Andes mountains.\"",
+      "opts": [
+       "lives",
+       "living",
+       "live",
+       "lived"
+      ],
+      "ans": 2,
+      "exp": "El sujeto es plural (condors) y el texto describe un hecho general en presente: \"live\", sin -s."
+     },
+     {
+      "q": "Space (3): \"They ______ an important role in keeping ecosystems clean.\"",
+      "opts": [
+       "do",
+       "make",
+       "play",
+       "take"
+      ],
+      "ans": 2,
+      "exp": "La expresión fija en inglés es \"play a role\" (cumplir un papel). No se dice \"make a role\" ni \"do a role\"."
+     },
+     {
+      "q": "Space (4): \"There are fewer condors every year, ______ some people poison them.\"",
+      "opts": [
+       "because",
+       "although",
+       "so",
+       "unless"
+      ],
+      "ans": 0,
+      "exp": "El envenenamiento es la causa de que haya menos cóndores: el conector de causa es \"because\"."
+     }
+    ]
+   }
+  },
   "voc": {
    "everyday": {
     "title": "Everyday Life Vocabulary",
@@ -6679,155 +7131,6 @@ const DB = {
       ],
       "ans": 1,
       "exp": "\"Ambitious in language\" = strong promises. \"Weak in commitment\" = little real action. Together: politicians make big promises but don't deliver. Supported by context: \"carbon emissions reached record levels\" despite these agreements."
-     }
-    ]
-   }
-  },
-  "list": {
-   "conversations": {
-    "title": "Short Conversations",
-    "tag": "Listening",
-    "tagClass": "badge-en",
-    "def": "ICFES listening sections present <strong>short dialogues</strong> in everyday situations: making plans, shopping, at school, at work. Questions test whether you understood the situation, speakers' intentions and specific information.",
-    "points": [
-     "Before listening: read the question and options carefully to know what to listen FOR",
-     "Focus on: who, what, where, when, why — the basic comprehension questions",
-     "Listen for the speaker's ATTITUDE: happy, worried, disappointed, surprised?",
-     "Key phrases: \"I'm afraid...\" = bad news. \"Actually...\" = correction. \"Could you...?\" = request.",
-     "Don't panic if you miss a word — context usually clarifies meaning"
-    ],
-    "strategies": [
-     {
-      "type": "tip",
-      "icon": "💡",
-      "text": "<strong>Predict before you hear:</strong> Read the question options and predict what the conversation might be about. This activates vocabulary and helps you focus."
-     },
-     {
-      "type": "ok",
-      "icon": "✅",
-      "text": "<strong>Social English signals:</strong> \"I'm afraid we're fully booked\" = no availability. \"I was wondering if...\" = polite request. \"That's not quite right\" = polite disagreement."
-     }
-    ],
-    "passage": {
-     "title": "Dialogue Practice (read as transcript)",
-     "meta": "Conversation — A2–B1",
-     "text": "Carlos: Hey, are you still on for our study session this evening?\nSophia: I'm afraid I have to cancel. My professor just scheduled an extra class tonight.\nCarlos: Oh no! But we have the exam tomorrow...\nSophia: I know, I'm really sorry. How about we meet early tomorrow morning before the exam?\nCarlos: That works for me. Seven o'clock at the library?\nSophia: Perfect. See you then!"
-    },
-    "quiz": [
-     {
-      "q": "Why is Sophia cancelling the study session?",
-      "opts": [
-       "A) She forgot about their arrangement.",
-       "D) She has already finished studying for the exam.",
-       "C) She feels too tired to study.",
-       "B) She has an unexpected class scheduled by her professor."
-      ],
-      "ans": 3,
-      "exp": "Sophia explicitly says: \"My professor just scheduled an extra class tonight.\" This is the direct reason for cancelling."
-     },
-     {
-      "q": "What do Carlos and Sophia agree to do?",
-      "opts": [
-       "A) Cancel their study session entirely.",
-       "B) Study at the library the night before the exam.",
-       "D) Ask the professor to reschedule.",
-       "C) Meet at the library at 7am the morning of the exam."
-      ],
-      "ans": 3,
-      "exp": "Carlos proposes \"seven o'clock at the library tomorrow morning\" and Sophia agrees: \"Perfect. See you then!\" They are meeting the morning of the exam (the exam is tomorrow)."
-     }
-    ]
-   },
-   "strategies": {
-    "title": "Listening Strategies for ICFES",
-    "tag": "Listening",
-    "tagClass": "badge-en",
-    "def": "Effective <strong>listening strategies</strong> help you get more information from what you hear, even when you don't understand every word. These skills can be learned and practised.",
-    "points": [
-     "Pre-listening: read the questions before the audio — know what information to focus on",
-     "Global listening: first pass — understand the general topic and situation",
-     "Selective listening: second pass — focus on specific details asked in questions",
-     "Use context: background sounds, intonation and situation give extra clues",
-     "Key words: ignore function words (a, the, of) — focus on content words (nouns, verbs, numbers)"
-    ],
-    "strategies": [
-     {
-      "type": "tip",
-      "icon": "💡",
-      "text": "<strong>Intonation signals:</strong> Rising intonation at end = question or uncertainty. Falling intonation = statement. Emphatic stress = speaker thinks this is important."
-     },
-     {
-      "type": "ok",
-      "icon": "✅",
-      "text": "<strong>3 steps:</strong> (1) Read questions BEFORE listening. (2) Listen for GIST (what's happening?). (3) Listen for DETAILS that answer the questions."
-     },
-     {
-      "type": "warn",
-      "icon": "⚠️",
-      "text": "<strong>Don't panic:</strong> If you miss something, keep listening! The next sentences often clarify what you missed. Stopping to worry makes you miss more."
-     }
-    ],
-    "table": {
-     "headers": [
-      "Strategy",
-      "When to use",
-      "How it helps"
-     ],
-     "rows": [
-      [
-       "Pre-reading questions",
-       "Before audio starts",
-       "Focuses attention on relevant information"
-      ],
-      [
-       "Listening for gist",
-       "First time through",
-       "Gives overall picture to anchor details"
-      ],
-      [
-       "Prediction",
-       "Before / during audio",
-       "Activates vocabulary; prepares brain for input"
-      ],
-      [
-       "Noticing signal words",
-       "During audio",
-       "\"However\" = contrast. \"So\" = consequence."
-      ],
-      [
-       "Using intonation",
-       "During audio",
-       "High/rising = question. Emphatic = important."
-      ],
-      [
-       "Not translating",
-       "During audio",
-       "Think in English; translating wastes processing time"
-      ]
-     ]
-    },
-    "quiz": [
-     {
-      "q": "A student is about to listen to a short conversation. What is the BEST thing to do before the audio begins?",
-      "opts": [
-       "B) Read the question and answer options to know what information to listen for.",
-       "A) Write down all vocabulary they know about the topic.",
-       "C) Listen with their eyes closed to focus better.",
-       "D) Translate all the answer options into Spanish first."
-      ],
-      "ans": 0,
-      "exp": "Pre-reading the questions tells you exactly what information to focus on (a number? a place? someone's opinion?). Writing vocabulary wastes time; translating loses time and creates confusion."
-     },
-     {
-      "q": "While listening, you miss one word in the sentence: \"She said she would _______ the meeting tomorrow.\" What should you do?",
-      "opts": [
-       "A) Stop the audio and try to remember the word.",
-       "C) Give up on that question.",
-       "B) Write a question mark and keep listening — context may clarify it later.",
-       "D) Choose the first answer option because you don't have enough information."
-      ],
-      "ans": 2,
-      "exp": "Mark it and keep listening. The rest of the conversation often clarifies what you missed. Stopping to recall causes you to miss more information. Never guess blindly if a better strategy is available."
      }
     ]
    }
@@ -8813,7 +9116,7 @@ const STATE = {
     'cn-bio':{}, 'cn-quim':{}, 'cn-fis':{}, 'cn-ecol':{},
     'cs-casos':{}, 'cs-hist':{}, 'cs-geo':{}, 'cs-civil':{}, 'cs-econ':{},
     'lc-comp':{}, 'lc-anal':{}, 'lc-crit':{}, 'lc-tex':{},
-    'en-voc':{}, 'en-gram':{}, 'en-read':{}, 'en-list':{},
+    'en-partes':{}, 'en-voc':{}, 'en-gram':{}, 'en-read':{},
     'mat-alg':{}, 'mat-geo':{}, 'mat-est':{}, 'mat-calc':{}
   },
   qIdx: {},
@@ -8835,8 +9138,8 @@ const SUBJECT_CONFIG = {
     areaLabels:{ comp:'Comprensión', anal:'Análisis', crit:'Evaluación', tex:'Tipos' }
   },
   en: {
-    color:'var(--en)', areas:['voc','gram','read','list'],
-    areaLabels:{ voc:'Vocabulary', gram:'Grammar', read:'Reading', list:'Listening' }
+    color:'var(--en)', areas:['partes','voc','gram','read'],
+    areaLabels:{ partes:'Las 7 partes del examen', voc:'Vocabulary', gram:'Grammar', read:'Reading' }
   },
   mat: {
     color:'var(--mat)', areas:['alg','geo','est','calc'],
@@ -9018,9 +9321,14 @@ function buildAllTopicGrids() {
     { key:'main_idea',   icon:'🎯', title:'Main Idea & Topic',  sub:'What is the text about?' },
     { key:'inference',   icon:'💡', title:'Reading Between the Lines', sub:'Infer meaning, tone, purpose' }
   ]);
-  buildTopicGrid('en', 'list', [
-    { key:'conversations',icon:'🗨️', title:'Short Conversations', sub:'Dialogues, requests, daily talk' },
-    { key:'strategies',  icon:'🧠', title:'Listening Strategies', sub:'Predict, focus on keywords' }
+  buildTopicGrid('en', 'partes', [
+    { key:'parte1', icon:'🔤', title:'Parte 1: Descripciones', sub:'10 preguntas · vocabulario' },
+    { key:'parte2', icon:'🪧', title:'Parte 2: Avisos', sub:'5 preguntas · ¿dónde lo ves?' },
+    { key:'parte3', icon:'💬', title:'Parte 3: Conversaciones', sub:'5 preguntas · respuestas naturales' },
+    { key:'parte4', icon:'✏️', title:'Parte 4: Texto con espacios', sub:'8 preguntas · gramática' },
+    { key:'parte5', icon:'✉️', title:'Parte 5: Comprensión', sub:'7 preguntas · información literal' },
+    { key:'parte6', icon:'🔍', title:'Parte 6: Inferencias', sub:'10 preguntas · idea principal, opinión' },
+    { key:'parte7', icon:'🧩', title:'Parte 7: Texto con espacios', sub:'10 preguntas · gramática y vocabulario' }
   ]);
 
   // MAT
@@ -12448,7 +12756,7 @@ const _origBuildTopicGrid = window.buildTopicGrid || function(){};
     'en-voc':  [{ key:'everyday',icon:'🏠' },{ key:'environment',icon:'🌿' },{ key:'phrasal',icon:'🔀' }],
     'en-gram': [{ key:'tenses',icon:'⏰' },{ key:'modals',icon:'🎛️' },{ key:'conditionals',icon:'🔀' },{ key:'passive',icon:'🔄' }],
     'en-read': [{ key:'main_idea',icon:'🎯' },{ key:'inference',icon:'💡' }],
-    'en-list': [{ key:'conversations',icon:'🗨️' },{ key:'strategies',icon:'🧠' }],
+    'en-partes': [{ key:'parte1',icon:'🔤' },{ key:'parte2',icon:'🪧' },{ key:'parte3',icon:'💬' },{ key:'parte4',icon:'✏️' },{ key:'parte5',icon:'✉️' },{ key:'parte6',icon:'🔍' },{ key:'parte7',icon:'🧩' }],
     'mat-alg': [{ key:'expresiones',icon:'🔡' },{ key:'ecuaciones',icon:'⚖️' },{ key:'funciones',icon:'📈' },{ key:'proporciones',icon:'⚖️' },{ key:'inecuaciones',icon:'≤' }],
     'mat-geo': [{ key:'perimetros',icon:'📏' },{ key:'pitagoras',icon:'📐' },{ key:'solidos',icon:'🎲' },{ key:'transformaciones',icon:'🔁' }],
     'mat-est': [{ key:'estadistica',icon:'📊' },{ key:'probabilidad',icon:'🎲' },{ key:'graficas',icon:'📉' }],
