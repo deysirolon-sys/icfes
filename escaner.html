@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5B2EE6">
+<title>Lector de hojas de respuestas · Saber 11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--brand:#5B2EE6;--ink:#1E1240;--accent:#C6F432;--pop:#C2185B;--ground:#F5F3FF;--soft:#E9E3FF;--line:#E3DCFA;--t2:#463C66;--t3:#625A85;
+  --ok:#0B7A3B;--bad:#B42318;--warn:#9A5B00;--lc:#C0245E;--mat:#A64F00;--soc:#6B3BE0;--cn:#0B7A3B;--ing:#1565C0}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.5 'Outfit',system-ui,sans-serif}
+h1,h2,h3{font-family:'Fredoka','Outfit',sans-serif;font-weight:600;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--brand)}
+.top{position:relative;z-index:20;background:#fff;box-shadow:0 1px 0 var(--soft);padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:20px;flex:1 1 auto;min-width:0}
+.top h1 small{display:block;font:500 12.5px 'Outfit',sans-serif;color:var(--t3)}
+.top a{font-weight:600;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;background:var(--soft);color:var(--ink);font-size:14px}
+.simbar{max-width:1100px;margin:14px auto 0;padding:0 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.simbar label{font-weight:600;font-size:14px;color:var(--t2)}
+.simbar select{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;padding:0 12px;flex:1 1 220px;max-width:420px}
+.tabs{max-width:1100px;margin:12px auto 0;padding:0 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:16px 16px 60px}
+.panel{display:none}.panel.on{display:block}
+.card{background:#fff;border-radius:22px;padding:18px;margin-bottom:14px;border:1px solid var(--line)}
+.card h2{font-size:20px;margin-bottom:6px}
+.card h3{font-size:17px;margin-bottom:4px}
+.muted{color:var(--t3);font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--brand);color:#fff;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.btn.lime{background:var(--accent);color:#141414}
+.btn.danger{background:#FDE7EC;color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:default}
+input[type=text],input[type=number],input[type=date],textarea,select.f{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;min-height:44px;width:100%}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;min-height:92px;resize:vertical;letter-spacing:.5px}
+label.f{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;background:var(--soft)}
+.pill.ok{background:#DDF3E4;color:var(--ok)}.pill.bad{background:#FDE7EC;color:var(--bad)}.pill.warn{background:#FFF1D6;color:var(--warn)}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+.msg{margin-top:8px;font-size:14px;min-height:1.2em}.msg.err{color:var(--bad)}.msg.okk{color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:700;color:var(--t2);background:var(--ground);position:sticky;top:0}
+td.n,th.n{text-align:center}
+.tblwrap{overflow:auto;max-height:520px;border-radius:14px;border:1px solid var(--line)}
+/* Escáner */
+.cam{position:relative;background:#120B2E;border-radius:22px;overflow:hidden;aspect-ratio:3/4;max-height:72vh;margin:0 auto;max-width:560px}
+.cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam .hint{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(18,11,46,.78);color:#fff;border-radius:14px;padding:10px 12px;font-weight:600;font-size:14.5px;text-align:center}
+.cam .frame{position:absolute;inset:6% 7%;border:2px dashed rgba(255,255,255,.45);border-radius:14px;pointer-events:none}
+.cam .off{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;text-align:center;padding:20px}
+.keybar{background:var(--accent);color:#141414;border-radius:14px;padding:10px 14px;font-weight:700;margin-bottom:10px;display:none;align-items:center;gap:10px;flex-wrap:wrap}
+.keybar.on{display:flex}
+.review{display:none;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+.review.on{display:grid}
+.review canvas{width:100%;border-radius:12px;border:1px solid var(--line);touch-action:manipulation;cursor:crosshair;background:#fff}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}
+.sc{border-radius:14px;padding:10px;background:var(--ground);border-left:5px solid var(--c)}
+.sc b{display:block;font:600 22px 'Fredoka',sans-serif}
+.sc span{font-size:12.5px;color:var(--t2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{border-radius:10px;padding:4px 9px;font-size:13px;font-weight:700;background:#FFF1D6;color:var(--warn);border:0;cursor:pointer;min-height:32px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;z-index:50;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.pick{position:fixed;inset:0;background:rgba(18,11,46,.5);display:none;align-items:flex-end;justify-content:center;z-index:40}
+.pick.on{display:flex}
+.pick .box{background:#fff;border-radius:22px 22px 0 0;padding:18px;width:100%;max-width:520px}
+.pick .opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pick .opts button{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:#fff;font:700 18px 'Outfit';cursor:pointer}
+.pick .opts button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.preview svg{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+#print{display:none}
+@media(max-width:760px){
+  .grid2,.review.on{grid-template-columns:minmax(0,1fr)}
+  .top h1{font-size:18px}
+  .card{padding:14px;border-radius:18px}
+}
+@media print{
+  @page{size:letter;margin:0}
+  body{background:#fff}
+  body>*:not(#print){display:none!important}
+  #print{display:block}
+  #print .pg{width:215.9mm;height:279.4mm;page-break-after:always;break-after:page;overflow:hidden}
+  #print .pg:last-child{page-break-after:auto;break-after:auto}
+  #print svg{display:block;width:215.9mm;height:279.4mm}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Lector de hojas de respuestas<small>Simulacros Saber 11 · I.E. Julio Pérez Ferrero</small></h1>
+  <a href="index.html">Plataforma</a>
+  <a href="informes.html">Informes</a>
+</header>
+
+<div class="simbar">
+  <label for="simSel">Simulacro:</label>
+  <select id="simSel"></select>
+  <button class="btn alt" type="button" id="simNew">+ Nuevo</button>
+</div>
+
+<nav class="tabs" role="tablist" aria-label="Secciones">
+  <button role="tab" data-tab="clave" aria-selected="true">1 · Simulacro y clave</button>
+  <button role="tab" data-tab="hojas" aria-selected="false">2 · Imprimir hojas</button>
+  <button role="tab" data-tab="escanear" aria-selected="false">3 · Escanear</button>
+  <button role="tab" data-tab="resultados" aria-selected="false">4 · Resultados y Excel</button>
+</nav>
+
+<main>
+<!-- 1. SIMULACRO Y CLAVE -->
+<section class="panel on" id="p-clave">
+  <div class="card">
+    <h2>Datos del simulacro</h2>
+    <div class="grid2">
+      <div><label class="f" for="simName">Nombre</label><input type="text" id="simName" placeholder="Ej.: Simulacro marzo"></div>
+      <div><label class="f" for="simDate">Fecha</label><input type="date" id="simDate"></div>
+    </div>
+    <p class="muted" style="margin:8px 0 0">Este nombre es el que aparece en los informes. Usa uno distinto para cada mes.</p>
+  </div>
+  <div class="card">
+    <h2>Clave de respuestas</h2>
+    <p class="muted" style="margin:0 0 6px">Escribe o pega las letras en orden (<b>ABDC…</b>) o con número (<b>1A 2B…</b>). Usa <b>*</b> para una pregunta anulada: no se califica. También puedes rellenar una hoja de clave y escanearla.</p>
+    <div class="grid2">
+      <div>
+        <label class="f" for="key1">Primera sesión · 120 preguntas</label>
+        <textarea id="key1" spellcheck="false" autocomplete="off" placeholder="ABCDABCD…"></textarea>
+        <div class="msg" id="key1m"></div>
+        <button class="btn alt" type="button" data-keyscan="1">Escanear la clave de la sesión 1</button>
+      </div>
+      <div>
+        <label class="f" for="key2">Segunda sesión · 134 preguntas</label>
+        <textarea id="key2" spellcheck="false" autocomplete="off" placeholder="ABCDABCD…"></textarea>
+        <div class="msg" id="key2m"></div>
+        <button class="btn alt" type="button" data-keyscan="2">Escanear la clave de la sesión 2</button>
+      </div>
+    </div>
+    <details>
+      <summary>Orden de las pruebas en el cuadernillo</summary>
+      <p class="muted" style="margin:0 0 6px">Viene como el cuadernillo Saber 11 2026-1. Cámbialo si tu cuadernillo trae otro orden. Formato: <b>PRUEBA inicio-fin</b>, separadas por punto y coma. Pruebas: LC, MAT, SOC, CN, ING.</p>
+      <div class="grid2">
+        <div><label class="f" for="ord1">Primera sesión</label><input type="text" id="ord1"><div class="msg" id="ord1m"></div></div>
+        <div><label class="f" for="ord2">Segunda sesión</label><input type="text" id="ord2"><div class="msg" id="ord2m"></div></div>
+      </div>
+      <button class="btn alt" type="button" id="ordReset" style="margin-top:8px">Volver al orden del cuadernillo 2026-1</button>
+    </details>
+  </div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <span class="muted">Todo se guarda en este dispositivo. Las fotos no se suben a internet.</span>
+      <button class="btn danger" type="button" id="simDel">Borrar este simulacro</button>
+    </div>
+  </div>
+</section>
+
+<!-- 2. HOJAS -->
+<section class="panel" id="p-hojas">
+  <div class="card">
+    <h2>Lista de estudiantes</h2>
+    <p class="muted" style="margin:0 0 8px">Sube un Excel o CSV con columnas como <b>Nombre</b>, <b>Documento</b>, <b>Curso</b> y <b>Sede</b>. O pega la lista: un estudiante por línea.</p>
+    <div class="row">
+      <label class="btn" for="listFile" style="cursor:pointer">Subir lista</label>
+      <input type="file" id="listFile" accept=".xlsx,.xls,.csv" hidden>
+      <button class="btn alt" type="button" id="listTpl">Descargar plantilla</button>
+      <button class="btn alt" type="button" id="listPasteBtn">Pegar lista</button>
+      <button class="btn danger" type="button" id="listClear">Vaciar lista</button>
+    </div>
+    <div id="pasteBox" hidden style="margin-top:10px">
+      <div class="grid2">
+        <div><label class="f" for="pasteCurso">Curso para estos estudiantes</label><input type="text" id="pasteCurso" placeholder="Ej.: 11-A"></div>
+        <div><label class="f" for="pasteSede">Sede (opcional)</label><input type="text" id="pasteSede"></div>
+      </div>
+      <label class="f" for="pasteTxt">Nombres (uno por línea; si copias de Excel puedes traer columnas: nombre, documento)</label>
+      <textarea id="pasteTxt" style="font-family:inherit"></textarea>
+      <button class="btn" type="button" id="pasteAdd" style="margin-top:8px">Agregar a la lista</button>
+    </div>
+    <div class="msg" id="listMsg"></div>
+    <div id="listSummary"></div>
+  </div>
+  <div class="card">
+    <h2>Imprimir</h2>
+    <div class="grid2">
+      <div>
+        <label class="f">Sesiones</label>
+        <div class="row"><label><input type="checkbox" id="prS1" checked> Primera sesión</label><label><input type="checkbox" id="prS2" checked> Segunda sesión</label></div>
+        <label class="f" for="prCurso">Cursos</label>
+        <select class="f" id="prCurso"></select>
+      </div>
+      <div>
+        <label class="f" for="prBlank">Hojas en blanco extra (sin nombre)</label>
+        <input type="number" id="prBlank" min="0" max="200" value="0">
+        <div class="row" style="margin-top:10px"><label><input type="checkbox" id="prKey"> Incluir una hoja de clave por sesión</label></div>
+        <div class="row"><label><input type="checkbox" id="prSim" checked> Escribir el nombre del simulacro en la hoja</label></div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn lime" type="button" id="prGo">Imprimir hojas</button>
+      <span class="muted" id="prCount"></span>
+    </div>
+    <p class="muted">Imprime en papel <b>carta</b>, una cara, en blanco y negro. Las 6 marcas negras de las esquinas deben salir completas: no recortes ni escribas sobre ellas.</p>
+    <div class="preview" id="preview"></div>
+  </div>
+</section>
+
+<!-- 3. ESCANEAR -->
+<section class="panel" id="p-escanear">
+  <div class="keybar" id="keybar"><span id="keybarTxt"></span><button class="btn alt" type="button" id="keyCancel">Cancelar</button></div>
+  <div id="scanArea">
+    <div class="cam" id="cam">
+      <video id="video" playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <div class="frame"></div>
+      <div class="hint" id="hint">Enciende la cámara y encuadra la hoja completa.</div>
+      <div class="off" id="camOff">
+        <b style="font:600 20px Fredoka">Escanea con la cámara</b>
+        <span style="opacity:.85;max-width:340px">Pon la hoja sobre una mesa con buena luz. La foto se toma sola cuando se ven las 6 marcas negras.</span>
+        <button class="btn lime" type="button" id="camOn">Encender cámara</button>
+      </div>
+    </div>
+    <div class="row" style="justify-content:center;margin-top:10px">
+      <button class="btn" type="button" id="shot" disabled>Tomar foto ahora</button>
+      <button class="btn alt" type="button" id="torch" hidden>Linterna</button>
+      <label class="btn alt" for="photoFile" style="cursor:pointer">Subir fotos</label>
+      <input type="file" id="photoFile" accept="image/*" multiple hidden>
+      <button class="btn alt" type="button" id="camStop" hidden>Apagar cámara</button>
+    </div>
+    <p class="muted" style="text-align:center" id="scanCount"></p>
+  </div>
+  <div class="review" id="review">
+    <div><canvas id="revCanvas" aria-label="Hoja leída. Toca una pregunta para corregirla."></canvas>
+      <p class="muted" style="margin:6px 0 0">Toca una pregunta para corregirla. Verde: correcta · rojo: incorrecta (la punteada es la correcta) · naranja: revisar.</p></div>
+    <div class="card" style="margin:0">
+      <h2 id="revTitle">Hoja leída</h2>
+      <div id="revWho"></div>
+      <div class="row" style="margin-top:8px"><label for="revSes" style="font-weight:600">Sesión</label>
+        <select class="f" id="revSes" style="width:auto"><option value="1">Primera</option><option value="2">Segunda</option></select></div>
+      <div id="revSummary" style="margin-top:10px"></div>
+      <div class="scores" id="revScores"></div>
+      <div id="revFlags"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn lime" type="button" id="revSave">Guardar y seguir</button>
+        <button class="btn alt" type="button" id="revRetry">Repetir foto</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. RESULTADOS -->
+<section class="panel" id="p-resultados">
+  <div class="card">
+    <h2>Resultados del simulacro</h2>
+    <p class="muted" style="margin:0 0 8px">Puntaje de cada prueba = porcentaje de respuestas correctas (0 a 100). Es una aproximación: el Icfes usa otro modelo para calcular el puntaje oficial.</p>
+    <div class="row" style="margin-bottom:10px">
+      <button class="btn lime" type="button" id="xInf">Excel para informes</button>
+      <button class="btn alt" type="button" id="xAll">Excel con todos los simulacros</button>
+      <button class="btn alt" type="button" id="xDet">Excel detallado por pregunta</button>
+      <a class="btn alt" href="informes.html">Abrir informes</a>
+    </div>
+    <div class="msg" id="resMsg"></div>
+    <div class="tblwrap"><table id="resTbl"></table></div>
+    <div id="faltan" class="muted" style="margin-top:10px"></div>
+  </div>
+</section>
+</main>
+
+<div class="pick" id="pick" role="dialog" aria-modal="true" aria-labelledby="pickT">
+  <div class="box">
+    <h3 id="pickT">Pregunta</h3>
+    <div class="opts" id="pickOpts"></div>
+    <div class="row"><button class="btn alt" type="button" id="pickBlank">Dejar en blanco</button><button class="btn alt" type="button" id="pickClose">Cerrar</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="print"></div>
+
+<script>
+// ══════════ HOJA DE RESPUESTAS + LECTOR (núcleo) ══════════
+// Todas las medidas de la hoja están en milímetros (papel carta).
+const PW = 215.9, PH = 279.4, MK = 7, R = 2.1, DX = 6.0;
+const MARKS = { TL: [12, 12], TR: [PW - 12, 12], ML: [12, PH / 2], MR: [PW - 12, PH / 2], BL: [12, PH - 12], BR: [PW - 12, PH - 12] };
+const SESCODE = [[96, PH - 12], [104, PH - 12], [112, PH - 12]]; // cuadritos: sesión 1, sesión 2, clave
+const QRBOX = { x: 166, y: 17, s: 30 };
+const COLX = [21, 56.5, 92, 127.5, 163];
+
+const LAYOUT = {};
+function buildLayout() {
+  // Sesión 1: 120 preguntas A-D, 5 columnas x 24 filas
+  const s1 = [];
+  for (let n = 1; n <= 120; n++) { const c = Math.floor((n - 1) / 24), r = (n - 1) % 24; s1.push(q(n, 'ABCD', COLX[c], 72 + r * 7.9)); }
+  // Sesión 2: 1-79 A-D (5 x 16) + Inglés 80-134 en 5 columnas de 12 filas
+  const s2 = [];
+  for (let n = 1; n <= 79; n++) { const c = Math.floor((n - 1) / 16), r = (n - 1) % 16; s2.push(q(n, 'ABCD', COLX[c], 72 + r * 6.5)); }
+  const EX = [21, 77, 105, 133, 166];
+  const engCols = [[80, 89], [90, 101], [102, 113], [114, 125], [126, 134]];
+  engCols.forEach(([a, b], c) => { for (let n = a; n <= b; n++) s2.push(q(n, n <= 89 ? 'ABCDEFGH' : n <= 114 ? 'ABC' : 'ABCD', EX[c], 186 + (n - a) * 6.2)); });
+  LAYOUT[1] = s1; LAYOUT[2] = s2;
+  function q(n, opts, x0, y) { return { n, opts, x0, y, b: opts.split('').map((l, i) => ({ l, x: x0 + 10.5 + i * DX, y })) }; }
+}
+buildLayout();
+
+// Orden de las pruebas en el cuadernillo (editable por simulacro)
+const AREA_NAMES = { LC: 'Lectura Crítica', MAT: 'Matemáticas', SOC: 'Sociales y Ciudadanas', CN: 'Ciencias Naturales', ING: 'Inglés' };
+const DEFAULT_ORDEN = { 1: 'MAT 1-25; LC 26-66; SOC 67-91; CN 92-120', 2: 'SOC 1-25; MAT 26-50; CN 51-79; ING 80-134' };
+function parseOrden(txt, ses) {
+  const max = LAYOUT[ses].length, map = new Array(max + 1).fill(null), errs = [];
+  String(txt || '').split(/[;\n]+/).forEach(part => {
+    const m = part.trim().toUpperCase().match(/^(LC|MAT|SOC|CN|ING)\s*:?\s*(\d+)\s*[-–a]\s*(\d+)$/);
+    if (!part.trim()) return;
+    if (!m) { errs.push(part.trim()); return; }
+    for (let i = +m[2]; i <= Math.min(+m[3], max); i++) map[i] = m[1];
+  });
+  return { map, errs };
+}
+
+// ── Dibujo de la hoja (SVG en mm) ───────────────────
+const escX = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function utf8bin(s) { return unescape(encodeURIComponent(s)); }
+function qrSVG(text, x, y, size) {
+  const qr = qrcode(0, 'M'); qr.addData(utf8bin(text), 'Byte'); qr.make();
+  const n = qr.getModuleCount(), m = size / n; let p = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) p += `M${(x + c * m).toFixed(3)} ${(y + r * m).toFixed(3)}h${m.toFixed(3)}v${m.toFixed(3)}h-${m.toFixed(3)}z`;
+  return `<path d="${p}" fill="#000"/>`;
+}
+function qrPayload(o) { return ['SB11', o.ses, o.tipo, o.id || '-', o.nombre || '', o.curso || '', o.sede || ''].map(v => String(v).replace(/\|/g, '/')).join('|'); }
+function parsePayload(t) {
+  const p = String(t || '').split('|'); if (p[0] !== 'SB11') return null;
+  return { ses: +p[1], tipo: p[2], id: p[3] === '-' ? '' : p[3], nombre: p[4] || '', curso: p[5] || '', sede: p[6] || '' };
+}
+// o = {ses, tipo:'E'|'B'|'K', id, nombre, curso, sede, colegio, simulacro}
+function sheetSVG(o) {
+  const L = LAYOUT[o.ses]; let s = '';
+  Object.values(MARKS).forEach(([x, y]) => s += `<rect x="${x - MK / 2}" y="${y - MK / 2}" width="${MK}" height="${MK}" fill="#000"/>`);
+  SESCODE.forEach(([x, y], i) => {
+    const on = (i === 0 && o.ses === 1) || (i === 1 && o.ses === 2) || (i === 2 && o.tipo === 'K');
+    s += on ? `<rect x="${x - 2}" y="${y - 2}" width="4" height="4" fill="#000"/>` : '';
+  });
+  const ses = o.ses === 1 ? 'Primera sesión' : 'Segunda sesión';
+  const pruebas = o.ses === 1 ? 'Matemáticas · Lectura Crítica · Sociales y Ciudadanas · Ciencias Naturales' : 'Sociales y Ciudadanas · Matemáticas · Ciencias Naturales · Inglés';
+  const T = (x, y, t, sz, w, fill, anchor) => `<text x="${x}" y="${y}" font-size="${sz}" font-weight="${w || 400}" fill="${fill || '#111'}"${anchor ? ` text-anchor="${anchor}"` : ''}>${escX(t)}</text>`;
+  s += T(21, 15.6, o.tipo === 'K' ? 'CLAVE DE RESPUESTAS' : 'HOJA DE RESPUESTAS', 5.2, 700);
+  s += T(21, 21.4, `Simulacro Saber 11 · ${ses}`, 3.6, 600, '#333');
+  s += T(21, 25.6, pruebas, 2.5, 400, '#555');
+  if (o.tipo === 'K') {
+    s += `<rect x="21" y="29" width="138" height="13" rx="2" fill="none" stroke="#111" stroke-width="0.4"/>`;
+    s += T(25, 37.6, 'Uso exclusivo del docente: rellene la respuesta correcta.', 3.2, 600);
+  } else {
+    s += T(21, 31.5, 'ESTUDIANTE', 2.3, 700, '#555');
+    if (o.tipo === 'E') s += T(21, 38, o.nombre, String(o.nombre).length > 42 ? 3.8 : 4.6, 700);
+    else s += `<line x1="21" y1="38.6" x2="159" y2="38.6" stroke="#999" stroke-width="0.3"/>` + T(21, 42.2, 'Escribe tu nombre completo', 2.2, 400, '#777');
+  }
+  const info = o.tipo === 'K' ? [] : [['Curso', o.curso], ['Documento', o.id && !/^L/.test(o.id) ? o.id : ''], ['Sede', o.sede]];
+  let ix = 21; info.forEach(([k, v]) => { s += T(ix, 47.5, k + ':', 2.5, 700, '#555'); const w = k.length * 1.6 + 2.2; s += v ? T(ix + w, 47.5, v, 2.9, 600) : `<line x1="${ix + w}" y1="47.9" x2="${ix + w + 22}" y2="47.9" stroke="#aaa" stroke-width="0.25"/>`; ix += w + Math.max(24, String(v || '').length * 1.75 + 6); });
+  s += T(21, 53, 'Simulacro:', 2.5, 700, '#555') + (o.simulacro ? T(36, 53, o.simulacro, 2.9, 600) : `<line x1="36" y1="53.4" x2="90" y2="53.4" stroke="#aaa" stroke-width="0.25"/>`);
+  s += T(96, 53, 'Fecha:', 2.5, 700, '#555') + `<line x1="106" y1="53.4" x2="135" y2="53.4" stroke="#aaa" stroke-width="0.25"/>`;
+  // instrucciones con ejemplo
+  s += T(21, 60.6, 'Usa lápiz No. 2 y rellena todo el círculo:', 2.6, 600, '#333');
+  s += bub(85, 59.7, 'A', true) + T(88.5, 60.6, 'Así', 2.4, 700, '#1a7f37');
+  s += bub(102, 59.7, 'B') + `<path d="M100.6 58.3l2.8 2.8M103.4 58.3l-2.8 2.8" stroke="#000" stroke-width="0.45"/>` + bub(109, 59.7, 'C') + `<path d="M107.6 60l1 1 2-2.4" stroke="#000" stroke-width="0.45" fill="none"/>` + T(112.5, 60.6, 'No así. Borra bien si cambias.', 2.4, 700, '#b42318');
+  // QR
+  if (o.tipo !== 'X') {
+    s += `<rect x="${QRBOX.x - 1.5}" y="${QRBOX.y - 1.5}" width="${QRBOX.s + 3}" height="${QRBOX.s + 3}" fill="#fff"/>`;
+    s += qrSVG(qrPayload(o), QRBOX.x, QRBOX.y, QRBOX.s);
+    s += T(QRBOX.x + QRBOX.s / 2, QRBOX.y + QRBOX.s + 4, 'No escribas sobre el código', 2, 400, '#666', 'middle');
+  }
+  s += `<line x1="21" y1="65" x2="${PW - 21}" y2="65" stroke="#111" stroke-width="0.3"/>`;
+  // preguntas
+  if (o.ses === 2) {
+    s += T(21, 68.8, 'Preguntas 1 a 79', 2.4, 700, '#555');
+    s += `<line x1="21" y1="177" x2="${PW - 21}" y2="177" stroke="#111" stroke-width="0.3"/>`;
+    s += T(21, 181.4, 'Inglés · preguntas 80 a 134', 2.6, 700, '#333') + T(80, 181.4, '80-89: letras A a H   ·   90-114: A, B o C   ·   115-134: A, B, C o D', 2.3, 400, '#555');
+  } else s += T(21, 68.8, 'Preguntas 1 a 120', 2.4, 700, '#555');
+  L.forEach(qq => {
+    s += T(qq.x0 + 6.6, qq.y + 1.05, qq.n, 2.9, qq.n % 5 === 0 ? 800 : 600, '#111', 'end');
+    qq.b.forEach(b => s += bub(b.x, b.y, b.l));
+  });
+  s += T(PW / 2, PH - 5.2, `${o.colegio || 'I.E. Julio Pérez Ferrero'} · Plataforma ICFES Saber 11`, 2, 400, '#777', 'middle');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${PW} ${PH}" width="${PW}mm" height="${PH}mm" font-family="Arial, Helvetica, sans-serif">${s}</svg>`;
+  function bub(x, y, l, fill) {
+    return `<circle cx="${x}" cy="${y}" r="${R}" fill="${fill ? '#111' : '#fff'}" stroke="#666" stroke-width="0.28"/>` + (fill ? '' : `<text x="${x}" y="${y + 0.85}" font-size="2.35" text-anchor="middle" fill="#9a9a9a" font-weight="700">${l}</text>`);
+  }
+}
+
+// ── Álgebra: homografía ─────────────────────────────
+function homography(src, dst) { // src,dst: 4 puntos [x,y]; devuelve f(x,y)->[u,v]
+  const A = [], b = [];
+  for (let i = 0; i < 4; i++) {
+    const [x, y] = src[i], [u, v] = dst[i];
+    A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
+    A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v);
+  }
+  const h = solve(A, b); if (!h) return null;
+  const f = (x, y) => { const w = h[6] * x + h[7] * y + 1; return [(h[0] * x + h[1] * y + h[2]) / w, (h[3] * x + h[4] * y + h[5]) / w]; };
+  f.h = h; return f;
+}
+function solve(A, b) {
+  const n = b.length, M = A.map((r, i) => r.concat(b[i]));
+  for (let c = 0; c < n; c++) {
+    let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+    if (Math.abs(M[p][c]) < 1e-12) return null;
+    [M[c], M[p]] = [M[p], M[c]];
+    for (let r = 0; r < n; r++) if (r !== c) { const f = M[r][c] / M[c][c]; for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k]; }
+  }
+  return M.map((r, i) => r[n] / r[i]);
+}
+
+// ── Imagen en grises ────────────────────────────────
+function grayFrom(canvas) {
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const { width: w, height: h } = canvas, d = ctx.getImageData(0, 0, w, h).data, g = new Uint8ClampedArray(w * h);
+  for (let i = 0, j = 0; i < g.length; i++, j += 4) g[i] = (d[j] * 77 + d[j + 1] * 150 + d[j + 2] * 29) >> 8;
+  return { g, w, h };
+}
+function sample(img, x, y) {
+  const { g, w, h } = img;
+  if (x < 0 || y < 0 || x >= w - 1 || y >= h - 1) return 255;
+  const x0 = x | 0, y0 = y | 0, fx = x - x0, fy = y - y0, i = y0 * w + x0;
+  return (g[i] * (1 - fx) + g[i + 1] * fx) * (1 - fy) + (g[i + w] * (1 - fx) + g[i + w + 1] * fx) * fy;
+}
+
+// ── Detección de las marcas negras ──────────────────
+function blobs(img) {
+  const { g, w, h } = img, n = w * h;
+  const I = new Float64Array((w + 1) * (h + 1));
+  for (let y = 0; y < h; y++) { let rs = 0; for (let x = 0; x < w; x++) { rs += g[y * w + x]; I[(y + 1) * (w + 1) + x + 1] = I[y * (w + 1) + x + 1] + rs; } }
+  const bs = Math.max(8, Math.round(Math.min(w, h) / 10)), hb = bs >> 1;
+  const dark = new Uint8Array(n);
+  for (let y = 0; y < h; y++) {
+    const y0 = Math.max(0, y - hb), y1 = Math.min(h, y + hb + 1);
+    for (let x = 0; x < w; x++) {
+      const x0 = Math.max(0, x - hb), x1 = Math.min(w, x + hb + 1);
+      const s = I[y1 * (w + 1) + x1] - I[y0 * (w + 1) + x1] - I[y1 * (w + 1) + x0] + I[y0 * (w + 1) + x0];
+      const mean = s / ((x1 - x0) * (y1 - y0));
+      dark[y * w + x] = g[y * w + x] < mean * 0.7 && g[y * w + x] < 170 ? 1 : 0;
+    }
+  }
+  const lab = new Int32Array(n), stack = new Int32Array(n), out = [];
+  let id = 0;
+  for (let p = 0; p < n; p++) {
+    if (!dark[p] || lab[p]) continue;
+    id++; let sp = 0; stack[sp++] = p; lab[p] = id;
+    let a = 0, sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0, mnx = w, mny = h, mxx = 0, mxy = 0, edge = false;
+    while (sp) {
+      const q = stack[--sp], x = q % w, y = (q / w) | 0;
+      a++; sx += x; sy += y; sxx += x * x; syy += y * y; sxy += x * y;
+      if (x < mnx) mnx = x; if (x > mxx) mxx = x; if (y < mny) mny = y; if (y > mxy) mxy = y;
+      if (x === 0 || y === 0 || x === w - 1 || y === h - 1) edge = true;
+      if (x > 0 && dark[q - 1] && !lab[q - 1]) { lab[q - 1] = id; stack[sp++] = q - 1; }
+      if (x < w - 1 && dark[q + 1] && !lab[q + 1]) { lab[q + 1] = id; stack[sp++] = q + 1; }
+      if (y > 0 && dark[q - w] && !lab[q - w]) { lab[q - w] = id; stack[sp++] = q - w; }
+      if (y < h - 1 && dark[q + w] && !lab[q + w]) { lab[q + w] = id; stack[sp++] = q + w; }
+    }
+    if (a < 10 || edge) continue;
+    const cx = sx / a, cy = sy / a, vxx = sxx / a - cx * cx, vyy = syy / a - cy * cy, vxy = sxy / a - cx * cy;
+    const det = vxx * vyy - vxy * vxy; if (det <= 0) continue;
+    const solid = a / Math.sqrt(det); // 12 para un cuadrado lleno, 12,6 para un círculo lleno
+    const bw = mxx - mnx + 1, bh = mxy - mny + 1;
+    if (solid < 9.8 || solid > 14.2 || bw / bh > 2.2 || bh / bw > 2.2) continue;
+    out.push({ x: cx, y: cy, a, bw, bh });
+  }
+  return out;
+}
+
+// Elige las marcas: prueba combinaciones de 4 candidatos y se queda con la que mejor explica las 6 marcas
+const MKEYS = ['TL', 'TR', 'MR', 'BR', 'BL', 'ML']; // en orden alrededor de la hoja
+function locateSheet(img) {
+  const all = blobs(img).sort((p, q) => q.a - p.a);
+  if (all.length < 4) return null;
+  // grupo de candidatos de tamaño parecido (las marcas miden igual)
+  // el grupo más grande en tamaño que tenga al menos 4 piezas parecidas (las burbujas rellenas son más pequeñas)
+  const top = all.slice(0, 40); let cand = [];
+  for (const c of top) { const g = top.filter(o => o.a >= c.a / 2 && o.a <= c.a * 1.25); if (g.length >= 4) { cand = g; break; } }
+  cand = cand.slice(0, 9);
+  if (cand.length < 4) return null;
+  const subsets = [];
+  for (let a = 0; a < 6; a++) for (let b = a + 1; b < 6; b++) for (let c = b + 1; c < 6; c++) for (let d = c + 1; d < 6; d++) {
+    const s = [a, b, c, d].map(i => MKEYS[i]);
+    if (['TL', 'ML', 'BL'].every(k => s.includes(k)) || ['TR', 'MR', 'BR'].every(k => s.includes(k))) continue;
+    subsets.push(s); // ya vienen en orden alrededor de la hoja
+  }
+  const sheetArea = Math.abs(polyArea([MARKS.TL, MARKS.TR, MARKS.BR, MARKS.BL].map(([x, y]) => ({ x, y }))));
+  let best = null;
+  const n = cand.length;
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) for (let k = j + 1; k < n; k++) for (let l = k + 1; l < n; l++) {
+    const four = [cand[i], cand[j], cand[k], cand[l]];
+    const cx = four.reduce((s, c) => s + c.x, 0) / 4, cy = four.reduce((s, c) => s + c.y, 0) / 4;
+    four.sort((p, q) => Math.atan2(p.y - cy, p.x - cx) - Math.atan2(q.y - cy, q.x - cx)); // orden horario (y hacia abajo)
+    if (!convex(four)) continue;
+    for (const sub of subsets) for (let r = 0; r < 4; r++) {
+      const imgPts = [0, 1, 2, 3].map(t => four[(t + r) % 4]);
+      const H = homography(sub.map(k => MARKS[k]), imgPts.map(c => [c.x, c.y])); if (!H) continue;
+      // el área de la hoja en la imagen debe ser razonable y sin espejo
+      const corners = ['TL', 'TR', 'BR', 'BL'].map(k => { const [x, y] = H(...MARKS[k]); return { x, y }; });
+      const ar = polyArea(corners); if (ar <= 0 || !convex(corners)) continue;
+      const scale = Math.sqrt(ar / sheetArea), tol = scale * 4.5, expA = (MK * scale) ** 2;
+      let m = 0, err = 0; const pts = {}, used = new Set();
+      for (const key of MKEYS) {
+        const [u, v] = H(...MARKS[key]); let bb = null, bd = tol;
+        for (const c of all) { if (used.has(c)) continue; const d = Math.hypot(c.x - u, c.y - v); if (d < bd && c.a > expA * 0.45 && c.a < expA * 2.2) { bd = d; bb = c; } }
+        if (bb) { m++; err += bd; pts[key] = bb; used.add(bb); } else pts[key] = null;
+      }
+      if (m < 4) continue;
+      const sc = m * 1000 - err / Math.max(1, scale);
+      if (!best || sc > best.sc) best = { sc, m, H, pts };
+    }
+  }
+  if (!best) return null;
+  if (best.m < 5) best.weak = true; // con solo 4 marcas no se puede saber cuál es cuál
+  return best;
+}
+function convex(p) {
+  let sign = 0;
+  for (let i = 0; i < p.length; i++) {
+    const a = p[i], b = p[(i + 1) % p.length], c = p[(i + 2) % p.length];
+    const z = (b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x);
+    if (Math.abs(z) < 1e-6) return false; const s = Math.sign(z);
+    if (sign && s !== sign) return false; sign = s;
+  }
+  return true;
+}
+function polyArea(p) { let s = 0; for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length]; s += a.x * b.y - b.x * a.y; } return s / 2; }
+
+// Ajuste fino del centro de cada marca en la imagen completa
+function refine(img, p, rad) {
+  const { g, w, h } = img; let mn = 255, mx = 0;
+  const x0 = Math.max(0, Math.round(p.x - rad)), x1 = Math.min(w - 1, Math.round(p.x + rad)), y0 = Math.max(0, Math.round(p.y - rad)), y1 = Math.min(h - 1, Math.round(p.y + rad));
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const v = g[y * w + x]; if (v < mn) mn = v; if (v > mx) mx = v; }
+  const t = (mn + mx) / 2; let a = 0, sx = 0, sy = 0;
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (g[y * w + x] < t) { a++; sx += x; sy += y; }
+  return a ? { x: sx / a, y: sy / a } : { x: p.x, y: p.y };
+}
+
+// Construye el mapeo hoja(mm) → imagen con 4 o 6 marcas
+function makeMapper(pts) {
+  const P = k => [pts[k].x, pts[k].y];
+  const full = homography([MARKS.TL, MARKS.TR, MARKS.BR, MARKS.BL], [P('TL'), P('TR'), P('BR'), P('BL')]);
+  if (!pts.ML || !pts.MR) return full;
+  const top = homography([MARKS.TL, MARKS.TR, MARKS.MR, MARKS.ML], [P('TL'), P('TR'), P('MR'), P('ML')]);
+  const bot = homography([MARKS.ML, MARKS.MR, MARKS.BR, MARKS.BL], [P('ML'), P('MR'), P('BR'), P('BL')]);
+  if (!top || !bot) return full;
+  // mezcla suave alrededor de la línea media para no crear un salto
+  const yM = PH / 2, band = 20;
+  return (x, y) => {
+    if (y < yM - band) return top(x, y);
+    if (y > yM + band) return bot(x, y);
+    const a = top(x, y), b = bot(x, y), t = (y - (yM - band)) / (2 * band);
+    return [a[0] * (1 - t) + b[0] * t, a[1] * (1 - t) + b[1] * t];
+  };
+}
+
+// Oscuridad de una zona circular, relativa al papel alrededor
+const INNER = [], RING = [];
+for (let dy = -1.3; dy <= 1.301; dy += 0.26) for (let dx = -1.3; dx <= 1.301; dx += 0.26) if (dx * dx + dy * dy <= 1.32 * 1.32) INNER.push([dx, dy]);
+for (let i = 0; i < 28; i++) { const t = i / 28 * Math.PI * 2; RING.push([Math.cos(t) * 2.85, Math.sin(t) * 2.85]); }
+function darkness(img, M, x, y) {
+  let s = 0; INNER.forEach(([dx, dy]) => { const [u, v] = M(x + dx, y + dy); s += sample(img, u, v); });
+  const mean = s / INNER.length;
+  const ring = RING.map(([dx, dy]) => { const [u, v] = M(x + dx, y + dy); return sample(img, u, v); }).sort((a, b) => a - b);
+  const white = Math.max(ring[Math.floor(ring.length * 0.8)], 40);
+  return Math.max(0, Math.min(1, (white - mean) / white));
+}
+function boxDark(img, M, cx, cy, half) {
+  let s = 0, n = 0; for (let dy = -half; dy <= half; dy += half / 3) for (let dx = -half; dx <= half; dx += half / 3) { const [u, v] = M(cx + dx, cy + dy); s += sample(img, u, v); n++; }
+  const ring = []; for (let i = 0; i < 16; i++) { const t = i / 16 * Math.PI * 2; const [u, v] = M(cx + Math.cos(t) * (half + 2.2), cy + Math.sin(t) * (half + 2.2)); ring.push(sample(img, u, v)); }
+  ring.sort((a, b) => a - b); const white = Math.max(ring[12], 40);
+  return Math.max(0, (white - s / n) / white);
+}
+function otsu(vals) {
+  const bins = new Array(101).fill(0); vals.forEach(v => bins[Math.min(100, Math.round(v * 100))]++);
+  const tot = vals.length; let sum = 0; bins.forEach((c, i) => sum += i * c);
+  let sB = 0, wB = 0, best = 0, thr = 33;
+  for (let i = 0; i <= 100; i++) {
+    wB += bins[i]; if (!wB) continue; const wF = tot - wB; if (!wF) break;
+    sB += i * bins[i]; const mB = sB / wB, mF = (sum - sB) / wF, v = wB * wF * (mB - mF) * (mB - mF);
+    if (v > best) { best = v; thr = i; }
+  }
+  return thr / 100;
+}
+
+
+// Ajuste local por fila: busca el corrimiento (por curvatura del papel) que mejor calza con los círculos impresos
+const RING_IN = [], RING_OUT = [];
+for (let i = 0; i < 16; i++) { const t = i / 16 * Math.PI * 2; RING_IN.push([Math.cos(t) * R, Math.sin(t) * R]); RING_OUT.push([Math.cos(t) * (R + 0.85), Math.sin(t) * (R + 0.85)]); }
+function rowFit(img, M, q, ox, oy) {
+  let s = 0;
+  for (const b of q.b) {
+    let a = 0, c = 0;
+    for (let i = 0; i < 16; i++) {
+      const p = M(b.x + ox + RING_IN[i][0], b.y + oy + RING_IN[i][1]); a += sample(img, p[0], p[1]);
+      const o = M(b.x + ox + RING_OUT[i][0], b.y + oy + RING_OUT[i][1]); c += sample(img, o[0], o[1]);
+    }
+    s += (c - a) / 16;
+  }
+  return s / q.b.length;
+}
+function alignRows(img, M, L) {
+  const raw = L.map(q => {
+    let best = [0, 0], bv = -1e9;
+    for (let dy = -2.4; dy <= 2.401; dy += 0.6) for (let dx = -2.4; dx <= 2.401; dx += 0.6) { const v = rowFit(img, M, q, dx, dy); if (v > bv) { bv = v; best = [dx, dy]; } }
+    const [cx, cy] = best;
+    for (let dy = -0.45; dy <= 0.451; dy += 0.15) for (let dx = -0.45; dx <= 0.451; dx += 0.15) { const v = rowFit(img, M, q, cx + dx, cy + dy); if (v > bv) { bv = v; best = [cx + dx, cy + dy]; } }
+    return best;
+  });
+  // suavizado: mediana con las filas vecinas de la misma columna
+  const med = a => a.slice().sort((x, y) => x - y)[a.length >> 1];
+  return L.map((q, i) => {
+    const nb = [];
+    for (let j = i - 2; j <= i + 2; j++) if (L[j] && L[j].x0 === q.x0 && Math.abs(L[j].y - q.y) < 15) nb.push(raw[j]);
+    return [med(nb.map(o => o[0])), med(nb.map(o => o[1]))];
+  });
+}
+
+// ── Lectura completa de una foto ────────────────────
+// canvas: imagen completa. Devuelve {ok, msg, M, rot, ses, qr, answers, scores, thr}
+async function readSheet(canvas, forceSes) {
+  const full = grayFrom(canvas);
+  // detección en tamaño reducido
+  const sc = Math.min(1, 900 / Math.max(full.w, full.h));
+  let small = full;
+  if (sc < 1) {
+    const c = document.createElement('canvas'); c.width = Math.round(full.w * sc); c.height = Math.round(full.h * sc);
+    c.getContext('2d').drawImage(canvas, 0, 0, c.width, c.height); small = grayFrom(c);
+  }
+  const loc = locateSheet(small);
+  if (!loc || loc.weak) return { ok: false, msg: 'No encontré al menos 5 de las 6 marcas negras. Toma la foto con la hoja completa, de frente y sobre una superficie lisa.' };
+  const pts = {};
+  const pTL = loc.H(...MARKS.TL), pTR = loc.H(...MARKS.TR);
+  const side = Math.hypot(pTL[0] - pTR[0], pTL[1] - pTR[1]) / sc;
+  const rad = side / (PW - 24) * MK * 0.95;
+  MKEYS.forEach(k => { const p = loc.pts[k]; if (p) pts[k] = refine(full, { x: p.x / sc, y: p.y / sc }, rad); else { const [u, v] = loc.H(...MARKS[k]); pts[k] = { x: u / sc, y: v / sc, pred: true }; } });
+  let M = makeMapper(pts);
+  // ¿hoja al revés? el QR tiene más tinta que la zona opuesta
+  const flip = { TL: pts.BR, TR: pts.BL, BR: pts.TL, BL: pts.TR, ML: pts.MR, MR: pts.ML };
+  const Mf = makeMapper(flip);
+  const qrInk = (MM) => boxDark(full, MM, QRBOX.x + QRBOX.s / 2, QRBOX.y + QRBOX.s / 2, QRBOX.s / 2 - 2);
+  let usedPts = pts;
+  if (qrInk(Mf) > qrInk(M) + 0.05) { M = Mf; usedPts = flip; }
+  // QR
+  const qr = decodeQR(canvas, M);
+  // sesión: por el QR o por los cuadritos de abajo
+  const code = SESCODE.map(([x, y]) => boxDark(full, M, x, y, 1.6));
+  let ses = forceSes || (qr && (qr.ses === 1 || qr.ses === 2) ? qr.ses : (code[0] > code[1] ? 1 : 2));
+  const isKey = qr ? qr.tipo === 'K' : code[2] > 0.35;
+  const L = LAYOUT[ses];
+  const offs = alignRows(full, M, L);
+  const scores = L.map((q, i) => q.b.map(b => darkness(full, M, b.x + offs[i][0], b.y + offs[i][1])));
+  const flat = scores.flat();
+  let thr = otsu(flat);
+  const hi = flat.filter(v => v >= thr), lo = flat.filter(v => v < thr);
+  const avg = a => a.reduce((s, v) => s + v, 0) / (a.length || 1);
+  if (!hi.length || avg(hi) - avg(lo) < 0.18) thr = 0.33;
+  thr = Math.max(0.22, Math.min(0.4, thr));
+  const answers = L.map((q, i) => {
+    const s = scores[i], ord = s.map((v, k) => [v, k]).sort((a, b) => b[0] - a[0]);
+    if (ord[0][0] < thr) return '-';
+    if (ord[1] && ord[1][0] >= thr && (ord[1][0] >= ord[0][0] * 0.72 || ord[1][0] >= 0.4)) return '*';
+    return q.opts[ord[0][1]];
+  }).join('');
+  const doubt = L.map((q, i) => { const m = Math.max(...scores[i]); return m >= thr && m < thr + 0.07 || (m < thr && m > thr - 0.07); });
+  return { ok: true, M, offs, pts: usedPts, weak: !!loc.weak, ses, key: isKey, qr, answers, scores, thr, doubt };
+}
+
+function decodeQR(canvas, M) {
+  if (typeof jsQR !== 'function') return null;
+  const tryImg = (c) => {
+    const d = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, c.width, c.height);
+    const r = jsQR(d.data, c.width, c.height, { inversionAttempts: 'attemptBoth' });
+    if (!r) return null;
+    let txt = r.data;
+    try { if (r.binaryData && r.binaryData.length) txt = new TextDecoder('utf-8', { fatal: false }).decode(new Uint8Array(r.binaryData)); } catch (e) {}
+    return parsePayload(txt);
+  };
+  // 1) imagen corregida (sin perspectiva) de la zona del QR
+  const pad = 5, x0 = QRBOX.x - pad, y0 = QRBOX.y - pad, sz = QRBOX.s + 2 * pad;
+  const src = canvas.getContext('2d', { willReadFrequently: true });
+  const img = grayFrom(canvas);
+  for (const ppm of [10, 7, 14]) {
+    const N = Math.round(sz * ppm), c = document.createElement('canvas'); c.width = c.height = N;
+    const ctx = c.getContext('2d'), id = ctx.createImageData(N, N);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const [u, v] = M(x0 + x / ppm, y0 + y / ppm), g = sample(img, u, v), k = (y * N + x) * 4;
+      id.data[k] = id.data[k + 1] = id.data[k + 2] = g; id.data[k + 3] = 255;
+    }
+    ctx.putImageData(id, 0, 0);
+    const r = tryImg(c); if (r) return r;
+  }
+  // 2) recorte directo de la foto
+  const cs = [[x0, y0], [x0 + sz, y0], [x0, y0 + sz], [x0 + sz, y0 + sz]].map(([x, y]) => M(x, y));
+  const bx0 = Math.max(0, Math.min(...cs.map(c => c[0])) | 0), by0 = Math.max(0, Math.min(...cs.map(c => c[1])) | 0);
+  const bx1 = Math.min(canvas.width, Math.max(...cs.map(c => c[0])) | 0), by1 = Math.min(canvas.height, Math.max(...cs.map(c => c[1])) | 0);
+  if (bx1 - bx0 > 20 && by1 - by0 > 20) {
+    const c = document.createElement('canvas'); c.width = bx1 - bx0; c.height = by1 - by0;
+    c.getContext('2d').putImageData(src.getImageData(bx0, by0, c.width, c.height), 0, 0);
+    const r = tryImg(c); if (r) return r;
+  }
+  return null;
+}
+
+// Imagen corregida de la hoja para mostrar en pantalla (ppm píxeles por mm)
+function rectified(canvas, M, ppm) {
+  const img = grayFrom(canvas), W = Math.round(PW * ppm), H = Math.round(PH * ppm);
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const ctx = c.getContext('2d'), id = ctx.createImageData(W, H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const [u, v] = M(x / ppm, y / ppm), g = sample(img, u, v), k = (y * W + x) * 4;
+    id.data[k] = id.data[k + 1] = id.data[k + 2] = g; id.data[k + 3] = 255;
+  }
+  ctx.putImageData(id, 0, 0); return c;
+}
+
+</script>
+<script>
+// ══════════ APLICACIÓN ══════════
+const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
+const SKEY = 'icfes.lector.v1';
+const AREAS = ['LC', 'MAT', 'SOC', 'CN', 'ING'];
+const ACOL = { LC: 'var(--lc)', MAT: 'var(--mat)', SOC: 'var(--soc)', CN: 'var(--cn)', ING: 'var(--ing)' };
+let DATA = load();
+function load() {
+  try { const d = JSON.parse(localStorage.getItem(SKEY) || 'null'); if (d && d.sims) return d; } catch (e) {}
+  return { sims: [], cur: null, lista: [] };
+}
+function save() { try { localStorage.setItem(SKEY, JSON.stringify(DATA)); } catch (e) { toast('No se pudo guardar en este dispositivo (memoria llena).'); } }
+function newSim(name) {
+  const s = { id: 's' + Date.now().toString(36), name: name || 'Simulacro ' + (DATA.sims.length + 1), fecha: new Date().toISOString().slice(0, 10), keys: { 1: '', 2: '' }, orden: { ...DEFAULT_ORDEN }, res: {} };
+  DATA.sims.push(s); DATA.cur = s.id; save(); return s;
+}
+function sim() { let s = DATA.sims.find(x => x.id === DATA.cur); if (!s) s = DATA.sims[0] || newSim('Simulacro 1'); DATA.cur = s.id; return s; }
+const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const norm = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+function hashId(t) { let h = 2166136261; for (const c of t) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return 'L' + (h >>> 0).toString(36); }
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2600); }
+function beep() { try { const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = 1320; o.connect(g); g.connect(a.destination); g.gain.value = .15; o.start(); o.stop(a.currentTime + .12); } catch (e) {} try { navigator.vibrate && navigator.vibrate(60); } catch (e) {} }
+
+// ── Pestañas ──────────────────────────────────────
+function showTab(t) {
+  $$('.tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t));
+  $$('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + t));
+  if (t !== 'escanear') stopCam();
+  if (t === 'resultados') renderResults();
+  if (t === 'hojas') renderList();
+  if (t === 'escanear') updateCount();
+}
+$$('.tabs [data-tab]').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+
+// ── Simulacro ─────────────────────────────────────
+function renderSimSel() {
+  const s = sim();
+  $('#simSel').innerHTML = DATA.sims.map(x => `<option value="${x.id}"${x.id === s.id ? ' selected' : ''}>${esc(x.name)}</option>`).join('');
+  $('#simName').value = s.name; $('#simDate').value = s.fecha || '';
+  $('#key1').value = s.keys[1] || ''; $('#key2').value = s.keys[2] || '';
+  $('#ord1').value = s.orden[1]; $('#ord2').value = s.orden[2];
+  checkKey(1); checkKey(2); checkOrden(1); checkOrden(2);
+}
+$('#simSel').onchange = e => { DATA.cur = e.target.value; save(); renderSimSel(); };
+$('#simNew').onclick = () => { const n = prompt('Nombre del nuevo simulacro:', 'Simulacro ' + (DATA.sims.length + 1)); if (n === null) return; newSim(n.trim() || undefined); renderSimSel(); showTab('clave'); };
+$('#simName').oninput = e => { sim().name = e.target.value.trim() || 'Simulacro'; save(); const o = $('#simSel').selectedOptions[0]; if (o) o.textContent = sim().name; };
+$('#simDate').onchange = e => { sim().fecha = e.target.value; save(); };
+$('#simDel').onclick = () => {
+  const s = sim(); if (!confirm(`¿Borrar "${s.name}" con sus ${Object.keys(s.res).length} estudiantes escaneados? No se puede deshacer.`)) return;
+  DATA.sims = DATA.sims.filter(x => x !== s); DATA.cur = DATA.sims[0] ? DATA.sims[0].id : null; save(); renderSimSel(); toast('Simulacro borrado');
+};
+
+// Clave: texto → cadena de la longitud de la sesión ('-' = falta)
+function parseKey(txt, ses) {
+  const L = LAYOUT[ses], out = new Array(L.length).fill('-'), warn = [];
+  const t = String(txt || '').toUpperCase().replace(/X/g, '*');
+  const numbered = t.match(/\d+\s*[\.\)\-:=]?\s*[A-H*]/g);
+  if (numbered && numbered.length >= 3) numbered.forEach(m => { const mm = m.match(/(\d+)\s*[\.\)\-:=]?\s*([A-H*])/); const n = +mm[1]; if (n >= 1 && n <= L.length) out[n - 1] = mm[2]; });
+  else { const letters = t.replace(/[^A-H*]/g, ''); for (let i = 0; i < Math.min(letters.length, L.length); i++) out[i] = letters[i]; if (letters.length > L.length) warn.push(`sobran ${letters.length - L.length} letras`); }
+  out.forEach((c, i) => { if (c !== '-' && c !== '*' && !L[i].opts.includes(c)) { warn.push(`la ${i + 1} solo tiene ${L[i].opts.split('').join(', ')}`); out[i] = '-'; } });
+  return { key: out.join(''), warn };
+}
+function checkKey(ses) {
+  const s = sim(), r = parseKey($('#key' + ses).value, ses), L = LAYOUT[ses].length;
+  const have = r.key.replace(/-/g, '').length, miss = [];
+  r.key.split('').forEach((c, i) => { if (c === '-') miss.push(i + 1); });
+  const m = $('#key' + ses + 'm');
+  if (!$('#key' + ses).value.trim()) { m.className = 'msg'; m.textContent = 'Sin clave todavía.'; }
+  else if (have === L && !r.warn.length) { m.className = 'msg okk'; m.textContent = `✓ Completa: ${L} de ${L}` + (r.key.includes('*') ? ` · ${r.key.split('*').length - 1} anulada(s)` : ''); }
+  else { m.className = 'msg err'; m.textContent = `${have} de ${L}` + (miss.length ? ` · faltan: ${rangeTxt(miss)}` : '') + (r.warn.length ? ' · ' + r.warn.slice(0, 3).join(' · ') : ''); }
+  s.keys[ses] = have ? r.key : '';
+}
+function rangeTxt(a) { const out = []; let st = a[0], pv = a[0]; for (let i = 1; i <= a.length; i++) { if (a[i] === pv + 1) { pv = a[i]; continue; } out.push(st === pv ? st : st + '-' + pv); st = pv = a[i]; } return out.slice(0, 6).join(', ') + (out.length > 6 ? '…' : ''); }
+[1, 2].forEach(ses => { $('#key' + ses).oninput = () => { checkKey(ses); save(); }; $('#ord' + ses).oninput = () => { checkOrden(ses); save(); }; });
+function checkOrden(ses) {
+  const s = sim(), v = $('#ord' + ses).value, r = parseOrden(v, ses), m = $('#ord' + ses + 'm');
+  const miss = []; for (let i = 1; i < r.map.length; i++) if (!r.map[i]) miss.push(i);
+  s.orden[ses] = v;
+  if (r.errs.length) { m.className = 'msg err'; m.textContent = 'No entiendo: ' + r.errs.join(' · '); }
+  else if (miss.length) { m.className = 'msg err'; m.textContent = 'Preguntas sin prueba: ' + rangeTxt(miss); }
+  else { m.className = 'msg okk'; m.textContent = '✓ ' + countAreas(r.map); }
+}
+function countAreas(map) { const c = {}; map.forEach(a => { if (a) c[a] = (c[a] || 0) + 1; }); return Object.entries(c).map(([a, n]) => `${a} ${n}`).join(' · '); }
+$('#ordReset').onclick = () => { const s = sim(); s.orden = { ...DEFAULT_ORDEN }; $('#ord1').value = s.orden[1]; $('#ord2').value = s.orden[2]; checkOrden(1); checkOrden(2); save(); };
+
+// ── Lista de estudiantes ──────────────────────────
+function addStudents(arr) {
+  let n = 0;
+  arr.forEach(st => {
+    st.nombre = String(st.nombre || '').replace(/\s+/g, ' ').trim(); if (!st.nombre) return;
+    st.curso = String(st.curso || '').trim(); st.sede = String(st.sede || '').trim(); st.doc = String(st.doc || '').replace(/\s/g, '');
+    st.id = st.doc || hashId(norm(st.nombre) + '|' + norm(st.curso));
+    const i = DATA.lista.findIndex(x => x.id === st.id); if (i >= 0) DATA.lista[i] = st; else { DATA.lista.push(st); n++; }
+  });
+  DATA.lista.sort((a, b) => (a.curso || '').localeCompare(b.curso || '', 'es', { numeric: true }) || a.nombre.localeCompare(b.nombre, 'es'));
+  save(); return n;
+}
+$('#listFile').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return; e.target.value = '';
+  try {
+    const wb = XLSX.read(await f.arrayBuffer(), { type: 'array' }); let added = 0, found = 0;
+    wb.SheetNames.forEach(sn => {
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: '' }).filter(r => r.some(c => String(c).trim()));
+      if (!rows.length) return;
+      let hi = -1, map = null;
+      for (let i = 0; i < Math.min(10, rows.length); i++) { const m = detectCols(rows[i]); if (m.nombre >= 0 || m.ape >= 0) { hi = i; map = m; break; } }
+      if (!map) map = { nombre: 0, doc: -1, curso: -1, sede: -1, ape: -1, nom: -1 };
+      const body = rows.slice(hi + 1);
+      const sts = body.map(r => {
+        const g = k => map[k] >= 0 ? String(r[map[k]] ?? '').trim() : '';
+        const nombre = map.ape >= 0 && map.nom >= 0 ? `${g('nom')} ${g('ape')}` : (g('nombre') || `${g('nom')} ${g('ape')}`);
+        return { nombre, doc: g('doc'), curso: g('curso') || (wb.SheetNames.length > 1 ? sn : ''), sede: g('sede') };
+      });
+      found += sts.filter(s => s.nombre.trim()).length; added += addStudents(sts);
+    });
+    msg('#listMsg', found ? `Listo: ${found} estudiantes leídos (${added} nuevos).` : 'No encontré nombres en el archivo.', !found);
+    renderList();
+  } catch (err) { msg('#listMsg', 'No pude leer ese archivo. Prueba con .xlsx o .csv.', 1); }
+};
+function detectCols(hdr) {
+  const m = { nombre: -1, doc: -1, curso: -1, sede: -1, ape: -1, nom: -1 };
+  hdr.forEach((h, i) => {
+    const t = norm(h); if (!t) return;
+    if (m.ape < 0 && /apellido/.test(t)) m.ape = i;
+    else if (m.nom < 0 && /^nombres?$/.test(t)) m.nom = i;
+    else if (m.doc < 0 && /documento|identific|^doc\b|tarjeta|cedula|^ti$|^id$|codigo|numero/.test(t)) m.doc = i;
+    else if (m.curso < 0 && /curso|grado|grupo/.test(t)) m.curso = i;
+    else if (m.sede < 0 && /\bsede\b/.test(t)) m.sede = i;
+    else if (m.nombre < 0 && /nombre|estudiante|alumno/.test(t)) m.nombre = i;
+  });
+  if (m.nombre < 0 && m.nom >= 0 && m.ape < 0) { m.nombre = m.nom; m.nom = -1; }
+  return m;
+}
+function msg(sel, t, err) { const el = $(sel); el.textContent = t; el.className = 'msg ' + (err ? 'err' : 'okk'); }
+$('#listPasteBtn').onclick = () => { $('#pasteBox').hidden = !$('#pasteBox').hidden; };
+$('#pasteAdd').onclick = () => {
+  const curso = $('#pasteCurso').value.trim(), sede = $('#pasteSede').value.trim();
+  const sts = $('#pasteTxt').value.split(/\n/).map(l => l.split(/\t|;/).map(x => x.trim())).filter(p => p[0]).map(p => {
+    const doc = p.slice(1).find(x => /^\d{5,}$/.test(x.replace(/\D/g, '')) && /^[\d.\s]+$/.test(x)) || '';
+    return { nombre: p[0], doc: doc.replace(/\D/g, ''), curso, sede };
+  });
+  const n = addStudents(sts); $('#pasteTxt').value = ''; msg('#listMsg', `${sts.length} estudiantes agregados (${n} nuevos).`); renderList();
+};
+$('#listClear').onclick = () => { if (!DATA.lista.length || !confirm(`¿Vaciar la lista de ${DATA.lista.length} estudiantes? Los resultados escaneados no se borran.`)) return; DATA.lista = []; save(); renderList(); };
+$('#listTpl').onclick = () => {
+  const wb = XLSX.utils.book_new(), ws = XLSX.utils.aoa_to_sheet([['Nombre del estudiante', 'Documento', 'Curso', 'Sede'], ['Ana María Pérez Rojas', '1090123456', '11-A', 'Principal']]);
+  ws['!cols'] = [{ wch: 36 }, { wch: 16 }, { wch: 10 }, { wch: 16 }]; XLSX.utils.book_append_sheet(wb, ws, 'Lista'); XLSX.writeFile(wb, 'Plantilla lista de estudiantes.xlsx');
+};
+function cursos() { return [...new Set(DATA.lista.map(s => s.curso || 'Sin curso'))]; }
+function renderList() {
+  const cs = cursos();
+  $('#listSummary').innerHTML = DATA.lista.length ? `<p style="margin:10px 0 6px"><b>${DATA.lista.length} estudiantes</b> · ${cs.map(c => `${esc(c)}: ${DATA.lista.filter(s => (s.curso || 'Sin curso') === c).length}`).join(' · ')}</p>
+    <details><summary>Ver la lista</summary><div class="tblwrap" style="max-height:300px"><table><tr><th>Estudiante</th><th>Documento</th><th>Curso</th><th>Sede</th><th></th></tr>${DATA.lista.map(s => `<tr><td>${esc(s.nombre)}</td><td>${esc(s.doc)}</td><td>${esc(s.curso)}</td><td>${esc(s.sede)}</td><td><button class="btn alt" style="min-height:34px;padding:0 10px" data-rm="${esc(s.id)}" aria-label="Quitar a ${esc(s.nombre)}">Quitar</button></td></tr>`).join('')}</table></div></details>`
+    : '<p class="muted">Aún no hay lista. Sin lista puedes imprimir hojas en blanco: el estudiante escribe su nombre.</p>';
+  $$('[data-rm]').forEach(b => b.onclick = () => { DATA.lista = DATA.lista.filter(s => s.id !== b.dataset.rm); save(); renderList(); });
+  const sel = $('#prCurso'), cur = sel.value;
+  sel.innerHTML = `<option value="*">Todos (${DATA.lista.length})</option>` + cs.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+  updatePrintCount(); renderPreview();
+}
+function printJobs() {
+  const ses = [1, 2].filter(n => $('#prS' + n).checked), c = $('#prCurso').value, blank = Math.max(0, Math.min(200, +$('#prBlank').value || 0));
+  const sts = DATA.lista.filter(s => c === '*' || (s.curso || 'Sin curso') === c), s = sim(), simName = $('#prSim').checked ? s.name : '';
+  const jobs = [];
+  ses.forEach(n => {
+    if ($('#prKey').checked) jobs.push({ ses: n, tipo: 'K', simulacro: simName });
+    sts.forEach(st => jobs.push({ ses: n, tipo: 'E', id: st.id, nombre: st.nombre, curso: st.curso, sede: st.sede, simulacro: simName }));
+    for (let i = 0; i < blank; i++) jobs.push({ ses: n, tipo: 'B', simulacro: simName, curso: c !== '*' ? c : '' });
+  });
+  return jobs;
+}
+function updatePrintCount() { const n = printJobs().length; $('#prCount').textContent = n ? `${n} hoja${n > 1 ? 's' : ''}` : 'Elige al menos una sesión'; $('#prGo').disabled = !n; }
+function renderPreview() {
+  const j = printJobs()[0] || { ses: 1, tipo: 'B' };
+  $('#preview').innerHTML = `<p class="muted" style="margin:12px 0 6px">Vista previa de la primera hoja:</p>` + sheetSVG(j);
+}
+['#prS1', '#prS2', '#prCurso', '#prBlank', '#prKey', '#prSim'].forEach(s => $(s).addEventListener('input', () => { updatePrintCount(); renderPreview(); }));
+$('#prGo').onclick = () => {
+  const jobs = printJobs(); if (!jobs.length) return;
+  if (jobs.length > 400 && !confirm(`Son ${jobs.length} hojas. ¿Continuar?`)) return;
+  $('#print').innerHTML = jobs.map(j => `<div class="pg">${sheetSVG(j)}</div>`).join('');
+  setTimeout(() => window.print(), 150);
+};
+
+// ── Escáner ───────────────────────────────────────
+let stream = null, loopT = null, busy = false, stable = 0, lastQuad = null, keyMode = 0, queue = [], current = null;
+const video = $('#video'), ov = $('#overlay');
+async function startCam() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $('#hint').textContent = 'Este navegador no permite usar la cámara. Usa "Subir fotos".'; return; }
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+  } catch (e) { $('#hint').textContent = 'No pude abrir la cámara. Revisa el permiso del navegador o usa "Subir fotos".'; return; }
+  video.srcObject = stream; await video.play().catch(() => {});
+  $('#camOff').style.display = 'none'; $('#shot').disabled = false; $('#camStop').hidden = false;
+  const tr = stream.getVideoTracks()[0], caps = tr.getCapabilities ? tr.getCapabilities() : {};
+  $('#torch').hidden = !caps.torch;
+  try { if ('wakeLock' in navigator) startCam.lock = await navigator.wakeLock.request('screen'); } catch (e) {}
+  stable = 0; loop();
+}
+function stopCam() {
+  clearTimeout(loopT); loopT = null;
+  if (stream) stream.getTracks().forEach(t => t.stop()); stream = null;
+  try { startCam.lock && startCam.lock.release(); } catch (e) {}
+  $('#camOff').style.display = ''; $('#shot').disabled = true; $('#camStop').hidden = true; $('#torch').hidden = true;
+  const c = ov.getContext('2d'); c.clearRect(0, 0, ov.width, ov.height);
+}
+$('#camOn').onclick = startCam; $('#camStop').onclick = stopCam;
+$('#torch').onclick = async () => { const tr = stream && stream.getVideoTracks()[0]; if (!tr) return; startCam.torch = !startCam.torch; try { await tr.applyConstraints({ advanced: [{ torch: startCam.torch }] }); } catch (e) {} };
+const small = document.createElement('canvas');
+function loop() {
+  if (!stream) return;
+  loopT = setTimeout(loop, 220);
+  if (busy || !video.videoWidth || $('#review').classList.contains('on')) return;
+  const vw = video.videoWidth, vh = video.videoHeight, sc = Math.min(1, 760 / Math.max(vw, vh));
+  small.width = Math.round(vw * sc); small.height = Math.round(vh * sc);
+  small.getContext('2d').drawImage(video, 0, 0, small.width, small.height);
+  const loc = locateSheet(grayFrom(small));
+  drawOverlay(loc, small.width, small.height);
+  if (loc && !loc.weak) {
+    const q = ['TL', 'TR', 'BR', 'BL'].map(k => loc.H(...MARKS[k]));
+    const size = Math.hypot(q[0][0] - q[2][0], q[0][1] - q[2][1]);
+    const moved = lastQuad ? Math.max(...q.map((p, i) => Math.hypot(p[0] - lastQuad[i][0], p[1] - lastQuad[i][1]))) / size : 1;
+    lastQuad = q;
+    if (size < Math.hypot(small.width, small.height) * 0.33) { $('#hint').textContent = 'Acércate un poco más a la hoja.'; stable = 0; return; }
+    stable = moved < 0.02 ? stable + 1 : 0;
+    $('#hint').textContent = stable ? 'Quieto… tomando la foto' : 'Hoja encontrada. Mantén el celular quieto.';
+    if (stable >= 3) { stable = 0; capture(); }
+  } else { lastQuad = null; stable = 0; $('#hint').textContent = 'Encuadra la hoja completa: deben verse las 6 marcas negras.'; }
+}
+function drawOverlay(loc, w, h) {
+  const r = ov.getBoundingClientRect(); ov.width = r.width * devicePixelRatio; ov.height = r.height * devicePixelRatio;
+  const c = ov.getContext('2d'); c.clearRect(0, 0, ov.width, ov.height); if (!loc) return;
+  // video con object-fit: cover
+  const s = Math.max(ov.width / w, ov.height / h), ox = (ov.width - w * s) / 2, oy = (ov.height - h * s) / 2;
+  const P = ([x, y]) => [ox + x * s, oy + y * s];
+  c.lineWidth = 4 * devicePixelRatio; c.strokeStyle = loc.weak ? '#FFB703' : '#C6F432';
+  c.beginPath(); ['TL', 'TR', 'BR', 'BL'].forEach((k, i) => { const [x, y] = P(loc.H(...MARKS[k])); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.closePath(); c.stroke();
+  MKEYS.forEach(k => { const [x, y] = P(loc.H(...MARKS[k])); c.beginPath(); c.arc(x, y, 12 * devicePixelRatio, 0, 7); c.fillStyle = loc.pts[k] ? 'rgba(198,244,50,.85)' : 'rgba(255,183,3,.85)'; c.fill(); });
+}
+$('#shot').onclick = () => capture();
+async function capture() {
+  if (!stream || busy) return;
+  const c = document.createElement('canvas'); c.width = video.videoWidth; c.height = video.videoHeight;
+  c.getContext('2d').drawImage(video, 0, 0); beep();
+  await process(c);
+}
+$('#photoFile').onchange = async e => {
+  const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;
+  stopCam(); queue = files; nextFromQueue();
+};
+async function nextFromQueue() {
+  const f = queue.shift(); if (!f) return;
+  const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(f); }).catch(() => null);
+  if (!img) { toast('No pude abrir ' + f.name); return nextFromQueue(); }
+  const sc = Math.min(1, 3000 / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * sc); c.height = Math.round(img.naturalHeight * sc);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(img.src);
+  await process(c, f.name);
+}
+async function process(canvas, fname, forceSes) {
+  busy = true; $('#hint').textContent = 'Leyendo la hoja…';
+  await new Promise(r => setTimeout(r, 20));
+  let r;
+  try { r = await readSheet(canvas, forceSes); } catch (e) { r = { ok: false, msg: 'Error al leer la hoja: ' + e.message }; }
+  busy = false;
+  if (!r.ok) { toast((fname ? fname + ': ' : '') + r.msg); $('#hint').textContent = r.msg; if (queue.length) nextFromQueue(); return; }
+  current = { r, canvas, fname, answers: r.answers.split(''), ses: r.ses, key: keyMode ? true : r.key };
+  if (keyMode) current.ses = keyMode;
+  if (current.ses !== r.ses) { current.r = await readSheet(canvas, current.ses); current.answers = current.r.answers.split(''); }
+  current.rect = rectified(canvas, current.r.M, 3);
+  current.who = whoFromQR(current.r.qr);
+  openReview();
+}
+function whoFromQR(qr) {
+  if (!qr || qr.tipo !== 'E') return null;
+  const inList = DATA.lista.find(s => s.id === qr.id);
+  return inList ? { ...inList } : { id: qr.id || hashId(norm(qr.nombre) + '|' + norm(qr.curso)), nombre: qr.nombre, curso: qr.curso, sede: qr.sede, doc: /^L/.test(qr.id) ? '' : qr.id };
+}
+
+// ── Revisión ──────────────────────────────────────
+function openReview() {
+  $('#scanArea').style.display = 'none'; $('#review').classList.add('on');
+  const c = current, s = sim();
+  $('#revSes').value = c.ses;
+  if (c.key) {
+    $('#revTitle').textContent = `Clave de la ${c.ses === 1 ? 'primera' : 'segunda'} sesión`;
+    $('#revWho').innerHTML = `<p class="muted" style="margin:0">Se guardará como clave de <b>${esc(s.name)}</b>. Revisa que cada pregunta tenga una sola respuesta.</p>`;
+  } else {
+    $('#revTitle').textContent = c.who ? c.who.nombre : 'Estudiante sin identificar';
+    const opts = DATA.lista.map(x => `<option value="${esc(x.nombre)}${x.curso ? ' · ' + esc(x.curso) : ''}"></option>`).join('');
+    $('#revWho').innerHTML = c.who
+      ? `<p style="margin:0"><span class="pill">${esc(c.who.curso || 'Sin curso')}</span> ${c.who.sede ? `<span class="pill">${esc(c.who.sede)}</span>` : ''} ${s.res[c.who.id] && s.res[c.who.id]['a' + c.ses] ? '<span class="pill warn">Ya tenía esta sesión: se reemplazará</span>' : ''}</p>`
+      : `<p class="muted" style="margin:0 0 6px">${c.r.qr ? 'Hoja en blanco: elige o escribe el nombre.' : 'No pude leer el código QR: elige o escribe el nombre.'}</p>
+         <input type="text" id="whoIn" list="whoList" placeholder="Nombre del estudiante" autocomplete="off"><datalist id="whoList">${opts}</datalist>
+         <input type="text" id="whoCurso" placeholder="Curso" style="margin-top:6px">`;
+    const wi = $('#whoIn'); if (wi) wi.oninput = () => { const m = DATA.lista.find(x => `${x.nombre}${x.curso ? ' · ' + x.curso : ''}` === wi.value || x.nombre === wi.value); if (m) $('#whoCurso').value = m.curso || ''; };
+  }
+  drawReview(); summary();
+}
+$('#revSes').onchange = async e => {
+  const ses = +e.target.value; if (ses === current.ses) return;
+  current.ses = ses; current.r = await readSheet(current.canvas, ses); current.answers = current.r.answers.split(''); current.rect = rectified(current.canvas, current.r.M, 3);
+  openReview();
+};
+function keyFor(ses) { return (sim().keys[ses] || '').split(''); }
+function drawReview() {
+  const c = current, cv = $('#revCanvas'), ppm = 3; cv.width = c.rect.width; cv.height = c.rect.height;
+  const x = cv.getContext('2d'); x.drawImage(c.rect, 0, 0);
+  const L = LAYOUT[c.ses], key = c.key ? [] : keyFor(c.ses);
+  L.forEach((q, i) => {
+    const [ox, oy] = c.r.offs[i] || [0, 0], a = c.answers[i];
+    if (a === '*') q.b.forEach((b, k) => { if (c.r.scores[i][k] >= c.r.thr) ring(b, '#E07B00', 3); });
+    else if (a !== '-') {
+      const b = q.b[q.opts.indexOf(a)]; const k = key[i];
+      const col = c.key ? '#5B2EE6' : (!k || k === '-' || k === '*') ? '#5B2EE6' : (k === a ? '#0B7A3B' : '#B42318');
+      ring(b, col, 3.2);
+      if (!c.key && k && k !== '-' && k !== '*' && k !== a && q.opts.includes(k)) ring(q.b[q.opts.indexOf(k)], '#0B7A3B', 1.6, true);
+    }
+    if (c.r.doubt[i] || a === '*') { x.fillStyle = '#E07B00'; x.beginPath(); x.arc((q.x0 + 1 + ox) * ppm, (q.y + oy) * ppm, 3.2, 0, 7); x.fill(); }
+    function ring(b, col, w, dash) { x.save(); x.strokeStyle = col; x.lineWidth = w; if (dash) x.setLineDash([3, 3]); x.beginPath(); x.arc((b.x + ox) * ppm, (b.y + oy) * ppm, (R + 0.9) * ppm, 0, 7); x.stroke(); x.restore(); }
+  });
+}
+function summary() {
+  const c = current, L = LAYOUT[c.ses], a = c.answers;
+  const blank = [], dbl = [], doubt = [];
+  a.forEach((v, i) => { if (v === '-') blank.push(i + 1); else if (v === '*') dbl.push(i + 1); else if (c.r.doubt[i]) doubt.push(i + 1); });
+  $('#revSummary').innerHTML = `<span class="pill ok">${L.length - blank.length - dbl.length} respondidas</span> <span class="pill${blank.length ? ' warn' : ''}">${blank.length} en blanco</span> <span class="pill${dbl.length ? ' bad' : ''}">${dbl.length} con doble marca</span>`;
+  if (c.key) { $('#revScores').innerHTML = ''; }
+  else {
+    const g = gradeOne({ ['a' + c.ses]: a.join('') }, sim(), [c.ses]);
+    $('#revScores').innerHTML = Object.keys(g).length ? AREAS.filter(k => g[k]).map(k => `<div class="sc" style="--c:${ACOL[k]}"><b>${g[k].pct}</b><span>${AREA_NAMES[k]}<br>${g[k].ok} de ${g[k].n} en esta sesión</span></div>`).join('') : '<p class="muted">Aún no hay clave para esta sesión: se calificará cuando la ingreses.</p>';
+  }
+  const chip = (n, t) => `<button class="chip" type="button" data-q="${n}">${n}${t ? ' · ' + t : ''}</button>`;
+  $('#revFlags').innerHTML = (dbl.length || doubt.length) ? `<p style="margin:8px 0 0;font-weight:600">Revisa estas preguntas:</p><div class="chips">${dbl.map(n => chip(n, 'doble')).join('')}${doubt.map(n => chip(n, 'dudosa')).join('')}</div>` : '';
+  $$('#revFlags [data-q]').forEach(b => b.onclick = () => openPick(+b.dataset.q - 1));
+}
+$('#revCanvas').addEventListener('click', e => {
+  const cv = $('#revCanvas'), r = cv.getBoundingClientRect(), mx = (e.clientX - r.left) / r.width * PW, my = (e.clientY - r.top) / r.height * PH;
+  // se abre la pregunta más cercana (número o burbujas) con botones grandes
+  const L = LAYOUT[current.ses]; let best = -1, bd = 5;
+  L.forEach((q, i) => { const [ox, oy] = current.r.offs[i] || [0, 0]; const x0 = q.x0 + 3, x1 = q.b[q.b.length - 1].x + R;
+    const dx = mx < x0 ? x0 - mx : mx > x1 ? mx - x1 : 0, d = Math.hypot(dx, q.y + oy - my); if (d < bd) { bd = d; best = i; } });
+  if (best >= 0) openPick(best);
+});
+let pickI = -1;
+function openPick(i) {
+  pickI = i; const q = LAYOUT[current.ses][i];
+  $('#pickT').textContent = `Pregunta ${q.n}`;
+  $('#pickOpts').innerHTML = q.opts.split('').map(l => `<button type="button" class="${current.answers[i] === l ? 'on' : ''}" data-l="${l}">${l}</button>`).join('');
+  $$('#pickOpts [data-l]').forEach(b => b.onclick = () => { current.answers[pickI] = b.dataset.l; current.r.doubt[pickI] = false; closePick(); });
+  $('#pick').classList.add('on'); $('#pickOpts button').focus();
+}
+function closePick() { $('#pick').classList.remove('on'); drawReview(); summary(); }
+$('#pickBlank').onclick = () => { current.answers[pickI] = '-'; current.r.doubt[pickI] = false; closePick(); };
+$('#pickClose').onclick = closePick;
+$('#pick').onclick = e => { if (e.target.id === 'pick') closePick(); };
+$('#revRetry').onclick = () => closeReview();
+function closeReview() {
+  $('#review').classList.remove('on'); $('#scanArea').style.display = ''; current = null; updateCount();
+  if (queue.length) nextFromQueue();
+}
+$('#revSave').onclick = () => {
+  const c = current, s = sim(), ans = c.answers.join('');
+  if (c.key) {
+    if (ans.includes('*') && !confirm('La clave tiene preguntas con doble marca. Esas quedarán anuladas (*). ¿Guardar así?')) return;
+    s.keys[c.ses] = ans; $('#key' + c.ses).value = ans; checkKey(c.ses); save();
+    toast(`Clave de la sesión ${c.ses} guardada`); keyMode = 0; $('#keybar').classList.remove('on'); closeReview(); return;
+  }
+  let who = c.who;
+  if (!who) {
+    const v = ($('#whoIn') || {}).value || '', curso = ($('#whoCurso') || {}).value || '';
+    const m = DATA.lista.find(x => `${x.nombre}${x.curso ? ' · ' + x.curso : ''}` === v || norm(x.nombre) === norm(v));
+    if (m) who = { ...m };
+    else { const nm = v.replace(/\s·\s.*$/, '').trim(); if (!nm) { toast('Escribe el nombre del estudiante'); $('#whoIn') && $('#whoIn').focus(); return; } who = { id: hashId(norm(nm) + '|' + norm(curso)), nombre: nm, curso: curso.trim(), sede: '', doc: '' }; }
+  }
+  const prev = s.res[who.id] || {};
+  s.res[who.id] = { ...prev, id: who.id, nombre: who.nombre, curso: who.curso || prev.curso || '', sede: who.sede || prev.sede || '', doc: who.doc || prev.doc || '', ['a' + c.ses]: ans, ['t' + c.ses]: Date.now() };
+  save(); toast(`Guardado: ${who.nombre} · sesión ${c.ses}`); closeReview();
+};
+$$('[data-keyscan]').forEach(b => b.onclick = () => {
+  keyMode = +b.dataset.keyscan; showTab('escanear');
+  $('#keybarTxt').textContent = `Escaneando la CLAVE de la sesión ${keyMode}. Usa una hoja (de clave o en blanco) con las respuestas correctas rellenas.`;
+  $('#keybar').classList.add('on');
+});
+$('#keyCancel').onclick = () => { keyMode = 0; $('#keybar').classList.remove('on'); };
+function updateCount() {
+  const s = sim(), r = Object.values(s.res), n1 = r.filter(x => x.a1).length, n2 = r.filter(x => x.a2).length;
+  $('#scanCount').textContent = `${s.name}: ${n1} hoja${n1 === 1 ? '' : 's'} de la sesión 1 y ${n2} de la sesión 2 guardadas.` + (!s.keys[1] && !s.keys[2] ? ' Aún no hay clave: puedes escanear y calificar después.' : '');
+}
+
+// ── Calificación ──────────────────────────────────
+function gradeOne(st, s, sesList) {
+  const out = {};
+  (sesList || [1, 2]).forEach(ses => {
+    const a = st['a' + ses], k = s.keys[ses]; if (!a || !k) return;
+    const map = parseOrden(s.orden[ses], ses).map;
+    for (let i = 0; i < a.length; i++) {
+      const kk = k[i], ar = map[i + 1]; if (!ar || !kk || kk === '-' || kk === '*') continue;
+      out[ar] = out[ar] || { ok: 0, n: 0 }; out[ar].n++; if (a[i] === kk) out[ar].ok++;
+    }
+  });
+  Object.values(out).forEach(o => o.pct = Math.round(o.ok / o.n * 100));
+  return out;
+}
+function globalScore(g) { if (!AREAS.every(k => g[k])) return ''; return Math.round((3 * (g.LC.pct + g.MAT.pct + g.SOC.pct + g.CN.pct) + g.ING.pct) / 13 * 5); }
+function rowsOf(s) { return Object.values(s.res).sort((a, b) => (a.curso || '').localeCompare(b.curso || '', 'es', { numeric: true }) || a.nombre.localeCompare(b.nombre, 'es')); }
+function renderResults() {
+  const s = sim(), rows = rowsOf(s);
+  if (!s.keys[1] && !s.keys[2]) msg('#resMsg', 'Falta la clave: ingrésala en "Simulacro y clave" para ver los puntajes.', 1); else $('#resMsg').textContent = '';
+  $('#resTbl').innerHTML = `<tr><th>Estudiante</th><th>Curso</th><th class="n">S1</th><th class="n">S2</th>${AREAS.map(k => `<th class="n" title="${AREA_NAMES[k]}">${k}</th>`).join('')}<th class="n">Global*</th><th></th></tr>` +
+    (rows.length ? rows.map(r => { const g = gradeOne(r, s); return `<tr><td>${esc(r.nombre)}</td><td>${esc(r.curso)}</td><td class="n">${r.a1 ? '✓' : '–'}</td><td class="n">${r.a2 ? '✓' : '–'}</td>${AREAS.map(k => `<td class="n">${g[k] ? g[k].pct : ''}</td>`).join('')}<td class="n">${globalScore(g)}</td><td><button class="btn alt" style="min-height:34px;padding:0 10px" data-del="${esc(r.id)}" aria-label="Borrar resultados de ${esc(r.nombre)}">Borrar</button></td></tr>`; }).join('')
+      : `<tr><td colspan="${AREAS.length + 6}" class="muted">Todavía no hay hojas escaneadas en este simulacro.</td></tr>`);
+  $$('[data-del]').forEach(b => b.onclick = () => { const r = s.res[b.dataset.del]; if (r && confirm(`¿Borrar los resultados de ${r.nombre}?`)) { delete s.res[b.dataset.del]; save(); renderResults(); } });
+  const done = new Set(rows.map(r => r.id));
+  const falt = DATA.lista.filter(x => !done.has(x.id));
+  const incomplete = rows.filter(r => !r.a1 || !r.a2).map(r => `${r.nombre} (falta S${r.a1 ? 2 : 1})`);
+  $('#faltan').innerHTML = (falt.length && DATA.lista.length ? `<b>Sin escanear (${falt.length}):</b> ${falt.slice(0, 60).map(x => esc(x.nombre)).join(', ')}${falt.length > 60 ? '…' : ''}<br>` : '') + (incomplete.length ? `<b>Con una sola sesión:</b> ${incomplete.slice(0, 40).map(esc).join(', ')}<br>` : '') + '<span>*Global aproximado con la fórmula del Icfes, solo cuando están las 5 pruebas.</span>';
+}
+function sheetName(n, used) { let b = String(n || 'Simulacro').replace(/[\\\/\?\*\[\]:]/g, ' ').trim().slice(0, 31) || 'Simulacro', x = b, i = 2; while (used.has(x)) x = b.slice(0, 28) + ' ' + i++; used.add(x); return x; }
+function informesSheet(s) {
+  const hdr = ['Nombre del estudiante', 'Sede', 'Grado', 'Lectura Crítica', 'Matemáticas', 'Sociales y Ciudadanas', 'Ciencias Naturales', 'Inglés'];
+  const body = rowsOf(s).map(r => { const g = gradeOne(r, s); return [r.nombre, r.sede || '', r.curso || '', ...AREAS.map(k => g[k] ? g[k].pct : '')]; });
+  const ws = XLSX.utils.aoa_to_sheet([hdr, ...body]); ws['!cols'] = hdr.map((h, i) => ({ wch: i ? 16 : 36 })); return ws;
+}
+function fileDate() { return new Date().toISOString().slice(0, 10); }
+$('#xInf').onclick = () => {
+  const s = sim(); if (!Object.keys(s.res).length) return toast('No hay resultados para exportar');
+  if (!s.keys[1] && !s.keys[2]) return toast('Primero ingresa la clave');
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, informesSheet(s), sheetName(s.name, new Set()));
+  XLSX.writeFile(wb, `Resultados ${s.name.replace(/[^\p{L}\p{N} ._-]/gu, '')}.xlsx`);
+};
+$('#xAll').onclick = () => {
+  const list = DATA.sims.filter(s => Object.keys(s.res).length && (s.keys[1] || s.keys[2])); if (!list.length) return toast('No hay simulacros con clave y resultados');
+  const wb = XLSX.utils.book_new(), used = new Set();
+  list.slice().sort((a, b) => (a.fecha || '').localeCompare(b.fecha || '')).forEach(s => XLSX.utils.book_append_sheet(wb, informesSheet(s), sheetName(s.name, used)));
+  XLSX.writeFile(wb, `Resultados simulacros ${fileDate()}.xlsx`);
+};
+$('#xDet').onclick = () => {
+  const s = sim(), rows = rowsOf(s); if (!rows.length) return toast('No hay resultados para exportar');
+  const wb = XLSX.utils.book_new();
+  // Resumen
+  const sum = [['Estudiante', 'Documento', 'Curso', 'Sede', ...AREAS.flatMap(k => [AREA_NAMES[k], `${k} aciertos`, `${k} preguntas`]), 'Global aproximado']];
+  rows.forEach(r => { const g = gradeOne(r, s); sum.push([r.nombre, r.doc || '', r.curso || '', r.sede || '', ...AREAS.flatMap(k => g[k] ? [g[k].pct, g[k].ok, g[k].n] : ['', '', '']), globalScore(g)]); });
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sum), 'Resumen');
+  [1, 2].forEach(ses => {
+    const L = LAYOUT[ses], k = s.keys[ses] || '', map = parseOrden(s.orden[ses], ses).map, have = rows.filter(r => r['a' + ses]);
+    if (!have.length) return;
+    const head = ['Estudiante', 'Curso', ...L.map(q => `P${q.n}`)];
+    const aoa = [head, ['CLAVE', '', ...L.map((q, i) => k[i] || '')], ['PRUEBA', '', ...L.map(q => map[q.n] || '')]];
+    have.forEach(r => aoa.push([r.nombre, r.curso || '', ...r['a' + ses].split('').map(c => c === '-' ? '' : c === '*' ? 'DOBLE' : c)]));
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), `Respuestas S${ses}`);
+    // Análisis por pregunta
+    const an = [['Pregunta', 'Prueba', 'Clave', 'Respondieron', '% acierto', ...'ABCDEFGH'.split('').map(l => `% ${l}`), '% en blanco', '% doble']];
+    L.forEach((q, i) => {
+      const vals = have.map(r => r['a' + ses][i]), n = vals.length, pc = c => n ? Math.round(vals.filter(v => v === c).length / n * 100) : '';
+      const kk = k[i] || '';
+      an.push([q.n, map[q.n] || '', kk === '-' ? '' : kk, n, kk && kk !== '-' && kk !== '*' ? pc(kk) : '', ...'ABCDEFGH'.split('').map(l => q.opts.includes(l) ? pc(l) : ''), pc('-'), pc('*')]);
+    });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(an), `Por pregunta S${ses}`);
+  });
+  XLSX.writeFile(wb, `Detalle ${s.name.replace(/[^\p{L}\p{N} ._-]/gu, '')}.xlsx`);
+};
+
+// ── Inicio ────────────────────────────────────────
+sim(); save(); renderSimSel(); renderList();
+window.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#pick').classList.contains('on')) closePick(); });
+
+</script>
+</body>
+</html>
