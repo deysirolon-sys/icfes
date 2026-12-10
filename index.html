@@ -904,6 +904,10 @@ body{background:var(--ground)!important}
 @media (prefers-reduced-motion:reduce){.h-track i{transition:none}}
 
 
+.pc-box{display:flex;flex-direction:column;gap:6px;background:var(--soft);border-radius:20px;padding:16px;margin-bottom:14px;font-size:14.5px;color:var(--brand-ink)}
+.pc-box b{font:600 17px var(--font-title)}.pc-box small{color:var(--text3)}
+.pc-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pc-row input{flex:1 1 180px;min-height:44px;border-radius:12px;border:1.5px solid var(--border2);padding:0 12px;font:inherit}
 /* ══════ TÉCNICAS DE ESTUDIO ══════ */
 .tec{font-family:'Outfit',sans-serif;color:var(--brand-ink);max-width:1000px;margin:0 auto}
 .tec-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;margin-bottom:14px;position:sticky;top:-1px;background:var(--bg1);z-index:2}
@@ -14559,7 +14563,7 @@ document.addEventListener('click', function(e) {
         <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.7;color:var(--text2)">${areas}</ul>
         <div class="h-note">${h ? `Último simulacro: ${h.d} · ${h.n} preguntas · ${h.p} % de aciertos` : 'Aún sin simulacros en este dispositivo.'}</div></div>`;
     }).join('');
-    navOpen('📈 Tu progreso', `${STATE.points} puntos`, `<p class="h-note" style="margin:0 0 12px">Preguntas de práctica respondidas bien, por área. Se guarda en este dispositivo.</p>${rows}
+    navOpen('📈 Tu progreso', `${STATE.points} puntos`, `${window.progresoColegioHTML ? progresoColegioHTML() : ''}<p class="h-note" style="margin:0 0 12px">Preguntas de práctica respondidas bien, por área. Se guarda en este dispositivo.</p>${rows}
       <button class="h-go" type="button" style="border:1px solid var(--border)" onclick="homeReset()">Borrar mi progreso</button>`);
   };
   window.homeReset = function () {
@@ -14571,7 +14575,7 @@ document.addEventListener('click', function(e) {
 
   // ── Enganches con las funciones existentes ─────────
   const _score = updateScoreDisplay;
-  updateScoreDisplay = function () { _score(); setTimeout(() => { save(); render(); }, 0); };
+  updateScoreDisplay = function () { _score(); setTimeout(() => { save(); render(); if (window.progresoColegioSync) progresoColegioSync(); }, 0); };
   const _lesson = navOpenLesson;
   navOpenLesson = function (subj, area, key) { setLast(subj, area, key); return _lesson.apply(this, arguments); };
   const _home = goHome;
@@ -14845,6 +14849,82 @@ document.addEventListener('click', function(e) {
   });
   const nc = document.getElementById('nav-content');
   if (nc) new MutationObserver(() => { if (document.getElementById('pomo')) pPaint(); }).observe(nc, { childList: true });
+})();
+</script>
+<script src="config-db.js"></script>
+<script>
+// ══════ PROGRESO DEL ESTUDIANTE EN LA BASE DEL COLEGIO ══════
+(function () {
+  const SK = 'icfes.estudiante.v1';
+  const url = () => { if (window.ICFES_DB_URL) return window.ICFES_DB_URL; try { return JSON.parse(localStorage.getItem('icfes.db.v1') || '{}').url || ''; } catch (e) { return ''; } };
+  const ld = () => { try { return JSON.parse(localStorage.getItem(SK) || '{}'); } catch (e) { return {}; } };
+  const sv = o => { try { localStorage.setItem(SK, JSON.stringify(o)); } catch (e) {} };
+  const esc = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function resumen() {
+    const areas = {}; let correctas = 0;
+    Object.keys(SUBJECT_CONFIG).forEach(subj => {
+      let tot = 0, dn = 0; const sub = {};
+      SUBJECT_CONFIG[subj].areas.forEach(a => {
+        const ad = DB[subj] && DB[subj][a]; if (!ad) return;
+        let t = 0; Object.values(ad).forEach(l => { if (l && l.quiz) t += l.quiz.length; });
+        const d = Math.min(t, Object.keys(STATE.done[subj + '-' + a] || {}).length);
+        tot += t; dn += d; sub[a] = d;
+      });
+      correctas += dn; areas[subj] = { pct: tot ? Math.round(dn / tot * 100) : 0, temas: sub };
+    });
+    let ultimo = '';
+    try { const l = JSON.parse(localStorage.getItem('icfes.progreso.v1') || '{}').last; if (l) ultimo = DB[l.subj][l.area][l.key].title; } catch (e) {}
+    return { puntos: STATE.points, correctas, ultimo, areas };
+  }
+  let t = null, sending = false;
+  async function send(force) {
+    const st = ld(), u = url(); if (!u || !st.doc || sending) return;
+    if (!force && st.t && Date.now() - st.t < 30000) { clearTimeout(t); t = setTimeout(() => send(true), 30000); return; }
+    sending = true;
+    try {
+      const r = await (await fetch(u, { method: 'POST', body: JSON.stringify({ accion: 'progreso', documento: st.doc, datos: resumen() }) })).json();
+      const s2 = ld(); if (r.ok) { s2.t = Date.now(); s2.err = ''; } else { s2.err = r.error || 'Error'; if (r.codigo === 'noLista') s2.doc = ''; }
+      sv(s2);
+    } catch (e) { /* sin internet: se intenta en el próximo cambio */ }
+    sending = false; paint();
+  }
+  window.progresoColegioSync = () => { clearTimeout(t); t = setTimeout(() => send(false), 4000); };
+  document.addEventListener('visibilitychange', () => {
+    const st = ld(), u = url();
+    if (document.visibilityState === 'hidden' && st.doc && u && navigator.sendBeacon) {
+      try { navigator.sendBeacon(u, new Blob([JSON.stringify({ accion: 'progreso', documento: st.doc, datos: resumen() })], { type: 'text/plain' })); } catch (e) {}
+    }
+  });
+  window.progresoColegioHTML = function () {
+    if (!url()) return '';
+    const st = ld();
+    if (st.doc) return `<div class="pc-box" id="pc-box"><b>☁ Tu avance se guarda en el colegio</b><span>${esc(st.nombre)}${st.curso ? ' · ' + esc(st.curso) : ''}${st.t ? ' · última vez ' + new Date(st.t).toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' }) : ''}</span>
+      ${st.err ? `<span style="color:#B42318">${esc(st.err)}</span>` : ''}
+      <span class="pc-row"><button type="button" class="tec-btn" onclick="progresoColegioAhora()">Guardar ahora</button><button type="button" class="tec-btn ghost" onclick="progresoColegioSalir()">No soy yo · salir</button></span>
+      <small>Si usas un computador del colegio, toca "salir" al terminar.</small></div>`;
+    return `<div class="pc-box" id="pc-box"><b>☁ Guarda tu avance en el colegio</b><span>Escribe tu número de documento para que tus docentes vean tu progreso.</span>
+      <span class="pc-row"><input id="pc-doc" inputmode="numeric" autocomplete="off" placeholder="Número de documento" aria-label="Número de documento"><button type="button" class="tec-btn" onclick="progresoColegioVincular()">Guardar</button></span>
+      <span id="pc-msg" role="status"></span></div>`;
+  };
+  function paint() { const b = document.getElementById('pc-box'); if (b) b.outerHTML = progresoColegioHTML(); const n = document.querySelector('.h-saved'); if (n) n.lastChild.textContent = ld().doc && url() ? 'Tu progreso queda guardado en este dispositivo y en el colegio.' : 'Tu progreso queda guardado en este dispositivo.'; }
+  window.progresoColegioVincular = async function () {
+    const doc = (document.getElementById('pc-doc').value || '').replace(/\D/g, ''), m = document.getElementById('pc-msg');
+    if (doc.length < 5) { m.textContent = 'Escribe tu número de documento completo.'; return; }
+    m.textContent = 'Buscando…';
+    try {
+      const r = await (await fetch(url(), { method: 'POST', body: JSON.stringify({ accion: 'progreso', documento: doc, soloVerificar: true }) })).json();
+      if (!r.ok) { m.textContent = r.error || 'No se pudo.'; return; }
+      sv({ doc, nombre: r.nombre, curso: r.curso }); await send(true); paint();
+    } catch (e) { m.textContent = 'No hay conexión con el colegio. Intenta más tarde.'; }
+  };
+  window.progresoColegioAhora = () => send(true);
+  window.progresoColegioSalir = function () {
+    if (!confirm('¿Salir? Este equipo dejará de guardar tu avance en el colegio. ¿También quieres borrar tu progreso de este equipo?\n\nAceptar: salir y borrar · Cancelar: no hacer nada')) return;
+    sv({}); try { localStorage.removeItem('icfes.progreso.v1'); } catch (e) {}
+    STATE.points = 0; Object.keys(STATE.done).forEach(k => STATE.done[k] = {});
+    updateScoreDisplay(); updateAllProgress(); if (typeof navClose === 'function') navClose(); goHome();
+  };
+  setTimeout(paint, 0);
 })();
 </script>
 </body>

@@ -81,6 +81,10 @@ td.n,th.n{text-align:center}
 .pick .opts button{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:#fff;font:700 18px 'Outfit';cursor:pointer}
 .pick .opts button.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .preview svg{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.dbpill{min-height:40px;border-radius:999px;border:0;padding:0 12px;font-weight:700;font-size:13px;cursor:pointer;background:#EEE;color:#444}
+.dbpill.on{background:#DDF3E4;color:var(--ok)}.dbpill.wait{background:#FFF1D6;color:var(--warn)}.dbpill.err{background:#FDE7EC;color:var(--bad)}
+.steps{margin:6px 0 0;padding-left:20px;line-height:1.6}.steps li{margin-bottom:6px}
+code{background:var(--ground);border-radius:6px;padding:1px 6px;font-size:13.5px}
 #print{display:none}
 @media(max-width:760px){
   .grid2,.review.on{grid-template-columns:minmax(0,1fr)}
@@ -101,6 +105,7 @@ td.n,th.n{text-align:center}
 <body>
 <header class="top">
   <h1>Lector de hojas de respuestas<small>Simulacros Saber 11 · I.E. Julio Pérez Ferrero</small></h1>
+  <button type="button" class="dbpill" id="dbPill" title="Base de datos en línea">Solo este celular</button>
   <a href="index.html">Plataforma</a>
   <a href="informes.html">Informes</a>
 </header>
@@ -116,6 +121,7 @@ td.n,th.n{text-align:center}
   <button role="tab" data-tab="hojas" aria-selected="false">2 · Imprimir hojas</button>
   <button role="tab" data-tab="escanear" aria-selected="false">3 · Escanear</button>
   <button role="tab" data-tab="resultados" aria-selected="false">4 · Resultados y Excel</button>
+  <button role="tab" data-tab="base" aria-selected="false">☁ Base en línea</button>
 </nav>
 
 <main>
@@ -270,6 +276,39 @@ td.n,th.n{text-align:center}
     <div class="msg" id="resMsg"></div>
     <div class="tblwrap"><table id="resTbl"></table></div>
     <div id="faltan" class="muted" style="margin-top:10px"></div>
+  </div>
+</section>
+
+<!-- 5. BASE EN LÍNEA -->
+<section class="panel" id="p-base">
+  <div class="card">
+    <h2>Base de datos en Google Sheets</h2>
+    <p class="muted" style="margin:0 0 8px">Con la base en línea, varios docentes escanean desde sus celulares y todo llega a la misma hoja de cálculo. Si no hay internet, las hojas quedan guardadas en el celular y se envían solas cuando vuelva la conexión.</p>
+    <div id="dbState" style="margin:6px 0 10px"></div>
+    <div class="grid2">
+      <div><label class="f" for="dbUrl">Dirección de la base (termina en /exec)</label><input type="text" id="dbUrl" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"></div>
+      <div><label class="f" for="dbTok">Clave de acceso</label><input type="text" id="dbTok" autocomplete="off" spellcheck="false" placeholder="XXXXX-XXXXX"></div>
+      <div><label class="f" for="dbDoc">Tu nombre (queda registrado en lo que escanees)</label><input type="text" id="dbDoc" autocomplete="name"></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn lime" type="button" id="dbConnect">Conectar</button>
+      <button class="btn alt" type="button" id="dbPull" hidden>Actualizar ahora</button>
+      <button class="btn alt" type="button" id="dbPush" hidden>Subir lo que hay en este celular</button>
+      <button class="btn danger" type="button" id="dbOff" hidden>Desconectar este celular</button>
+    </div>
+    <div class="msg" id="dbMsg" role="status"></div>
+  </div>
+  <div class="card">
+    <h2>Cómo crear la base (una sola vez)</h2>
+    <ol class="steps">
+      <li>En Google Drive crea una hoja de cálculo nueva. Ponle un nombre, por ejemplo <b>Base de datos ICFES Saber 11</b>.</li>
+      <li>En la hoja ve a <b>Extensiones › Apps Script</b>. Borra lo que aparece y pega el código del script. <button class="btn alt" type="button" id="dbCopy" style="min-height:36px;padding:0 12px">Copiar el código</button> <a href="base-de-datos/Codigo.gs" download>o descárgalo</a>.</li>
+      <li>Guarda (ícono de disquete). Arriba, elige la función <code>configurar</code> y pulsa <b>Ejecutar</b>. Google pedirá permisos: acepta con tu cuenta (si dice "Google no verificó esta app", entra en <b>Configuración avanzada › Ir a…</b>).</li>
+      <li>Pulsa <b>Implementar › Nueva implementación</b>. En el engranaje elige <b>Aplicación web</b>. Ejecutar como: <b>Yo</b>. Quién tiene acceso: <b>Cualquier persona</b>. Pulsa Implementar y copia la <b>URL de la aplicación web</b>.</li>
+      <li>Vuelve a la hoja: en la pestaña <b>Config</b> está la <b>clave de acceso</b>. Pega aquí la URL y la clave, y pulsa Conectar.</li>
+      <li>Comparte con cada docente la URL y la clave (no la hoja). Cada uno las escribe una vez en su celular.</li>
+    </ol>
+    <p class="muted">La hoja queda en tu Google Drive y nadie la ve si no la compartes. La clave protege los datos de los estudiantes: si alguien la conoce sin deber, cámbiala desde el menú <b>ICFES</b> de la hoja.</p>
   </div>
 </section>
 </main>
@@ -731,11 +770,14 @@ function load() {
   return { sims: [], cur: null, lista: [] };
 }
 function save() { try { localStorage.setItem(SKEY, JSON.stringify(DATA)); } catch (e) { toast('No se pudo guardar en este dispositivo (memoria llena).'); } }
-function newSim(name) {
-  const s = { id: 's' + Date.now().toString(36), name: name || 'Simulacro ' + (DATA.sims.length + 1), fecha: new Date().toISOString().slice(0, 10), keys: { 1: '', 2: '' }, orden: { ...DEFAULT_ORDEN }, res: {} };
+function newSimLocal(name) {
+  const s = { id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: name || 'Simulacro ' + (DATA.sims.length + 1), fecha: new Date().toISOString().slice(0, 10), keys: { 1: '', 2: '' }, orden: { ...DEFAULT_ORDEN }, res: {} };
   DATA.sims.push(s); DATA.cur = s.id; save(); return s;
 }
-function sim() { let s = DATA.sims.find(x => x.id === DATA.cur); if (!s) s = DATA.sims[0] || newSim('Simulacro 1'); DATA.cur = s.id; return s; }
+function newSim(name) { const s = newSimLocal(name); ensureSim(s); return s; }
+// El simulacro se crea en la base la primera vez que se usa
+function ensureSim(s) { if (s.onServer || typeof enqueue !== 'function' || !dbOn()) return; s.onServer = true; save(); enqueue(simOp(s)); }
+function sim() { let s = DATA.sims.find(x => x.id === DATA.cur); if (!s) s = DATA.sims[0] || newSimLocal('Simulacro 1'); DATA.cur = s.id; return s; }
 const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const norm = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 function hashId(t) { let h = 2166136261; for (const c of t) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return 'L' + (h >>> 0).toString(36); }
@@ -750,6 +792,8 @@ function showTab(t) {
   if (t === 'resultados') renderResults();
   if (t === 'hojas') renderList();
   if (t === 'escanear') updateCount();
+  if (t === 'base') { fillDbForm(); paintDb(); }
+  if (['resultados', 'hojas', 'clave'].includes(t) && typeof pull === 'function') pull();
 }
 $$('.tabs [data-tab]').forEach(b => b.onclick = () => showTab(b.dataset.tab));
 
@@ -764,10 +808,11 @@ function renderSimSel() {
 }
 $('#simSel').onchange = e => { DATA.cur = e.target.value; save(); renderSimSel(); };
 $('#simNew').onclick = () => { const n = prompt('Nombre del nuevo simulacro:', 'Simulacro ' + (DATA.sims.length + 1)); if (n === null) return; newSim(n.trim() || undefined); renderSimSel(); showTab('clave'); };
-$('#simName').oninput = e => { sim().name = e.target.value.trim() || 'Simulacro'; save(); const o = $('#simSel').selectedOptions[0]; if (o) o.textContent = sim().name; };
-$('#simDate').onchange = e => { sim().fecha = e.target.value; save(); };
+$('#simName').oninput = e => { sim().name = e.target.value.trim() || 'Simulacro'; save(); ensureSim(sim()); enqueueSimSoon(); const o = $('#simSel').selectedOptions[0]; if (o) o.textContent = sim().name; };
+$('#simDate').onchange = e => { sim().fecha = e.target.value; save(); ensureSim(sim()); enqueueSimSoon(); };
 $('#simDel').onclick = () => {
   const s = sim(); if (!confirm(`¿Borrar "${s.name}" con sus ${Object.keys(s.res).length} estudiantes escaneados? No se puede deshacer.`)) return;
+  if (s.onServer) enqueue({ accion: 'borrarSimulacro', id: s.id });
   DATA.sims = DATA.sims.filter(x => x !== s); DATA.cur = DATA.sims[0] ? DATA.sims[0].id : null; save(); renderSimSel(); toast('Simulacro borrado');
 };
 
@@ -792,7 +837,7 @@ function checkKey(ses) {
   s.keys[ses] = have ? r.key : '';
 }
 function rangeTxt(a) { const out = []; let st = a[0], pv = a[0]; for (let i = 1; i <= a.length; i++) { if (a[i] === pv + 1) { pv = a[i]; continue; } out.push(st === pv ? st : st + '-' + pv); st = pv = a[i]; } return out.slice(0, 6).join(', ') + (out.length > 6 ? '…' : ''); }
-[1, 2].forEach(ses => { $('#key' + ses).oninput = () => { checkKey(ses); save(); }; $('#ord' + ses).oninput = () => { checkOrden(ses); save(); }; });
+[1, 2].forEach(ses => { $('#key' + ses).oninput = () => { checkKey(ses); save(); ensureSim(sim()); enqueueKeySoon(ses); }; $('#ord' + ses).oninput = () => { checkOrden(ses); save(); ensureSim(sim()); enqueueSimSoon(); }; });
 function checkOrden(ses) {
   const s = sim(), v = $('#ord' + ses).value, r = parseOrden(v, ses), m = $('#ord' + ses + 'm');
   const miss = []; for (let i = 1; i < r.map.length; i++) if (!r.map[i]) miss.push(i);
@@ -802,17 +847,19 @@ function checkOrden(ses) {
   else { m.className = 'msg okk'; m.textContent = '✓ ' + countAreas(r.map); }
 }
 function countAreas(map) { const c = {}; map.forEach(a => { if (a) c[a] = (c[a] || 0) + 1; }); return Object.entries(c).map(([a, n]) => `${a} ${n}`).join(' · '); }
-$('#ordReset').onclick = () => { const s = sim(); s.orden = { ...DEFAULT_ORDEN }; $('#ord1').value = s.orden[1]; $('#ord2').value = s.orden[2]; checkOrden(1); checkOrden(2); save(); };
+$('#ordReset').onclick = () => { const s = sim(); s.orden = { ...DEFAULT_ORDEN }; $('#ord1').value = s.orden[1]; $('#ord2').value = s.orden[2]; checkOrden(1); checkOrden(2); save(); ensureSim(s); enqueueSimSoon(); };
 
 // ── Lista de estudiantes ──────────────────────────
 function addStudents(arr) {
-  let n = 0;
+  let n = 0; const sent = [];
   arr.forEach(st => {
     st.nombre = String(st.nombre || '').replace(/\s+/g, ' ').trim(); if (!st.nombre) return;
     st.curso = String(st.curso || '').trim(); st.sede = String(st.sede || '').trim(); st.doc = String(st.doc || '').replace(/\s/g, '');
     st.id = st.doc || hashId(norm(st.nombre) + '|' + norm(st.curso));
     const i = DATA.lista.findIndex(x => x.id === st.id); if (i >= 0) DATA.lista[i] = st; else { DATA.lista.push(st); n++; }
+    sent.push(st);
   });
+  if (sent.length && typeof enqueue === 'function') enqueue({ accion: 'guardarEstudiantes', lista: sent });
   DATA.lista.sort((a, b) => (a.curso || '').localeCompare(b.curso || '', 'es', { numeric: true }) || a.nombre.localeCompare(b.nombre, 'es'));
   save(); return n;
 }
@@ -862,7 +909,7 @@ $('#pasteAdd').onclick = () => {
   });
   const n = addStudents(sts); $('#pasteTxt').value = ''; msg('#listMsg', `${sts.length} estudiantes agregados (${n} nuevos).`); renderList();
 };
-$('#listClear').onclick = () => { if (!DATA.lista.length || !confirm(`¿Vaciar la lista de ${DATA.lista.length} estudiantes? Los resultados escaneados no se borran.`)) return; DATA.lista = []; save(); renderList(); };
+$('#listClear').onclick = () => { if (!DATA.lista.length || !confirm(`¿Vaciar la lista de ${DATA.lista.length} estudiantes?${dbOn() ? ' También se borrará de la base en línea.' : ''} Los resultados escaneados no se borran.`)) return; DATA.lista.forEach(x => enqueue({ accion: 'borrarEstudiante', id: x.id })); DATA.lista = []; save(); renderList(); };
 $('#listTpl').onclick = () => {
   const wb = XLSX.utils.book_new(), ws = XLSX.utils.aoa_to_sheet([['Nombre del estudiante', 'Documento', 'Curso', 'Sede'], ['Ana María Pérez Rojas', '1090123456', '11-A', 'Principal']]);
   ws['!cols'] = [{ wch: 36 }, { wch: 16 }, { wch: 10 }, { wch: 16 }]; XLSX.utils.book_append_sheet(wb, ws, 'Lista'); XLSX.writeFile(wb, 'Plantilla lista de estudiantes.xlsx');
@@ -873,7 +920,7 @@ function renderList() {
   $('#listSummary').innerHTML = DATA.lista.length ? `<p style="margin:10px 0 6px"><b>${DATA.lista.length} estudiantes</b> · ${cs.map(c => `${esc(c)}: ${DATA.lista.filter(s => (s.curso || 'Sin curso') === c).length}`).join(' · ')}</p>
     <details><summary>Ver la lista</summary><div class="tblwrap" style="max-height:300px"><table><tr><th>Estudiante</th><th>Documento</th><th>Curso</th><th>Sede</th><th></th></tr>${DATA.lista.map(s => `<tr><td>${esc(s.nombre)}</td><td>${esc(s.doc)}</td><td>${esc(s.curso)}</td><td>${esc(s.sede)}</td><td><button class="btn alt" style="min-height:34px;padding:0 10px" data-rm="${esc(s.id)}" aria-label="Quitar a ${esc(s.nombre)}">Quitar</button></td></tr>`).join('')}</table></div></details>`
     : '<p class="muted">Aún no hay lista. Sin lista puedes imprimir hojas en blanco: el estudiante escribe su nombre.</p>';
-  $$('[data-rm]').forEach(b => b.onclick = () => { DATA.lista = DATA.lista.filter(s => s.id !== b.dataset.rm); save(); renderList(); });
+  $$('[data-rm]').forEach(b => b.onclick = () => { DATA.lista = DATA.lista.filter(s => s.id !== b.dataset.rm); enqueue({ accion: 'borrarEstudiante', id: b.dataset.rm }); save(); renderList(); });
   const sel = $('#prCurso'), cur = sel.value;
   sel.innerHTML = `<option value="*">Todos (${DATA.lista.length})</option>` + cs.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
   if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
@@ -1085,6 +1132,7 @@ $('#revSave').onclick = () => {
   if (c.key) {
     if (ans.includes('*') && !confirm('La clave tiene preguntas con doble marca. Esas quedarán anuladas (*). ¿Guardar así?')) return;
     s.keys[c.ses] = ans; $('#key' + c.ses).value = ans; checkKey(c.ses); save();
+    ensureSim(s); enqueue({ accion: 'guardarClave', simId: s.id, sesion: c.ses, clave: ans });
     toast(`Clave de la sesión ${c.ses} guardada`); keyMode = 0; $('#keybar').classList.remove('on'); closeReview(); return;
   }
   let who = c.who;
@@ -1096,7 +1144,8 @@ $('#revSave').onclick = () => {
   }
   const prev = s.res[who.id] || {};
   s.res[who.id] = { ...prev, id: who.id, nombre: who.nombre, curso: who.curso || prev.curso || '', sede: who.sede || prev.sede || '', doc: who.doc || prev.doc || '', ['a' + c.ses]: ans, ['t' + c.ses]: Date.now() };
-  save(); toast(`Guardado: ${who.nombre} · sesión ${c.ses}`); closeReview();
+  save(); ensureSim(s); enqueue(resOp(s, s.res[who.id], c.ses));
+  toast(`Guardado: ${who.nombre} · sesión ${c.ses}`); closeReview();
 };
 $$('[data-keyscan]').forEach(b => b.onclick = () => {
   keyMode = +b.dataset.keyscan; showTab('escanear');
@@ -1131,7 +1180,7 @@ function renderResults() {
   $('#resTbl').innerHTML = `<tr><th>Estudiante</th><th>Curso</th><th class="n">S1</th><th class="n">S2</th>${AREAS.map(k => `<th class="n" title="${AREA_NAMES[k]}">${k}</th>`).join('')}<th class="n">Global*</th><th></th></tr>` +
     (rows.length ? rows.map(r => { const g = gradeOne(r, s); return `<tr><td>${esc(r.nombre)}</td><td>${esc(r.curso)}</td><td class="n">${r.a1 ? '✓' : '–'}</td><td class="n">${r.a2 ? '✓' : '–'}</td>${AREAS.map(k => `<td class="n">${g[k] ? g[k].pct : ''}</td>`).join('')}<td class="n">${globalScore(g)}</td><td><button class="btn alt" style="min-height:34px;padding:0 10px" data-del="${esc(r.id)}" aria-label="Borrar resultados de ${esc(r.nombre)}">Borrar</button></td></tr>`; }).join('')
       : `<tr><td colspan="${AREAS.length + 6}" class="muted">Todavía no hay hojas escaneadas en este simulacro.</td></tr>`);
-  $$('[data-del]').forEach(b => b.onclick = () => { const r = s.res[b.dataset.del]; if (r && confirm(`¿Borrar los resultados de ${r.nombre}?`)) { delete s.res[b.dataset.del]; save(); renderResults(); } });
+  $$('[data-del]').forEach(b => b.onclick = () => { const r = s.res[b.dataset.del]; if (r && confirm(`¿Borrar los resultados de ${r.nombre}?`)) { delete s.res[b.dataset.del]; enqueue({ accion: 'borrarResultado', simId: s.id, estId: b.dataset.del }); save(); renderResults(); } });
   const done = new Set(rows.map(r => r.id));
   const falt = DATA.lista.filter(x => !done.has(x.id));
   const incomplete = rows.filter(r => !r.a1 || !r.a2).map(r => `${r.nombre} (falta S${r.a1 ? 2 : 1})`);
@@ -1183,7 +1232,138 @@ $('#xDet').onclick = () => {
 };
 
 // ── Inicio ────────────────────────────────────────
+
+// ══════════ BASE DE DATOS EN LÍNEA (Google Sheets) ══════════
+const DBK = 'icfes.db.v1', OUTK = 'icfes.db.cola.v1';
+let DBC = (() => { try { return JSON.parse(localStorage.getItem(DBK) || '{}'); } catch (e) { return {}; } })();
+let OUT = (() => { try { return JSON.parse(localStorage.getItem(OUTK) || '[]'); } catch (e) { return []; } })();
+let dbState = DBC.url && DBC.token ? 'wait' : 'off', dbErr = '', flushing = false, flushT = null, lastPull = 0;
+const dbOn = () => !!(DBC.url && DBC.token);
+function saveCfg() { try { localStorage.setItem(DBK, JSON.stringify(DBC)); } catch (e) {} }
+function saveOut() { try { localStorage.setItem(OUTK, JSON.stringify(OUT)); } catch (e) {} }
+async function api(body, timeout) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), timeout || 30000);
+  try {
+    const r = await fetch(DBC.url, { method: 'POST', body: JSON.stringify(body), signal: ctl.signal, redirect: 'follow' });
+    const j = await r.json(); return j;
+  } finally { clearTimeout(t); }
+}
+const opKey = o => o.accion === 'guardarSimulacro' ? 'S' + o.sim.id : o.accion === 'guardarClave' ? `K${o.simId}|${o.sesion}` : o.accion === 'guardarResultado' ? `R${o.simId}|${o.est.id}|${o.sesion}` : null;
+function enqueue(op) {
+  if (!dbOn()) return;
+  const k = opKey(op); if (k) OUT = OUT.filter(o => opKey(o) !== k);
+  OUT.push(op); saveOut(); paintDb(); flushSoon(1500);
+}
+function flushSoon(ms) { clearTimeout(flushT); flushT = setTimeout(flush, ms || 1500); }
+async function flush() {
+  if (!dbOn() || flushing) return;
+  if (!OUT.length) { if (dbState !== 'err') dbState = 'on'; paintDb(); return; }
+  flushing = true; dbState = 'wait'; paintDb();
+  const batch = OUT.slice(0, 30);
+  try {
+    const r = await api({ accion: 'lote', token: DBC.token, docente: DBC.docente || '', ops: batch });
+    if (r.codigo === 'clave') { dbState = 'err'; dbErr = 'La clave de acceso no es correcta. Revísala en la pestaña Base en línea.'; flushing = false; paintDb(); return; }
+    const res = r.resultados || [];
+    const failed = batch.filter((o, i) => !(res[i] && res[i].ok));
+    OUT = OUT.slice(batch.length); // las que fallaron por datos no se reintentan para no bloquear la cola
+    saveOut(); dbErr = failed.length ? `${failed.length} cambio(s) no se pudieron guardar: ${(res.find(x => x && !x.ok) || {}).error || ''}` : '';
+    dbState = failed.length ? 'err' : 'on';
+    flushing = false; paintDb();
+    if (OUT.length) flushSoon(300);
+  } catch (e) {
+    flushing = false; dbState = 'wait'; dbErr = navigator.onLine === false ? 'Sin internet: se enviará cuando vuelva la conexión.' : 'No hubo respuesta de la base. Se reintentará.';
+    paintDb(); flushSoon(15000);
+  }
+}
+window.addEventListener('online', () => flushSoon(500));
+async function pull(force) {
+  if (!dbOn()) return false;
+  if (!force && Date.now() - lastPull < 20000) return false;
+  if (OUT.length) { await flush(); if (OUT.length) return false; } // primero enviar lo pendiente
+  try {
+    const r = await api({ accion: 'leerTodo', token: DBC.token });
+    if (!r.ok) { dbState = 'err'; dbErr = r.codigo === 'clave' ? 'La clave de acceso no es correcta.' : (r.error || 'Error de la base'); paintDb(); return false; }
+    if (OUT.length) return false; // llegó algo nuevo mientras tanto
+    lastPull = Date.now(); applyServer(r); dbState = 'on'; dbErr = ''; paintDb(); return true;
+  } catch (e) { dbState = 'wait'; dbErr = 'No hubo respuesta de la base.'; paintDb(); return false; }
+}
+function applyServer(r) {
+  DATA.lista = (r.estudiantes || []).map(e => ({ id: e.id, nombre: e.nombre, doc: e.documento || '', curso: e.curso || '', sede: e.sede || '' }))
+    .sort((a, b) => (a.curso || '').localeCompare(b.curso || '', 'es', { numeric: true }) || a.nombre.localeCompare(b.nombre, 'es'));
+  const prev = DATA.cur;
+  DATA.sims = (r.simulacros || []).map(s => ({ id: s.id, name: s.nombre, fecha: s.fecha || '', orden: { 1: s.orden_sesion1 || DEFAULT_ORDEN[1], 2: s.orden_sesion2 || DEFAULT_ORDEN[2] }, keys: { 1: '', 2: '' }, res: {}, onServer: true }));
+  const byId = Object.fromEntries(DATA.sims.map(s => [s.id, s]));
+  (r.claves || []).forEach(c => { const s = byId[c.simulacro_id]; if (s) s.keys[c.sesion] = c.clave || ''; });
+  (r.resultados || []).forEach(x => {
+    const s = byId[x.simulacro_id]; if (!s) return;
+    const o = s.res[x.estudiante_id] = s.res[x.estudiante_id] || { id: x.estudiante_id, nombre: x.nombre, curso: x.curso, sede: x.sede, doc: x.documento };
+    o['a' + x.sesion] = x.respuestas; o['d' + x.sesion] = x.docente;
+  });
+  if (!DATA.sims.length) newSimLocal('Simulacro 1', true);
+  DATA.cur = byId[prev] ? prev : (DATA.sims[DATA.sims.length - 1] || {}).id;
+  save(); refreshAll();
+}
+function refreshAll() {
+  const act = document.activeElement && document.activeElement.id;
+  if (!['simName', 'key1', 'key2', 'ord1', 'ord2'].includes(act)) renderSimSel(); else { const v = $('#simSel'); v.innerHTML = DATA.sims.map(x => `<option value="${x.id}"${x.id === DATA.cur ? ' selected' : ''}>${esc(x.name)}</option>`).join(''); }
+  renderList(); updateCount();
+  if ($('#p-resultados').classList.contains('on')) renderResults();
+}
+function paintDb() {
+  const p = $('#dbPill');
+  if (!dbOn()) { p.className = 'dbpill'; p.textContent = 'Solo este celular'; }
+  else if (dbState === 'err') { p.className = 'dbpill err'; p.textContent = '⚠ Base en línea'; }
+  else if (OUT.length || dbState === 'wait') { p.className = 'dbpill wait'; p.textContent = OUT.length ? `☁ ${OUT.length} por enviar` : '☁ Conectando…'; }
+  else { p.className = 'dbpill on'; p.textContent = '☁ En línea'; }
+  $('#dbState').innerHTML = !dbOn() ? '<span class="pill">No conectado: los datos quedan solo en este celular</span>'
+    : `<span class="pill ${dbState === 'err' ? 'bad' : OUT.length ? 'warn' : 'ok'}">${dbState === 'err' ? 'Con problemas' : OUT.length ? OUT.length + ' cambio(s) por enviar' : 'Conectado y al día'}</span>${dbErr ? ` <span class="muted">${esc(dbErr)}</span>` : ''}${lastPull ? ` <span class="muted">· última actualización ${new Date(lastPull).toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' })}</span>` : ''}`;
+  ['#dbPull', '#dbPush', '#dbOff'].forEach(s => $(s).hidden = !dbOn());
+  $('#dbConnect').textContent = dbOn() ? 'Guardar cambios' : 'Conectar';
+}
+$('#dbPill').onclick = () => showTab('base');
+function fillDbForm() { $('#dbUrl').value = DBC.url || ''; $('#dbTok').value = DBC.token || ''; $('#dbDoc').value = DBC.docente || ''; }
+$('#dbConnect').onclick = async () => {
+  const url = $('#dbUrl').value.trim(), token = $('#dbTok').value.trim().toUpperCase(), docente = $('#dbDoc').value.trim();
+  if (!/^https:\/\/script\.google(usercontent)?\.com\/.+\/exec$/.test(url) && !/^http:\/\/localhost/.test(url)) return msg('#dbMsg', 'La dirección debe ser la URL de la aplicación web y terminar en /exec.', 1);
+  if (!token) return msg('#dbMsg', 'Escribe la clave de acceso (está en la pestaña Config de la hoja).', 1);
+  msg('#dbMsg', 'Probando la conexión…');
+  const was = dbOn(); const old = { ...DBC };
+  DBC = { url, token, docente };
+  let r; try { r = await api({ accion: 'ping', token }, 20000); } catch (e) { r = null; }
+  if (!r || !r.ok) { DBC = old; return msg('#dbMsg', 'No pude conectar. Revisa la dirección y que la implementación diga "Cualquier persona".', 1); }
+  if (!r.claveOk) { DBC = old; return msg('#dbMsg', 'La base respondió, pero la clave de acceso no es correcta.', 1); }
+  saveCfg(); msg('#dbMsg', `Conectado a "${r.hoja}".`);
+  const hasLocal = DATA.lista.length || DATA.sims.some(s => Object.keys(s.res).length || s.keys[1] || s.keys[2]);
+  if (!was && hasLocal && confirm('Este celular tiene datos guardados (lista, claves o resultados). ¿Quieres subirlos a la base en línea? Si eliges Cancelar, este celular mostrará solo lo que hay en la base.')) pushAll();
+  dbState = 'wait'; paintDb(); await pull(true);
+};
+function pushAll() {
+  if (DATA.lista.length) enqueue({ accion: 'guardarEstudiantes', lista: DATA.lista });
+  DATA.sims.forEach(s => {
+    enqueue(simOp(s));
+    [1, 2].forEach(n => { if (s.keys[n]) enqueue({ accion: 'guardarClave', simId: s.id, sesion: n, clave: s.keys[n] }); });
+    Object.values(s.res).forEach(r => [1, 2].forEach(n => { if (r['a' + n]) enqueue(resOp(s, r, n)); }));
+  });
+}
+$('#dbPush').onclick = () => { pushAll(); flushSoon(100); msg('#dbMsg', `Subiendo ${OUT.length} cambio(s)…`); };
+$('#dbPull').onclick = async () => { msg('#dbMsg', 'Actualizando…'); const ok = await pull(true); msg('#dbMsg', ok ? 'Datos actualizados desde la base.' : (dbErr || 'Hay cambios por enviar: se actualizará después de enviarlos.'), !ok); };
+$('#dbOff').onclick = () => {
+  if (OUT.length && !confirm(`Hay ${OUT.length} cambio(s) sin enviar que se perderán en la base. ¿Desconectar igual?`)) return;
+  DBC = {}; OUT = []; saveCfg(); saveOut(); dbState = 'off'; dbErr = ''; paintDb(); fillDbForm(); msg('#dbMsg', 'Desconectado. Los datos siguen en este celular.');
+};
+$('#dbCopy').onclick = async () => {
+  try { const t = await (await fetch('base-de-datos/Codigo.gs')).text(); await navigator.clipboard.writeText(t); toast('Código copiado. Pégalo en Apps Script.'); }
+  catch (e) { toast('No pude copiarlo. Usa el enlace "descárgalo".'); }
+};
+const simOp = s => ({ accion: 'guardarSimulacro', sim: { id: s.id, name: s.name, fecha: s.fecha || '', orden1: s.orden[1], orden2: s.orden[2] } });
+const resOp = (s, r, n) => ({ accion: 'guardarResultado', simId: s.id, simNombre: s.name, est: { id: r.id, nombre: r.nombre, curso: r.curso || '', sede: r.sede || '', doc: r.doc || '' }, sesion: n, respuestas: r['a' + n] });
+let simT = null, keyT = {};
+const enqueueSimSoon = () => { clearTimeout(simT); simT = setTimeout(() => enqueue(simOp(sim())), 1200); };
+const enqueueKeySoon = ses => { clearTimeout(keyT[ses]); keyT[ses] = setTimeout(() => { const s = sim(); enqueue({ accion: 'guardarClave', simId: s.id, sesion: ses, clave: s.keys[ses] || '' }); }, 1500); };
+
+// ── Inicio ──
 sim(); save(); renderSimSel(); renderList();
+setTimeout(() => { fillDbForm(); paintDb(); if (dbOn()) { flush(); pull(true); } }, 0);
 window.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#pick').classList.contains('on')) closePick(); });
 
 </script>

@@ -67,6 +67,7 @@ input,select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border
     <label class="btn pri" for="file" style="background:var(--navy);border-color:var(--navy);color:#fff">Elegir archivos</label>
     <input id="file" type="file" accept=".xlsx,.xls,.csv,.ods" multiple hidden>
     <button id="tpl" type="button">Descargar plantilla</button>
+    <button id="fromDb" type="button" style="background:#5B2EE6;border-color:#5B2EE6;color:#fff">☁ Cargar desde la base en línea</button>
     <button id="demo" type="button">Probar con datos de ejemplo</button>
    </div>
    <a href="escaner.html" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;background:#F5F3FF;border:1.5px solid #CFC4F5;border-radius:14px;padding:12px 16px;width:100%"><span style="font-size:26px" aria-hidden="true">📷</span><span><b style="color:#5B2EE6">¿Hojas de respuestas en papel? Escanéalas con el celular</b><br><span class="small mute">Imprime las hojas con el nombre de cada estudiante, tómales foto y descarga el Excel listo para subir aquí.</span></span></a>
@@ -286,6 +287,21 @@ function readFiles(files){if(!window.XLSX){msg('No se pudo cargar el lector de E
 function done(added,skipped){if(!added){msg('No encontré simulacros en esos archivos. Revisa que haya una columna de nombres y columnas por prueba, o usa la plantilla.',1);return}
  sel=sims.length-1;msg(`Se cargaron ${added} simulacro${added>1?'s':''}.`+(skipped.length?` Hojas omitidas por no tener resultados: ${skipped.join(', ')}.`:''));renderAll();$('#repBand').scrollIntoView({behavior:'smooth'})}
 function msg(t,err){const m=$('#msg');m.textContent=t;m.className=err?'err':''}
+// ---------- base de datos en línea (Google Sheets) ----------
+async function loadFromDb(){let cfg={};try{cfg=JSON.parse(localStorage.getItem('icfes.db.v1')||'{}')}catch(e){}
+ if(!cfg.url||!cfg.token){msg('Este dispositivo no está conectado a la base. Conéctalo en el Lector de hojas, pestaña "Base en línea", y vuelve aquí.',1);return}
+ msg('Cargando simulacros desde la base en línea…');
+ let r;try{r=await(await fetch(cfg.url,{method:'POST',body:JSON.stringify({accion:'puntajes',token:cfg.token})})).json()}catch(e){msg('No hubo respuesta de la base. Revisa tu conexión a internet.',1);return}
+ if(!r.ok){msg(r.codigo==='clave'?'La clave de acceso guardada no es correcta. Revísala en el Lector de hojas.':'La base respondió con un error: '+(r.error||''),1);return}
+ sims=sims.filter(x=>!x.demo&&!x.fromDb);
+ const hdr=['Nombre del estudiante','Sede','Grado','Lectura Crítica','Matemáticas','Sociales y Ciudadanas','Ciencias Naturales','Inglés'];
+ let added=0;const skip=[];
+ (r.simulacros||[]).slice().sort((a,b)=>String(a.fecha||'').localeCompare(String(b.fecha||''))).forEach(x=>{
+  if(!x.conClave||!x.filas.length){skip.push(x.nombre);return}
+  const rows=[hdr,...x.filas.map(f=>[f.nombre,f.sede||'',f.curso||'',...f.puntajes])];
+  const s=sheetToSim(rows,x.nombre);if(s){s.fromDb=1;sims.push(s);added++}else skip.push(x.nombre)});
+ if(!added){msg('La base no tiene simulacros con clave y resultados todavía.'+(skip.length?' Sin clave o sin hojas: '+skip.join(', ')+'.':''),1);return}
+ sel=sims.length-1;msg((added>1?`Se cargaron ${added} simulacros`:'Se cargó 1 simulacro')+' desde la base en línea.'+(skip.length?` Sin clave o sin hojas escaneadas: ${skip.join(', ')}.`:''));renderAll();$('#repBand').scrollIntoView({behavior:'smooth'})}
 
 // ---------- panel de simulacros ----------
 function renderSims(){$('#simsBand').style.display=sims.length?'block':'none';$('#repBand').style.display=sims.length?'block':'none';
@@ -435,6 +451,7 @@ $('#exp').onclick=()=>{if(!window.XLSX||!sims.length)return;const wb=XLSX.utils.
  XLSX.writeFile(wb,'Consolidado simulacros Saber 11.xlsx')};
 
 // datos de ejemplo: nombres inventados, solo para probar
+$('#fromDb').onclick=loadFromDb;
 $('#demo').onclick=()=>{const N=['Valentina Rojas Pérez','Santiago Gómez Duarte','Mariana Ortega Silva','Juan David Pabón Ruiz','Laura Sofía Mendoza Ríos','Andrés Felipe Cáceres Mora','Daniela Villamizar León','Sebastián Jaimes Contreras','Camila Andrea Parada Gélvez','Kevin Alexis Torres Quintero','Paula Ximena Suárez Rangel','Brayan Esteban Ochoa Peña','Isabella Carvajal Durán','Miguel Ángel Flórez Sanabria','Luisa Fernanda Ramírez Vera','Jhon Fredy Bautista Arias','Natalia Pineda Galvis','Cristian Camilo Leal Navarro','Sara Lucía Delgado Ortiz','Diego Alejandro Rincón Mejía','Yuliana Peñaranda Coronel','Esteban Moncada Ibarra'];
  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const base=N.map(()=>({lc:32+rnd()*32,mat:24+rnd()*34,soc:27+rnd()*32,cn:30+rnd()*30,ing:26+rnd()*42}));
  sims=['Simulacro marzo','Simulacro mayo','Simulacro agosto'].map((nm,k)=>{const rows=N.map((n,i)=>[n,...AREAS.map(a=>Math.round(Math.min(98,base[i][a.k]+k*(2+rnd()*4)+(rnd()-.5)*8)))]).filter((r,i)=>!(k===0&&i===5));
