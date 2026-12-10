@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informes de simulacros Saber 11</title>
+<meta name="claude:search" content="Herramienta para docentes que convierte el Excel de uno o varios simulacros tipo Saber 11 en informes: informe general del grupo, evolución entre simulacros y fichas individuales por estudiante, listos para imprimir o guardar en PDF. Se suben archivos de Excel y todo se procesa en el navegador. Diseño sobrio de boletín con barras por área y niveles de desempeño.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Lora:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: informe de trabajo para docentes: claro, sobrio, sin adornos
+   IDEA: el boletín de resultados del colegio, con la imagen de la plataforma ICFES
+   PICTURE: barras por área con los cortes de nivel del Icfes marcados
+   COLOUR and TYPE: los de la plataforma: azul marino, fondo claro, colores por área; Outfit y Lora
+   LAYOUT: carga arriba, pestañas de informe, cada ficha es una página */
+:root{color-scheme:light;--bg:#f8fafc;--card:#fff;--ink:#1e293b;--ink2:#475569;--mute:#64748b;--line:#e2e8f0;--soft:#f1f5f9;--navy:#1e3a5f;--acc:#1e3a5f;
+--lc:#db2777;--mat:#d97706;--soc:#7c3aed;--cn:#059669;--ing:#0284c7;
+--n1:#84b9f3;--n2:#338ced;--n3:#1b64be;--n4:#0e3d7e;--t1:#1e293b;--t2:#1e293b;--t3:#fff;--t4:#fff;
+--good:#047857;--bad:#b91c1c;--warn:#92400e;--r:12px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0;color:var(--ink)}h1,h2{font-family:Lora,Georgia,serif;font-weight:700}h1{font-size:clamp(32px,5vw,46px)}h2{font-size:28px}h3{font-size:18px;font-weight:700}
+.mute{color:var(--mute)}.small{font-size:14px}
+button,.btn{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+button.pri,label.pri{background:var(--navy);border-color:var(--navy);color:#fff}button:hover{border-color:var(--ink2)}button.pri:hover{background:#16304f}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--n2);outline-offset:2px}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:linear-gradient(135deg,#1e3a5f 0%,#1e3a5f 55%,#0369a1 100%);color:#fff}.top h1{color:#fff}.top .lede{color:#dbeafe}.top .fields label{color:#e2e8f0}.top .back{color:#bfdbfe}
+.top .wrap{display:grid;gap:28px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+.lede{font-size:17px;max-width:60ch;margin:14px 0 18px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fields label{font-size:14px;font-weight:600;display:grid;gap:4px}
+.drop{border:2px dashed #94a3b8;border-radius:16px;padding:26px 22px;display:grid;gap:14px;justify-items:start;background:var(--card);color:var(--ink);box-shadow:0 10px 30px rgba(15,23,42,.18);transition:background .15s}
+.drop.over{background:#e0f2fe}
+.drop strong{font-size:22px;font-family:Lora,Georgia,serif;font-weight:700;line-height:1.2}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.back{font-size:14px;color:var(--mute)}
+#msg{font-size:15px}#msg.err{color:var(--bad);font-weight:600}
+@media(max-width:820px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.fields{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band top">
+ <div class="wrap">
+  <div>
+   <a class="back" href="./">← Volver a la plataforma ICFES</a>
+   <h1 style="margin-top:12px">Informes de simulacros Saber 11</h1>
+   <p class="lede">Sube el Excel de cada simulacro y obtén el informe general del grupo, la evolución mes a mes y una ficha por estudiante, lista para imprimir o guardar en PDF.</p>
+   <div class="fields">
+    <label>Institución<input id="fInst" value="Institución Educativa Julio Pérez Ferrero"></label>
+    <label>Sede<input id="fSede" placeholder="Ej.: Sede Cundinamarca"></label>
+    <label>Grado<input id="fGrado" placeholder="Ej.: 11.°"></label>
+    <label>Docente responsable<input id="fDoc" placeholder="Nombre de quien firma"></label>
+   </div>
+  </div>
+  <div class="drop" id="drop">
+   <strong>Arrastra aquí tus archivos de Excel</strong>
+   <span class="small mute">Cada hoja del libro, o cada archivo, se toma como un simulacro. Debe tener una columna con el nombre del estudiante y una por cada prueba, en escala de 0 a 100. Si tu tabla tiene otros encabezados, podrás indicar qué columna es cada prueba.</span>
+   <div class="row">
+    <label class="btn pri" for="file" style="background:var(--navy);border-color:var(--navy);color:#fff">Elegir archivos</label>
+    <input id="file" type="file" accept=".xlsx,.xls,.csv,.ods" multiple hidden>
+    <button id="tpl" type="button">Descargar plantilla</button>
+    <button id="demo" type="button">Probar con datos de ejemplo</button>
+   </div>
+   <span class="small mute">Los datos se procesan solo en este navegador: no se envían a ningún servidor ni quedan guardados al cerrar la página.</span>
+   <div id="msg" role="status"></div>
+  </div>
+ </div>
+</header>
+
+<style>
+#simsBand{display:none}
+.sims{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:0 18px}
+.sim{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.sim:last-child{border-bottom:0}.sim .num{font-size:26px;font-weight:700;font-family:Lora,serif;color:var(--navy)}
+.sim .meta{font-size:14px;color:var(--mute)}
+.sim .act{display:flex;gap:6px}.sim .act button{padding:0 12px}
+.mapd{grid-column:2/-1}.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;padding:6px 0 4px}
+.map label{font-size:13px;font-weight:600;display:grid;gap:3px}
+details summary{cursor:pointer;font-size:14px;font-weight:600;min-height:32px}
+</style>
+<section class="band" id="simsBand">
+ <div class="wrap">
+  <div class="row" style="justify-content:space-between;margin-bottom:12px">
+   <h2>Simulacros cargados</h2>
+   <span class="small mute">El orden define la evolución: el primero es el más antiguo.</span>
+  </div>
+  <div class="sims" id="sims"></div>
+ </div>
+</section>
+
+<style>
+#repBand{display:none;padding-top:0}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{border-color:var(--line)}.tabs button[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.bar label{font-size:13px;font-weight:600;display:grid;gap:3px;min-width:200px}
+#rep{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,3vw,32px);margin-top:16px}
+#rep:has(.fichasTools){background:none;border:0;padding:0}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:0 0 18px;padding-bottom:12px;border-bottom:3px solid var(--navy)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border-bottom:1px solid var(--line);margin-bottom:28px}
+.kpi{padding:4px 16px 16px 0}.kpi b{display:block;font-size:clamp(34px,5vw,50px);font-weight:700;line-height:1.05;color:var(--navy)}
+.kpi span{font-size:14px;color:var(--mute)}.kpi em{font-style:normal;font-size:14px;font-weight:700}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-bottom:32px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.ab{display:grid;gap:10px;margin-top:14px}
+.ab-r{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:15px}
+.ab-t{position:relative;height:22px;background:var(--soft);border-radius:0 4px 4px 0}
+.ab-t i{position:absolute;left:0;top:3px;bottom:3px;border-radius:0 4px 4px 0}
+.ab-t .cut{position:absolute;top:-3px;bottom:-3px;width:0;border-left:1.5px dashed var(--mute);opacity:.7}
+.ab-v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.axis{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;gap:10px;font-size:13px;color:var(--mute)}
+.axis div{display:flex;justify-content:space-between}
+.st{display:flex;height:26px;gap:2px}
+.st i{display:flex;align-items:center;justify-content:center;font-size:12.5px;font-style:normal;font-weight:700;overflow:hidden;white-space:nowrap}
+.st i:first-child{border-radius:4px 0 0 4px}.st i:last-child{border-radius:0 4px 4px 0}
+.l0{background:var(--n1);color:var(--t1)}.l1{background:var(--n2);color:var(--t2)}.l2{background:var(--n3);color:var(--t3)}.l3{background:var(--n4);color:var(--t4)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.ind{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:14px 0 8px}
+.ind div{border:1px solid var(--line);border-radius:var(--r);padding:14px;background:var(--soft)}
+.ind b{font-size:30px;font-weight:700;display:block;line-height:1.15;color:var(--navy)}
+.ind .s{font-size:14px;font-weight:700}.up{color:var(--good)}.down{color:var(--bad)}.eq{color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--navy);background:var(--soft)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;border-radius:4px;margin-left:6px;vertical-align:1px}
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.recs article{border-top:4px solid;padding:12px 14px;background:var(--soft);border-radius:0 0 var(--r) var(--r)}
+.recs ul,.fi ul{margin:8px 0 0;padding-left:1.1em}.recs li,.fi li{margin-bottom:6px}
+.note{font-size:14px;color:var(--mute);max-width:80ch}
+.fig{position:relative;min-height:300px;margin-top:10px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:600px){.st i{font-size:0}.rhead>div:last-child{text-align:left!important}.ab-r,.axis{grid-template-columns:7.5em minmax(0,1fr) 2.8em}}
+#tip{position:fixed;pointer-events:none;z-index:9;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:7px 10px;border-radius:6px;white-space:pre-line;opacity:0;transition:opacity .1s;max-width:260px}
+</style>
+<section class="band" id="repBand">
+ <div class="wrap">
+  <div class="bar">
+   <div class="tabs" role="tablist">
+    <button role="tab" data-tab="general" aria-selected="true">Informe general</button>
+    <button role="tab" data-tab="evol" aria-selected="false">Evolución</button>
+    <button role="tab" data-tab="fichas" aria-selected="false">Fichas individuales</button>
+   </div>
+   <div class="row">
+    <label>Simulacro del informe<select id="selSim"></select></label>
+    <button class="pri" id="print" type="button">Imprimir o guardar PDF</button>
+    <button id="exp" type="button">Descargar consolidado</button>
+   </div>
+  </div>
+  <div id="rep"></div>
+ </div>
+</section>
+
+<style>
+.fichasTools{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:22px 0}
+.fichasTools label{font-size:13px;font-weight:600;display:grid;gap:3px;flex:1 1 260px}
+.fi{border:1px solid var(--line);border-top:6px solid var(--navy);border-radius:var(--r);padding:22px clamp(16px,3vw,32px);margin-bottom:28px;background:var(--card);box-shadow:0 2px 10px rgba(15,23,42,.05)}
+.fi-h{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:10px}
+.fi-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin:16px 0 18px}
+.fi-g{text-align:right}.fi-g b{font-size:clamp(48px,8vw,70px);font-weight:800;line-height:.95;display:block;color:var(--navy)}
+.fi-g span{font-size:14px;color:var(--mute)}
+.fi-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin-top:20px}
+@media(max-width:760px){.fi-cols{grid-template-columns:minmax(0,1fr)}.fi-top{grid-template-columns:minmax(0,1fr)}.fi-g{text-align:left}}
+.msgbox{background:#eff6ff;border-left:4px solid var(--ing);border-radius:0 10px 10px 0;padding:12px 16px;margin-top:20px;font-family:Lora,Georgia,serif;font-style:italic;color:var(--ink2)}
+.firma{display:flex;gap:40px;flex-wrap:wrap;margin-top:30px;font-size:13px;color:var(--mute)}
+.firma span{border-top:1px solid var(--ink2);padding-top:4px;min-width:220px}
+.spark{height:44px;width:160px;display:block;margin-left:auto}
+@media print{
+ @page{size:letter;margin:14mm}
+ :root{--bg:#fff;--card:#fff}#rep{border:0;padding:0;margin:0}
+ header,#simsBand,.bar,.fichasTools,#tip,.noprint{display:none!important}
+ .band{padding:0}#repBand{display:block!important}
+ .fi{border:0;border-top:6px solid var(--navy);border-radius:0;box-shadow:none;margin:0;break-after:page;padding:8px 0 0;font-size:11pt;line-height:1.38}
+ .fi h2{font-size:21pt!important}.fi h3{font-size:12.5pt}.fi-g b{font-size:42pt}.fi-top{margin:10px 0 10px}
+ .fi .ab{gap:5px;margin-top:6px}.fi .ab-t{height:15px}.fi .note{margin:2px 0}.fi ul{margin-top:3px}.fi li{margin-bottom:2px}
+ .fi-cols{margin-top:10px;gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.fi-cols p{margin:4px 0}.msgbox{margin-top:10px;padding:8px 12px}.firma{margin-top:30px}.spark{height:34px}
+ .grid2,.recs article,.ind div,table tr{break-inside:avoid}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<div id="tip" role="tooltip"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=1)=>v==null||isNaN(v)?'—':v.toLocaleString('es-CO',{maximumFractionDigits:d,minimumFractionDigits:0});
+const norm=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+
+// Niveles oficiales Icfes (Saber 11): límite superior de los niveles 1, 2 y 3
+const AREAS=[
+ {k:'lc',n:'Lectura Crítica',s:'LC',cut:[35,50,65],lv:['1','2','3','4']},
+ {k:'mat',n:'Matemáticas',s:'MAT',cut:[35,50,70],lv:['1','2','3','4']},
+ {k:'soc',n:'Sociales y Ciudadanas',s:'SOC',cut:[40,55,70],lv:['1','2','3','4']},
+ {k:'cn',n:'Ciencias Naturales',s:'CN',cut:[40,55,70],lv:['1','2','3','4']},
+ {k:'ing',n:'Inglés',s:'ING',cut:[36,57,70],lv:['Pre A1','A1','A2','B1']}];
+const lvl=(a,v)=>{if(v==null)return null;const x=Math.round(v),c=a.cut;return x<=c[0]?0:x<=c[1]?1:x<=c[2]?2:3};
+const lvName=(a,i)=>a.k==='ing'?a.lv[i]:'Nivel '+a.lv[i];
+const BANDS=[[350,'Sobresaliente'],[300,'Alto'],[250,'Medio'],[0,'Bajo']];
+const band=g=>g==null?'—':BANDS.find(b=>g>=b[0])[1];
+const globalOf=sc=>AREAS.every(a=>sc[a.k]!=null)?Math.round((3*(sc.lc+sc.mat+sc.soc+sc.cn)+sc.ing)/13*5):null;
+
+const STRAT={
+ lc:[['Lee a diario 20 minutos un texto corto (noticia, columna, infografía) y escribe en una línea su idea principal.','Subraya los conectores (sin embargo, por lo tanto, además) y explica qué relación establecen entre las ideas.','En cada lectura identifica quién habla, a quién se dirige y con qué intención.'],
+     ['Lee columnas de opinión y evalúa sus argumentos: ¿qué tesis defienden y con qué evidencias?','Compara dos textos sobre un mismo tema: en qué coinciden y en qué se contradicen.','Resuelve preguntas de reflexión y evaluación de cuadernillos liberados del Icfes, con un tiempo de 2 minutos por pregunta.']],
+ mat:[['Repasa fracciones, porcentajes y proporciones con problemas de la vida cotidiana.','Ante una tabla o gráfica, identifica máximo, mínimo, promedio y tendencia antes de mirar las opciones.','Resuelve 5 problemas diarios escribiendo el procedimiento, no solo la respuesta.'],
+      ['Practica problemas de varios pasos de álgebra, funciones y geometría, justificando cada paso.','Valida o refuta afirmaciones matemáticas buscando contraejemplos.','Haz bloques cronometrados y clasifica cada error: de lectura, de procedimiento o de concepto.']],
+ soc:[['Estudia la Constitución de 1991: derechos fundamentales, mecanismos de participación y ramas del poder.','Relaciona cada noticia de la semana con un concepto (derecho, conflicto, actor social) y explica a quién afecta.','En cada caso, identifica a los actores, su postura y los intereses que defienden.'],
+      ['Analiza un problema social desde sus dimensiones económica, política, ambiental y cultural.','Evalúa las fuentes: detecta sesgos y la solidez de los argumentos de cada actor.','Practica preguntas de pensamiento sistémico: consecuencias a corto y largo plazo de una decisión.']],
+ cn:[['Practica la lectura de tablas y gráficas: ¿qué variable cambia y cuál se mantiene?','Repasa los conceptos base: célula, ecosistemas, materia y energía, fuerza y movimiento.','En cada pregunta, identifica la variable independiente y la dependiente antes de responder.'],
+     ['Diseña mini experimentos: plantea una hipótesis, define las variables y cómo controlarlas.','Explica los fenómenos con leyes y teorías: el porqué, no solo el qué.','Resuelve preguntas de indagación de cuadernillos liberados y analiza por qué cada distractor es incorrecto.']],
+ ing:[['Aprende 10 palabras del vocabulario Icfes cada semana y úsalas en oraciones propias.','Practica avisos y mensajes cortos: ¿dónde verías este aviso y qué significa?','Escucha 10 minutos diarios de inglés con subtítulos (canciones, videos cortos).'],
+      ['Lee textos completos en inglés y responde sin traducir palabra por palabra.','Repasa gramática en contexto: tiempos verbales, preposiciones y conectores.','Practica textos para completar (cloze) de cuadernillos liberados, con tiempo.']]};
+const GROUP={
+ lc:'Organizar lectura diaria guiada en todas las áreas, con preguntas literales, inferenciales y críticas sobre el mismo texto.',
+ mat:'Dedicar los primeros 10 minutos de clase a un problema contextualizado tipo Icfes y socializar los procedimientos.',
+ soc:'Trabajar casos de actualidad donde los estudiantes identifiquen actores, posturas y la relación con la Constitución.',
+ cn:'Usar tablas y gráficas de experimentos reales en cada clase de ciencias y pedir conclusiones argumentadas.',
+ ing:'Reforzar vocabulario Icfes semanal y practicar las partes de avisos, conversaciones cortas y textos para completar.'};
+const MSG={
+ Sobresaliente:'Tu resultado muestra disciplina y constancia. Sigue retándote con preguntas de mayor dificultad: estás construyendo un camino sólido hacia tus metas.',
+ Alto:'Vas muy bien. Concentra tu energía en las áreas a reforzar y, con constancia, puedes dar el salto al siguiente nivel.',
+ Medio:'Tienes bases para crecer. Cada simulacro es una oportunidad para aprender; enfócate en las prioridades de esta ficha y verás el avance.',
+ Bajo:'Este resultado es un punto de partida, no un límite. Con práctica diaria en tus prioridades y el apoyo de tus docentes, vas a mejorar paso a paso.'};
+
+let sims=[],sel=0,tab='general',filtro='';
+
+// ---------- lectura de archivos ----------
+const FIELDS=[['global','Puntaje global',/global|total/],['lc','Lectura Crítica',/lectura|critica|^lc$|lenguaje/],['mat','Matemáticas',/matem|^mat$/],['soc','Sociales y Ciudadanas',/social|ciudadan|^soc$/],['cn','Ciencias Naturales',/ciencia|natural|^cn$|biolog/],['ing','Inglés',/ingl|english|^ing$/],['sede','Sede',/\bsede\b/],['grado','Grado o curso',/grado|curso|grupo/],['ape','Apellidos',/apellido|last name/],['nom1','Nombres',/^nombres$|first name/],['nombre','Nombre completo',/nombre|estudiante|alumno|student/]];
+function detect(headers){const m={};FIELDS.forEach(f=>m[f[0]]=-1);
+ headers.forEach((h,i)=>{const t=norm(h);if(!t)return;for(const f of FIELDS){if(m[f[0]]<0&&f[2].test(t)){m[f[0]]=i;break}}});return m}
+function score(m){return AREAS.filter(a=>m[a.k]>=0).length+(m.nombre>=0||m.nom1>=0||m.ape>=0?1:0)}
+function sheetToSim(rows,name){let best=-1,bs=0;
+ for(let i=0;i<Math.min(15,rows.length);i++){const s=score(detect(rows[i]));if(s>bs){bs=s;best=i}}
+ if(best<0||bs<3)return null;
+ const headers=rows[best].map(h=>String(h??'').trim());
+ const body=rows.slice(best+1).filter(r=>r.some(c=>String(c??'').trim()!==''));
+ if(!body.length)return null;
+ return{id:Math.random().toString(36).slice(2),name,headers,rows:body,map:detect(headers)}}
+const num=v=>{if(v==null||v==='')return null;const x=typeof v==='number'?v:parseFloat(String(v).replace(',','.'));return isNaN(x)?null:x};
+function compute(sim){const m=sim.map,out=[];
+ const scale={};AREAS.forEach(a=>{const vals=m[a.k]<0?[]:sim.rows.map(r=>num(r[m[a.k]])).filter(v=>v!=null);scale[a.k]=vals.length&&Math.max(...vals)<=1?100:1});
+ for(const r of sim.rows){
+  const nom1=m.nom1>=0?String(r[m.nom1]??'').trim():'',ape=m.ape>=0?String(r[m.ape]??'').trim():'';
+  const name=(m.nombre>=0?String(r[m.nombre]??'').trim():[nom1,ape].filter(Boolean).join(' ')).replace(/\s+/g,' ');
+  if(!name)continue;
+  const sc={};AREAS.forEach(a=>{const v=m[a.k]<0?null:num(r[m[a.k]]);sc[a.k]=v==null?null:Math.max(0,Math.min(100,v*scale[a.k]))});
+  if(AREAS.every(a=>sc[a.k]==null))continue;
+  let g=globalOf(sc);if(g==null&&m.global>=0){const x=num(r[m.global]);if(x!=null&&x<=500)g=Math.round(x)}
+  out.push({name,key:norm(name).split(' ').sort().join(' '),first:nom1.split(' ')[0]||'',sede:m.sede>=0?String(r[m.sede]??''):'',grado:m.grado>=0?String(r[m.grado]??''):'',sc,g})}
+ return out}
+const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+const sd=a=>{if(a.length<2)return null;const m=mean(a);return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1))};
+function stats(st){const r={n:st.length,area:{}};
+ AREAS.forEach(a=>{const v=st.map(s=>s.sc[a.k]).filter(x=>x!=null),c=[0,0,0,0];v.forEach(x=>c[lvl(a,x)]++);r.area[a.k]={mean:mean(v),n:v.length,c}});
+ const g=st.map(s=>s.g).filter(x=>x!=null);r.g=mean(g);r.gsd=sd(g);r.gn=g.length;
+ r.n1=st.length?st.filter(s=>AREAS.some(a=>s.sc[a.k]!=null&&lvl(a,s.sc[a.k])===0)).length/st.length*100:null;
+ let hi=0,tot=0;AREAS.forEach(a=>{const c=r.area[a.k].c;hi+=c[2]+c[3];tot+=c[0]+c[1]+c[2]+c[3]});r.hi=tot?hi/tot*100:null;return r}
+
+function readFiles(files){if(!window.XLSX){msg('No se pudo cargar el lector de Excel. Revisa tu conexión a internet y recarga la página.',1);return}
+ sims=sims.filter(x=>!x.demo);
+ let added=0,pending=files.length,skipped=[];
+ [...files].forEach(f=>{const fr=new FileReader();fr.onload=e=>{try{
+   const wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'});
+   wb.SheetNames.forEach(sn=>{const rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:'',raw:true});
+    const nm=/^(hoja|sheet)\s*\d*$/i.test(sn)||wb.SheetNames.length===1&&/^(hoja|sheet)/i.test(sn)?f.name.replace(/\.[^.]+$/,''):sn;
+    const s=sheetToSim(rows,nm);if(s){sims.push(s);added++}else skipped.push(sn)})}
+  catch(err){skipped.push(f.name)}
+  if(--pending===0)done(added,skipped)};fr.readAsArrayBuffer(f)})}
+function done(added,skipped){if(!added){msg('No encontré simulacros en esos archivos. Revisa que haya una columna de nombres y columnas por prueba, o usa la plantilla.',1);return}
+ sel=sims.length-1;msg(`Se cargaron ${added} simulacro${added>1?'s':''}.`+(skipped.length?` Hojas omitidas por no tener resultados: ${skipped.join(', ')}.`:''));renderAll();$('#repBand').scrollIntoView({behavior:'smooth'})}
+function msg(t,err){const m=$('#msg');m.textContent=t;m.className=err?'err':''}
+
+// ---------- panel de simulacros ----------
+function renderSims(){$('#simsBand').style.display=sims.length?'block':'none';$('#repBand').style.display=sims.length?'block':'none';
+ $('#sims').innerHTML=sims.map((s,i)=>{const st=compute(s),miss=AREAS.filter(a=>s.map[a.k]<0).map(a=>a.n);
+  return `<div class="sim" data-i="${i}"><span class="num">${i+1}</span><div><input class="nm" value="${esc(s.name)}" aria-label="Nombre del simulacro ${i+1}">
+  <div class="meta">${st.length} estudiantes${miss.length?' · <strong style="color:var(--bad)">Sin columna para: '+esc(miss.join(', '))+'</strong>':''}</div></div>
+  <div class="act"><button data-mv="-1" ${i?'':'disabled'} aria-label="Subir">↑</button><button data-mv="1" ${i<sims.length-1?'':'disabled'} aria-label="Bajar">↓</button><button data-rm aria-label="Quitar">Quitar</button></div>
+  <details class="mapd" ${miss.length?'open':''}><summary>Revisar columnas</summary><div class="map">${FIELDS.map(f=>`<label>${f[1]}<select data-f="${f[0]}"><option value="-1">— No aplica —</option>${s.headers.map((h,j)=>`<option value="${j}" ${s.map[f[0]]===j?'selected':''}>${esc(h||'Columna '+(j+1))}</option>`).join('')}</select></label>`).join('')}</div></details></div>`}).join('');
+ $('#selSim').innerHTML=sims.map((s,i)=>`<option value="${i}" ${i===sel?'selected':''}>${esc(s.name)}</option>`).join('')}
+$('#sims').addEventListener('change',e=>{const row=e.target.closest('.sim');if(!row)return;const s=sims[+row.dataset.i];
+ if(e.target.matches('.nm')){s.name=e.target.value.trim()||s.name;renderSims();renderRep()}
+ if(e.target.dataset.f){s.map[e.target.dataset.f]=+e.target.value;renderAll()}});
+$('#sims').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.closest('.sim').dataset.i;
+ if(b.dataset.mv){const j=i+ +b.dataset.mv;[sims[i],sims[j]]=[sims[j],sims[i]];if(sel===i)sel=j;else if(sel===j)sel=i}
+ if(b.hasAttribute('data-rm')){sims.splice(i,1);sel=Math.max(0,Math.min(sel,sims.length-1))}renderAll()});
+
+// ---------- piezas gráficas ----------
+const H=()=>{const f=v=>esc($(v).value.trim());return{inst:f('#fInst'),sede:f('#fSede'),grado:f('#fGrado'),doc:f('#fDoc')}};
+function areaBars(get,metaTick){return `<div class="ab">${AREAS.map(a=>{const v=get(a);const w=v==null?0:v;const l=lvl(a,v);
+ const cuts=metaTick?`<b class="cut" style="left:${a.cut[1]+1}%"></b>`:a.cut.map(c=>`<b class="cut" style="left:${c}%"></b>`).join('');
+ return `<div class="ab-r"><span>${a.n}</span><div class="ab-t">${cuts}<i style="width:${w}%;background:var(--${a.k})" data-tip="${esc(a.n)}\n${v==null?'Sin dato':fmt(v)+' puntos · '+lvName(a,l)}"></i></div><span class="ab-v">${fmt(v)}</span></div>`}).join('')}
+ <div class="axis"><span></span><div><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div><span></span></div></div>`}
+function levelStack(r){return `<div class="ab">${AREAS.map(a=>{const c=r.area[a.k].c,t=c.reduce((s,x)=>s+x,0)||1;
+ return `<div class="ab-r"><span>${a.n}</span><div class="st">${c.map((x,i)=>x?`<i class="l${i}" style="width:${x/t*100}%" data-tip="${esc(a.n)} · ${esc(lvName(a,i))}\n${x} estudiante${x>1?'s':''} (${fmt(x/t*100,0)} %)">${x/t>=.1?fmt(x/t*100,0)+'%':''}</i>`:'').join('')}</div><span class="ab-v">${r.area[a.k].n}</span></div>`}).join('')}</div>
+ <div class="legend"><span><i class="l0"></i>Nivel 1 · Pre A1</span><span><i class="l1"></i>Nivel 2 · A1</span><span><i class="l2"></i>Nivel 3 · A2</span><span><i class="l3"></i>Nivel 4 · B1</span><span>La última columna es el número de estudiantes con dato.</span></div>`}
+function trend(cur,prev,better){if(prev==null||cur==null)return '<span class="s eq">Se comparará con el siguiente simulacro</span>';
+ const d=cur-prev,ok=better==='up'?d>0:d<0;if(Math.abs(d)<.05)return '<span class="s eq">= Sin cambio frente al anterior</span>';
+ return `<span class="s ${ok?'up':'down'}">${d>0?'▲':'▼'} ${fmt(Math.abs(d))} ${ok?'mejoró':'empeoró'} frente al anterior</span>`}
+function lineChart(id,series,labels,yMin,yMax,unit){
+ const s=document.getElementById(id);if(!s)return;
+ const draw=()=>{const W=s.clientWidth,Hh=s.clientHeight;if(!W)return;const narrow=W<520,pl=narrow?34:44,pr=narrow?14:120,pt=16,pb=34;
+  const x=i=>pl+(labels.length<2?(W-pl-pr)/2:i*(W-pl-pr)/(labels.length-1)),y=v=>pt+(1-(v-yMin)/(yMax-yMin))*(Hh-pt-pb);
+  let g='';const ticks=5;for(let k=0;k<=ticks;k++){const v=yMin+(yMax-yMin)*k/ticks;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${Math.round(v)}</text>`}
+  labels.forEach((l,i)=>{const t=narrow?(i+1)+'':l.length>16?l.slice(0,15)+'…':l;g+=`<text x="${x(i)}" y="${Hh-10}" text-anchor="${labels.length>1&&i===0?'start':labels.length>1&&i===labels.length-1?'end':'middle'}" font-size="12" fill="var(--mute)">${esc(t)}</text>`});
+  series.forEach(se=>{const pts=se.v.map((v,i)=>v==null?null:[x(i),y(v)]).filter(Boolean);
+   g+=`<polyline fill="none" stroke="${se.c}" stroke-width="2" points="${pts.map(p=>p.join(',')).join(' ')}"/>`;
+   se.v.forEach((v,i)=>{if(v!=null)g+=`<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="${se.c}" stroke="var(--bg)" stroke-width="2"/><circle cx="${x(i)}" cy="${y(v)}" r="14" fill="transparent" data-tip="${esc(se.n)} · ${esc(labels[i])}\n${fmt(v)} ${unit}"/>`});
+   const li=se.v.map((v,i)=>v!=null?i:-1).filter(i=>i>=0).pop();
+   if(!narrow&&li!=null&&series.length<=5)g+=`<text x="${x(li)+10}" y="${y(se.v[li])+4+(se.dy||0)}" font-size="12.5" font-weight="700" fill="var(--ink)">${esc(se.s||se.n)}</text>`});
+  s.innerHTML=g};
+ draw();new ResizeObserver(draw).observe(s)}
+function spread(series){const ends=series.map((se,i)=>{const li=se.v.map((v,j)=>v!=null?j:-1).filter(j=>j>=0).pop();return{i,v:li==null?0:se.v[li]}}).sort((a,b)=>b.v-a.v);
+ for(let k=1;k<ends.length;k++){const gap=(ends[k-1].v-ends[k].v);if(gap<4)series[ends[k].i].dy=(series[ends[k-1].i].dy||0)+14-gap*3}return series}
+
+// ---------- informes ----------
+function head(title,sim){const h=H();return `<div class="rhead"><div><h2>${title}</h2><div class="mute small">${h.inst}${h.sede?' · '+h.sede:''}${h.grado?' · Grado '+h.grado:''}</div></div><div class="small mute" style="text-align:right">${esc(sim)}<br>Generado el ${new Date().toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'})}</div></div>`}
+function renderGeneral(){const st=compute(sims[sel]),r=stats(st),prev=sel>0?stats(compute(sims[sel-1])):null;
+ const am=AREAS.filter(a=>r.area[a.k].mean!=null).map(a=>({a,rel:r.area[a.k].mean-a.cut[1]})).sort((x,y)=>y.rel-x.rel);
+ const best=am[0],weak=am.slice(-2).reverse();
+ const rank=[...st].sort((a,b)=>(b.g??-1)-(a.g??-1));
+ return head('Informe general del grupo',sims[sel].name)+
+ `<div class="kpis"><div class="kpi"><span>Estudiantes</span><b>${r.n}</b></div>
+ <div class="kpi"><span>Promedio global (0–500)</span><b>${fmt(r.g)}</b><em>${band(r.g)}</em></div>
+ <div class="kpi"><span>Desviación estándar</span><b>${fmt(r.gsd)}</b><em class="mute">menor es más parejo</em></div>
+ <div class="kpi"><span>Área más fuerte</span><b style="font-size:26px">${best?best.a.n:'—'}</b></div>
+ <div class="kpi"><span>Área a reforzar</span><b style="font-size:26px">${weak[0]?weak[0].a.n:'—'}</b></div></div>
+ <div class="grid2"><div><h3>Promedio por área</h3><p class="note">Las líneas punteadas marcan los cortes de nivel del Icfes en cada prueba.</p>${areaBars(a=>r.area[a.k].mean)}</div>
+ <div><h3>Estudiantes por nivel de desempeño</h3><p class="note">Porcentaje del grupo en cada nivel. En Inglés los niveles son Pre A1, A1, A2 y B1.</p>${levelStack(r)}</div></div>
+ <h3>Indicadores que mueven la clasificación hacia A+</h3>
+ <p class="note">El Icfes clasifica con los resultados de tres años y premia un promedio alto con poca dispersión. Estos indicadores del simulacro orientan esa meta; no son el índice oficial.</p>
+ <div class="ind"><div><span class="small mute">Promedio global</span><b>${fmt(r.g)}</b>${trend(r.g,prev&&prev.g,'up')}</div>
+ <div><span class="small mute">Dispersión (desviación estándar)</span><b>${fmt(r.gsd)}</b>${trend(r.gsd,prev&&prev.gsd,'down')}</div>
+ <div><span class="small mute">Estudiantes con nivel 1 en alguna prueba</span><b>${fmt(r.n1,0)} %</b>${trend(r.n1,prev&&prev.n1,'down')}</div>
+ <div><span class="small mute">Resultados en niveles 3 y 4 (A2 y B1)</span><b>${fmt(r.hi,0)} %</b>${trend(r.hi,prev&&prev.hi,'up')}</div></div>
+ <h3 style="margin-top:30px">Resultados por estudiante, de mayor a menor puntaje global</h3>
+ <div class="scroll"><table><thead><tr><th class="n">#</th><th>Estudiante</th>${AREAS.map(a=>`<th class="n">${a.s}</th>`).join('')}<th class="n">Global</th><th>Desempeño</th></tr></thead><tbody>
+ ${rank.map((s,i)=>`<tr><td class="n">${i+1}</td><td>${esc(s.name)}</td>${AREAS.map(a=>{const v=s.sc[a.k],l=lvl(a,v);return `<td class="n">${fmt(v,0)}${l!=null?`<span class="chip l${l}">${a.k==='ing'?a.lv[l]:'N'+a.lv[l]}</span>`:''}</td>`}).join('')}<td class="n"><strong>${s.g??'—'}</strong></td><td>${band(s.g)}</td></tr>`).join('')}</tbody></table></div>
+ <p class="note">El puntaje global se calcula como el Icfes: Lectura Crítica, Matemáticas, Sociales y Ciencias pesan 3 e Inglés pesa 1; el resultado se lleva a escala de 0 a 500. Las bandas de desempeño global (Bajo, Medio, Alto, Sobresaliente) son una referencia interna de este informe.</p>
+ <h3 style="margin-top:30px">Recomendaciones para el grupo</h3>
+ <div class="recs" style="margin-top:12px">${am.slice().reverse().map(({a})=>{const m=r.area[a.k].mean,lo=lvl(a,m)<=1;return `<article style="border-color:var(--${a.k})"><h3>${a.n}</h3><div class="small mute">Promedio ${fmt(m)} · ${lvName(a,lvl(a,m))}</div><ul><li>${GROUP[a.k]}</li>${STRAT[a.k][lo?0:1].slice(0,2).map(t=>`<li>${t}</li>`).join('')}</ul></article>`}).join('')}</div>`}
+function renderEvol(){if(sims.length<2)return head('Evolución entre simulacros',sims[sel].name)+'<p class="note" style="font-size:17px">Carga al menos dos simulacros para ver la evolución. Puedes subir varias hojas de un mismo libro o varios archivos.</p>';
+ const all=sims.map(s=>compute(s)),R=all.map(stats),labels=sims.map(s=>s.name);
+ const byKey={};all.forEach((st,i)=>st.forEach(s=>{(byKey[s.key]??={name:s.name,v:Array(sims.length).fill(null)}).v[i]=s.g}));
+ const rows=Object.values(byKey).map(o=>{const f=o.v.findIndex(v=>v!=null),l=o.v.length-1-[...o.v].reverse().findIndex(v=>v!=null);return{...o,d:f>=0&&l>f?o.v[l]-o.v[f]:null}}).sort((a,b)=>(b.v.at(-1)??-1)-(a.v.at(-1)??-1));
+ const movers=rows.filter(o=>o.d>0).sort((a,b)=>b.d-a.d).slice(0,5);
+ const first=R[0].g,last=R.at(-1).g;
+ setTimeout(()=>{lineChart('ch1',[{n:'Promedio global',c:'var(--navy)',v:R.map(r=>r.g)}],labels,Math.max(0,Math.floor(Math.min(...R.map(r=>r.g??500))/25)*25-25),Math.min(500,Math.ceil(Math.max(...R.map(r=>r.g??0))/25)*25+25),'puntos');
+  lineChart('ch2',spread(AREAS.map(a=>({n:a.n,s:a.s,c:`var(--${a.k})`,v:R.map(r=>r.area[a.k].mean)}))),labels,0,100,'puntos')});
+ return head('Evolución entre simulacros',`${sims.length} simulacros`)+
+ `<div class="kpis"><div class="kpi"><span>Promedio global en ${esc(labels[0])}</span><b>${fmt(first)}</b></div><div class="kpi"><span>Promedio global en ${esc(labels.at(-1))}</span><b>${fmt(last)}</b></div>
+ <div class="kpi"><span>Cambio</span><b class="${last>first?'up':last<first?'down':'eq'}">${last>first?'▲ ':last<first?'▼ ':''}${fmt(Math.abs(last-first))}</b><em class="mute">puntos</em></div>
+ <div class="kpi"><span>Desviación estándar</span><b style="font-size:clamp(28px,3.4vw,36px)">${fmt(R[0].gsd)} → ${fmt(R.at(-1).gsd)}</b></div></div>
+ <div class="grid2"><div><h3>Promedio global por simulacro</h3><div class="fig"><svg id="ch1" role="img" aria-label="Promedio global por simulacro"></svg></div></div>
+ <div><h3>Promedio por área y simulacro (0–100)</h3><div class="fig"><svg id="ch2" role="img" aria-label="Promedio por área y simulacro"></svg></div>
+ <div class="legend">${AREAS.map(a=>`<span><i style="background:var(--${a.k})"></i>${a.n}</span>`).join('')}</div></div></div>
+ <div class="scroll"><table><thead><tr><th>Área</th>${labels.map(l=>`<th class="n">${esc(l)}</th>`).join('')}<th class="n">Cambio</th></tr></thead><tbody>
+ ${AREAS.map(a=>{const v=R.map(r=>r.area[a.k].mean),d=v.at(-1)!=null&&v[0]!=null?v.at(-1)-v[0]:null;return `<tr><td>${a.n}</td>${v.map(x=>`<td class="n">${fmt(x)}</td>`).join('')}<td class="n ${d>0?'up':d<0?'down':''}">${d==null?'—':(d>0?'+':'')+fmt(d)}</td></tr>`}).join('')}
+ <tr><td><strong>Global</strong></td>${R.map(r=>`<td class="n"><strong>${fmt(r.g)}</strong></td>`).join('')}<td class="n ${last>first?'up':'down'}"><strong>${(last>first?'+':'')+fmt(last-first)}</strong></td></tr></tbody></table></div>
+ ${movers.length?`<h3 style="margin-top:30px">Mayores avances</h3><p class="note">Estudiantes que más subieron su puntaje global entre su primer y su último simulacro.</p><div class="ind">${movers.map(o=>`<div><span class="small">${esc(o.name)}</span><b class="up">+${o.d}</b><span class="small mute">${o.v.filter(v=>v!=null).join(' → ')}</span></div>`).join('')}</div>`:''}
+ <h3 style="margin-top:30px">Puntaje global por estudiante</h3>
+ <div class="scroll"><table><thead><tr><th>Estudiante</th>${labels.map(l=>`<th class="n">${esc(l)}</th>`).join('')}<th class="n">Cambio</th></tr></thead><tbody>
+ ${rows.map(o=>`<tr><td>${esc(o.name)}</td>${o.v.map(v=>`<td class="n">${v??'—'}</td>`).join('')}<td class="n ${o.d>0?'up':o.d<0?'down':''}">${o.d==null?'—':(o.d>0?'+':'')+o.d}</td></tr>`).join('')}</tbody></table></div>
+ <p class="note">Los estudiantes se emparejan entre simulacros por su nombre; escríbelo igual en todos los archivos.</p>`}
+function sparkline(v){const p=v.map((x,i)=>x==null?null:[i,x]).filter(Boolean);if(p.length<2)return '';
+ const mn=Math.min(...p.map(q=>q[1]))-10,mx=Math.max(...p.map(q=>q[1]))+10,X=i=>6+i*(148/(v.length-1)),Y=x=>40-(x-mn)/(mx-mn)*36;
+ return `<svg class="spark" viewBox="0 0 160 44" aria-hidden="true"><polyline fill="none" stroke="var(--n3)" stroke-width="2" points="${p.map(q=>X(q[0])+','+Y(q[1])).join(' ')}"/>${p.map(q=>`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="3.5" fill="var(--n3)"/>`).join('')}</svg>`}
+function ficha(s,hist){const h=H(),b=band(s.g);
+ const rel=AREAS.filter(a=>s.sc[a.k]!=null).map(a=>({a,v:s.sc[a.k],rel:s.sc[a.k]-a.cut[1]})).sort((x,y)=>y.rel-x.rel);
+ const best=rel[0],weak=rel.slice(-2).reverse().filter(w=>w!==best);
+ const prevG=hist.length>1?hist.at(-2):null;
+ return `<article class="fi"><div class="fi-h"><span>${h.inst}${h.sede?' · '+h.sede:''}${h.grado?' · Grado '+h.grado:''}</span><span>${esc(sims[sel].name)}</span></div>
+ <div class="fi-top"><div><div class="small mute">Ficha individual de resultados</div><h2 style="font-size:clamp(26px,4vw,34px)">${esc(s.name)}</h2></div>
+ <div class="fi-g"><span>Puntaje global</span><b>${s.g??'—'}</b><span>de 500 · ${b}${prevG!=null&&s.g!=null?` · <span class="${s.g>prevG?'up':s.g<prevG?'down':'eq'}">${s.g>prevG?'▲ +':s.g<prevG?'▼ ':''}${s.g-prevG} frente al anterior</span>`:''}</span>${sparkline(hist)}</div></div>
+ <h3>Resultados por prueba</h3><p class="note">La línea punteada marca la entrada al nivel 3 (A2 en Inglés), la meta para cada prueba.</p>
+ ${areaBars(a=>s.sc[a.k],1)}
+ <div class="small mute" style="margin-top:8px">${AREAS.filter(a=>s.sc[a.k]!=null).map(a=>`${a.s}: ${lvName(a,lvl(a,s.sc[a.k]))}`).join(' · ')}</div>
+ <div class="fi-cols"><div><h3>Tu fortaleza</h3><p>${best?`<strong>${best.a.n}</strong>, con ${fmt(best.v,0)} puntos (${lvName(best.a,lvl(best.a,best.v))}). Sigue practicándola: también te ayuda en las demás pruebas.`:'Sin datos suficientes.'}</p></div>
+ <div><h3>Tus prioridades</h3>${weak.map(w=>`<p style="margin:0"><strong>${w.a.n}</strong> · ${fmt(w.v,0)} puntos (${lvName(w.a,lvl(w.a,w.v))})</p><ul>${STRAT[w.a.k][lvl(w.a,w.v)<=1?0:1].map(t=>`<li>${t}</li>`).join('')}</ul>`).join('')}</div></div>
+ <div class="msgbox">${s.first?esc(s.first)+': ':''}${MSG[b]||''}</div>
+ <div class="firma"><span>${h.doc||'Docente responsable'}</span><span>Firma del estudiante</span><span>Firma del acudiente</span></div></article>`}
+function renderFichas(){const st=compute(sims[sel]).sort((a,b)=>a.name.localeCompare(b.name,'es'));
+ const hist=s=>sims.slice(0,sel+1).map(x=>{const f=compute(x).find(y=>y.key===s.key);return f?f.g:null});
+ const list=filtro?st.filter(s=>norm(s.name).includes(norm(filtro))):st;
+ return `<div class="fichasTools"><label>Buscar estudiante<input id="q" value="${esc(filtro)}" placeholder="Escribe un nombre"></label><span class="small mute">${list.length} de ${st.length} fichas. Al imprimir, cada ficha sale en una hoja.</span></div>`+
+ (list.length?list.map(s=>ficha(s,hist(s))).join(''):'<p class="note">No hay estudiantes con ese nombre.</p>')}
+function renderRep(){if(!sims.length)return;const el=$('#rep');
+ el.innerHTML=tab==='general'?renderGeneral():tab==='evol'?renderEvol():renderFichas();
+ document.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
+ const q=$('#q');if(q){q.oninput=()=>{filtro=q.value;const pos=q.selectionStart;renderRep();const n=$('#q');n.focus();n.setSelectionRange(pos,pos)}}}
+function renderAll(){renderSims();renderRep()}
+
+// ---------- eventos ----------
+document.querySelectorAll('[role=tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderRep()});
+$('#selSim').onchange=e=>{sel=+e.target.value;renderRep()};
+$('#print').onclick=()=>window.print();
+$('#file').onchange=e=>{if(e.target.files.length)readFiles(e.target.files);e.target.value=''};
+const drop=$('#drop');['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>{if(e.dataTransfer.files.length)readFiles(e.dataTransfer.files)});
+['#fInst','#fSede','#fGrado','#fDoc'].forEach(id=>{const el=$(id);try{const v=JSON.parse(localStorage.getItem('icfesInformes.v1')||'{}')[id];if(v!=null)el.value=v}catch(e){}
+ el.addEventListener('input',()=>{try{const o=JSON.parse(localStorage.getItem('icfesInformes.v1')||'{}');o[id]=el.value;localStorage.setItem('icfesInformes.v1',JSON.stringify(o))}catch(e){}renderRep()})});
+const tip=$('#tip');
+document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(!t){tip.style.opacity=0;return}
+ tip.textContent=t.dataset.tip;tip.style.opacity=1;const w=tip.offsetWidth;tip.style.left=Math.min(innerWidth-w-8,e.clientX+14)+'px';tip.style.top=(e.clientY+16)+'px'});
+
+$('#tpl').onclick=()=>{if(!window.XLSX)return msg('No se pudo cargar el lector de Excel. Revisa tu conexión.',1);
+ const wb=XLSX.utils.book_new(),hdr=['Nombre del estudiante','Sede','Grado','Lectura Crítica','Matemáticas','Sociales y Ciudadanas','Ciencias Naturales','Inglés'];
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Cómo usar esta plantilla'],['1. Usa una hoja por simulacro y ponle su nombre (por ejemplo: Simulacro marzo).'],['2. Escribe un estudiante por fila, con su nombre igual en todas las hojas.'],['3. Escribe el puntaje de cada prueba de 0 a 100. Deja la celda vacía si el estudiante no presentó esa prueba.'],['4. El puntaje global se calcula solo, con la fórmula del Icfes.'],['5. Sube el archivo en la página de informes.']]),'Instrucciones');
+ ['Simulacro 1','Simulacro 2'].forEach(n=>{const ws=XLSX.utils.aoa_to_sheet([hdr]);ws['!cols']=hdr.map((h,i)=>({wch:i?18:34}));XLSX.utils.book_append_sheet(wb,ws,n)});
+ XLSX.writeFile(wb,'Plantilla simulacros Saber 11.xlsx')};
+$('#exp').onclick=()=>{if(!window.XLSX||!sims.length)return;const wb=XLSX.utils.book_new();
+ sims.forEach((s,i)=>{const rows=compute(s).sort((a,b)=>(b.g??-1)-(a.g??-1)).map(st=>{const o={'Estudiante':st.name};AREAS.forEach(a=>{o[a.n]=st.sc[a.k]==null?'':Math.round(st.sc[a.k]);o['Nivel '+a.s]=st.sc[a.k]==null?'':a.lv[lvl(a,st.sc[a.k])]});o['Puntaje global']=st.g??'';o['Desempeño']=band(st.g);return o});
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),(i+1+' '+s.name).replace(/[\\/?*[\]:]/g,'').slice(0,31))});
+ XLSX.writeFile(wb,'Consolidado simulacros Saber 11.xlsx')};
+
+// datos de ejemplo: nombres inventados, solo para probar
+$('#demo').onclick=()=>{const N=['Valentina Rojas Pérez','Santiago Gómez Duarte','Mariana Ortega Silva','Juan David Pabón Ruiz','Laura Sofía Mendoza Ríos','Andrés Felipe Cáceres Mora','Daniela Villamizar León','Sebastián Jaimes Contreras','Camila Andrea Parada Gélvez','Kevin Alexis Torres Quintero','Paula Ximena Suárez Rangel','Brayan Esteban Ochoa Peña','Isabella Carvajal Durán','Miguel Ángel Flórez Sanabria','Luisa Fernanda Ramírez Vera','Jhon Fredy Bautista Arias','Natalia Pineda Galvis','Cristian Camilo Leal Navarro','Sara Lucía Delgado Ortiz','Diego Alejandro Rincón Mejía','Yuliana Peñaranda Coronel','Esteban Moncada Ibarra'];
+ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const base=N.map(()=>({lc:32+rnd()*32,mat:24+rnd()*34,soc:27+rnd()*32,cn:30+rnd()*30,ing:26+rnd()*42}));
+ sims=['Simulacro marzo','Simulacro mayo','Simulacro agosto'].map((nm,k)=>{const rows=N.map((n,i)=>[n,...AREAS.map(a=>Math.round(Math.min(98,base[i][a.k]+k*(2+rnd()*4)+(rnd()-.5)*8)))]).filter((r,i)=>!(k===0&&i===5));
+  const headers=['Nombre del estudiante',...AREAS.map(a=>a.n)];return{id:'d'+k,demo:1,name:nm,headers,rows,map:detect(headers)}});
+ sel=sims.length-1;msg('Se cargaron 3 simulacros con datos de ejemplo (nombres inventados).');renderAll();$('#repBand').scrollIntoView({behavior:'smooth'})};
+}
+</script>
+</body>
+</html>
