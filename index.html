@@ -918,7 +918,7 @@ body{font-family:'Outfit',sans-serif;background:#f0f4f8;color:#1a2233;min-height
       <div class="subject-card cs" onclick="goSubject('cs')">
         <div class="sc-header">
           <div class="sc-icon">🌎</div>
-          <div><div class="sc-title">Ciencias Sociales</div><div class="sc-sub">Historia · Geografía · Constitución · Economía</div></div>
+          <div><div class="sc-title">Ciencias Sociales</div><div class="sc-sub">Análisis de casos · Historia · Geografía · Constitución · Economía</div></div>
         </div>
         <div class="sc-topics">
           <span class="sc-topic-tag">Independencia</span><span class="sc-topic-tag">Constitución 91</span><span class="sc-topic-tag">Geografía CO</span><span class="sc-topic-tag">PIB</span><span class="sc-topic-tag">+13 más</span>
@@ -1135,22 +1135,25 @@ body{font-family:'Outfit',sans-serif;background:#f0f4f8;color:#1a2233;min-height
   <div class="screen" id="screen-cs">
     <div class="subject-header cs">
       <div class="sh-icon">🌎</div>
-      <div class="sh-text"><h2>Ciencias Sociales</h2><p>Historia · Geografía · Constitución · Economía</p></div>
+      <div class="sh-text"><h2>Ciencias Sociales</h2><p>Análisis de casos · Historia · Geografía · Constitución · Economía</p></div>
       <div class="sh-score"><div class="val" id="cs-pts" style="color:var(--cs)">0</div><div class="lbl">puntos</div></div>
     </div>
     <div style="display:flex;gap:10px;margin-bottom:1.1rem;flex-wrap:wrap">
       <div style="flex:1;min-width:70px;background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:.6rem .9rem"><div style="font-size:10px;color:var(--text3);margin-bottom:4px;font-weight:600;text-transform:uppercase">Historia</div><div style="height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-bottom:3px"><div id="pb-cs-hist" style="height:100%;background:var(--cs);border-radius:3px;width:0%;transition:width .5s"></div></div><div style="font-size:11px;font-weight:700;color:var(--cs);font-family:'Space Mono',monospace" id="pv-cs-hist">0%</div></div>
       <div style="flex:1;min-width:70px;background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:.6rem .9rem"><div style="font-size:10px;color:var(--text3);margin-bottom:4px;font-weight:600;text-transform:uppercase">Geografía</div><div style="height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-bottom:3px"><div id="pb-cs-geo" style="height:100%;background:var(--cs);border-radius:3px;width:0%;transition:width .5s"></div></div><div style="font-size:11px;font-weight:700;color:var(--cs);font-family:'Space Mono',monospace" id="pv-cs-geo">0%</div></div>
       <div style="flex:1;min-width:70px;background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:.6rem .9rem"><div style="font-size:10px;color:var(--text3);margin-bottom:4px;font-weight:600;text-transform:uppercase">Constitución</div><div style="height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-bottom:3px"><div id="pb-cs-civil" style="height:100%;background:var(--cs);border-radius:3px;width:0%;transition:width .5s"></div></div><div style="font-size:11px;font-weight:700;color:var(--cs);font-family:'Space Mono',monospace" id="pv-cs-civil">0%</div></div>
+      <div style="flex:1;min-width:70px;background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:.6rem .9rem"><div style="font-size:10px;color:var(--text3);margin-bottom:4px;font-weight:600;text-transform:uppercase">Casos</div><div style="height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-bottom:3px"><div id="pb-cs-casos" style="height:100%;background:var(--cs);border-radius:3px;width:0%;transition:width .5s"></div></div><div style="font-size:11px;font-weight:700;color:var(--cs);font-family:'Space Mono',monospace" id="pv-cs-casos">0%</div></div>
       <div style="flex:1;min-width:70px;background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:.6rem .9rem"><div style="font-size:10px;color:var(--text3);margin-bottom:4px;font-weight:600;text-transform:uppercase">Economía</div><div style="height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-bottom:3px"><div id="pb-cs-econ" style="height:100%;background:var(--cs);border-radius:3px;width:0%;transition:width .5s"></div></div><div style="font-size:11px;font-weight:700;color:var(--cs);font-family:'Space Mono',monospace" id="pv-cs-econ">0%</div></div>
     </div>
     <div class="sub-nav">
+      <button class="sub-tab" onclick="showSubsec('cs','casos')">🧭 Casos</button>
       <button class="sub-tab act-cs" onclick="showSubsec('cs','hist')">🏛️ Historia</button>
       <button class="sub-tab" onclick="showSubsec('cs','geo')">🗺️ Geografía</button>
       <button class="sub-tab" onclick="showSubsec('cs','civil')">⚖️ Constitución</button>
       <button class="sub-tab" onclick="showSubsec('cs','econ')">💰 Economía</button>
       <button class="sub-tab" onclick="showSubsec('cs','exam')">📝 Simulacro</button>
     </div>
+    <div class="subsection" id="ss-cs-casos"><div id="topics-cs-casos"></div><div id="lesson-cs-casos" class="hidden"></div></div>
     <div class="subsection active" id="ss-cs-hist"><div id="topics-cs-hist"></div><div id="lesson-cs-hist" class="hidden"></div></div>
     <div class="subsection" id="ss-cs-geo"><div id="topics-cs-geo"></div><div id="lesson-cs-geo" class="hidden"></div></div>
     <div class="subsection" id="ss-cs-civil"><div id="topics-cs-civil"></div><div id="lesson-cs-civil" class="hidden"></div></div>
@@ -3244,6 +3247,582 @@ const DB = {
   ]
  },
  "cs": {
+  "casos": {
+   "actores": {
+    "tagClass": "badge-cs",
+    "title": "Cómo Analizar un Caso: Actores, Intereses y Posturas",
+    "tag": "Análisis de casos",
+    "def": "En Sociales, el ICFES casi nunca pregunta fechas: presenta un <strong>caso</strong> (un conflicto, una ley, una noticia) y pide reconocer quiénes participan, qué defiende cada uno, qué supuestos hay detrás de sus argumentos y qué consecuencias podría tener una decisión.",
+    "points": [
+     "Actor: persona, grupo o institución que participa o se ve afectado por la situación",
+     "Interés: lo que cada actor quiere proteger o ganar (dinero, territorio, salud, poder, tradición)",
+     "Postura: lo que cada actor propone o defiende, y con qué argumentos",
+     "Supuesto: idea que el actor da por cierta sin decirla (por ejemplo, \"si hay más policía, habrá menos delitos\")",
+     "Consecuencias: una decisión puede tener efectos no previstos en otras personas o en otros ámbitos"
+    ],
+    "table": {
+     "headers": [
+      "Pregunta guía",
+      "Qué buscar en el caso"
+     ],
+     "rows": [
+      [
+       "¿Quiénes participan?",
+       "Comunidades, empresas, Estado, organizaciones, ciudadanos"
+      ],
+      [
+       "¿Qué quiere cada uno?",
+       "Intereses económicos, ambientales, culturales, políticos"
+      ],
+      [
+       "¿Qué supone cada uno?",
+       "Ideas que dan por ciertas sin demostrarlas"
+      ],
+      [
+       "¿Qué pasaría si…?",
+       "Efectos a corto y largo plazo, y en otros grupos"
+      ]
+     ]
+    },
+    "strategies": [
+     {
+      "type": "tip",
+      "icon": "💡",
+      "text": "<strong>Haz un mapa rápido:</strong> escribe al margen cada actor y, al frente, su interés. Muchas preguntas se responden con ese mapa."
+     },
+     {
+      "type": "warn",
+      "icon": "⚠️",
+      "text": "<strong>Cuidado con tu opinión:</strong> la pregunta no pide qué piensas tú, sino qué defiende o supone cada actor según el caso."
+     },
+     {
+      "type": "ok",
+      "icon": "✅",
+      "text": "<strong>Efectos no previstos:</strong> cuando pregunten por consecuencias, piensa en quién más se afecta: otras regiones, otros grupos, el futuro."
+     }
+    ],
+    "mnemonic": "🧠 \"AIPS\": Actores, Intereses, Posturas, Supuestos. Con esas cuatro preguntas se analiza casi cualquier caso de Sociales.",
+    "quiz": [
+     {
+      "level": "Competencia: Interpretación y análisis de perspectivas",
+      "q": "En un municipio se discute construir una vía que atravesaría una reserva forestal. Los comerciantes la apoyan porque reduciría el tiempo para sacar sus productos; una organización ambiental se opone porque dividiría el hábitat de varias especies. ¿Qué interés defiende cada actor?",
+      "opts": [
+       "Los comerciantes defienden el beneficio económico y los ambientalistas la protección del ecosistema.",
+       "Los comerciantes defienden la conservación y los ambientalistas el desarrollo económico.",
+       "Los dos actores defienden el mismo interés, pero con argumentos distintos.",
+       "Ninguno de los dos actores tiene un interés propio en la decisión."
+      ],
+      "ans": 0,
+      "exp": "Los comerciantes ven en la vía un beneficio económico (menos tiempo y costos de transporte); la organización ambiental busca proteger el ecosistema. Identificar el interés de cada actor es el primer paso para analizar un conflicto."
+     },
+     {
+      "level": "Competencia: Pensamiento reflexivo y sistémico",
+      "q": "Un gobierno decide subsidiar la gasolina para que su precio no suba. ¿Cuál de las siguientes es una consecuencia NO prevista que podría tener esta medida?",
+      "opts": [
+       "Que el Estado tenga menos recursos para otras inversiones, como salud o educación.",
+       "Que los conductores dejen de usar sus carros.",
+       "Que el transporte público suba de inmediato sus tarifas.",
+       "Que el precio internacional del petróleo baje."
+      ],
+      "ans": 0,
+      "exp": "El subsidio se paga con dinero público; ese dinero deja de estar disponible para otras necesidades. El objetivo era contener el precio, pero el efecto sobre el presupuesto es una consecuencia en otro ámbito."
+     },
+     {
+      "level": "Competencia: Interpretación y análisis de perspectivas",
+      "q": "Un concejal afirma: \"Si cerramos los bares a medianoche, se acabará la inseguridad en el barrio\". ¿Qué supuesto hay detrás de esta afirmación?",
+      "opts": [
+       "Que la inseguridad del barrio se debe principalmente a la actividad nocturna de los bares.",
+       "Que los dueños de los bares están de acuerdo con la medida.",
+       "Que la policía no puede vigilar el barrio de noche.",
+       "Que los habitantes del barrio no frecuentan los bares."
+      ],
+      "ans": 0,
+      "exp": "Para que cerrar los bares acabe con la inseguridad, el concejal tiene que dar por cierto que los bares son la causa principal del problema. Ese supuesto no está demostrado en su afirmación."
+     }
+    ]
+   },
+   "ambiente": {
+    "tagClass": "badge-cs",
+    "title": "Conflictos Ambientales y Territorio",
+    "tag": "Análisis de casos",
+    "def": "Muchos conflictos sociales en Colombia surgen por el <strong>uso del territorio y de los recursos naturales</strong>: minería, petróleo, represas, agua, deforestación. En ellos chocan intereses económicos, ambientales y culturales, y el Estado tiene herramientas para regularlos.",
+    "points": [
+     "Desarrollo sostenible: satisfacer las necesidades del presente sin comprometer las de las generaciones futuras",
+     "Los páramos regulan el agua de buena parte del país; la ley prohíbe la minería en ellos",
+     "Las comunidades étnicas tienen derecho a la consulta previa antes de proyectos que afecten su territorio",
+     "Los efectos ambientales se encadenan: contaminar un río afecta a los peces, a quienes viven de la pesca y a la salud de la población",
+     "Una misma decisión puede traer empleo e impuestos y, al tiempo, daños ambientales difíciles de reparar"
+    ],
+    "table": {
+     "headers": [
+      "Instrumento",
+      "Para qué sirve"
+     ],
+     "rows": [
+      [
+       "Plan de Ordenamiento Territorial (POT)",
+       "Define cómo se usa el suelo de un municipio: vivienda, industria, conservación"
+      ],
+      [
+       "Licencia ambiental",
+       "Autorización que debe tener un proyecto con impacto ambiental antes de empezar"
+      ],
+      [
+       "Consulta previa",
+       "Derecho de pueblos indígenas, afrodescendientes y Rrom a ser consultados antes de proyectos que los afecten"
+      ],
+      [
+       "Corporaciones Autónomas Regionales (CAR)",
+       "Autoridades ambientales de cada región"
+      ]
+     ]
+    },
+    "mnemonic": "🧠 Piensa en \"cadena\": recurso → quién lo usa → quién se afecta → qué pasa después. Las preguntas sistémicas premian ver la cadena completa.",
+    "quiz": [
+     {
+      "level": "Competencia: Interpretación y análisis de perspectivas",
+      "q": "Una empresa quiere explotar oro en un páramo que abastece de agua a varios municipios. ¿Cuál de los siguientes argumentos corresponde a una perspectiva ambiental?",
+      "opts": [
+       "Los páramos regulan el agua; dañarlos afectaría el abastecimiento de miles de personas.",
+       "La mina generaría empleos e impuestos para la región.",
+       "El oro tiene un precio alto en el mercado internacional.",
+       "La empresa ya invirtió dinero en estudios previos."
+      ],
+      "ans": 0,
+      "exp": "El argumento ambiental se centra en el ecosistema y en el servicio que presta (el agua). Los demás son argumentos económicos. En Colombia, además, la ley prohíbe la minería en páramos."
+     },
+     {
+      "level": "Competencia: Pensamiento reflexivo y sistémico",
+      "q": "Una curtiembre vierte químicos sin tratar en un río. Aguas abajo, un pueblo vive de la pesca. ¿Cuál cadena de consecuencias es más probable?",
+      "opts": [
+       "Contaminación del agua → más peces → más ingresos para el pueblo.",
+       "Contaminación del agua → la curtiembre cierra sola → el río se recupera de inmediato.",
+       "Contaminación del agua → enfermedad o muerte de peces → menos ingresos para los pescadores → posibles problemas de salud.",
+       "Contaminación del agua → los pescadores se vuelven curtidores → aumenta el empleo."
+      ],
+      "ans": 2,
+      "exp": "La contaminación afecta primero al ecosistema (los peces) y luego a las personas que dependen de él, tanto en sus ingresos como en su salud. Las otras opciones no siguen una relación de causa y efecto razonable."
+     },
+     {
+      "level": "Competencia: Pensamiento social",
+      "q": "Una comunidad indígena se entera de que en su territorio se construirá una hidroeléctrica sin que nadie le haya consultado. ¿Qué derecho podría estar siendo vulnerado?",
+      "opts": [
+       "El derecho al libre desarrollo de la personalidad.",
+       "El derecho de petición.",
+       "El derecho a la libertad de cultos.",
+       "El derecho a la consulta previa."
+      ],
+      "ans": 3,
+      "exp": "Los pueblos étnicos tienen derecho a ser consultados antes de que se tomen decisiones o se hagan proyectos que afecten su territorio y su cultura. Es la consulta previa."
+     }
+    ]
+   },
+   "derechos": {
+    "tagClass": "badge-cs",
+    "title": "Derechos Humanos, DIH, Desplazamiento y Refugio",
+    "tag": "Análisis de casos",
+    "def": "Los <strong>derechos humanos</strong> protegen a todas las personas en todo momento. En un conflicto armado se aplica además el <strong>Derecho Internacional Humanitario (DIH)</strong>, que limita los medios de guerra y protege a quienes no participan en los combates.",
+    "points": [
+     "Los derechos humanos son universales: no dependen de la nacionalidad, el sexo, la etnia ni la situación económica",
+     "DIH: sus normas principales están en los Convenios de Ginebra de 1949; protegen a civiles, heridos y prisioneros",
+     "Principio de distinción: los grupos armados deben diferenciar entre combatientes y población civil, y no atacar bienes civiles como escuelas u hospitales",
+     "En Colombia, la Ley 1448 de 2011 (Ley de Víctimas y Restitución de Tierras) reconoce derechos de reparación a las víctimas del conflicto",
+     "No es lo mismo un refugiado, un desplazado interno y un migrante: la diferencia está en las causas y en si cruzan una frontera"
+    ],
+    "table": {
+     "headers": [
+      "Categoría",
+      "¿Cruza una frontera?",
+      "Causa típica"
+     ],
+     "rows": [
+      [
+       "Desplazado interno",
+       "No",
+       "Violencia o amenazas dentro de su propio país"
+      ],
+      [
+       "Refugiado",
+       "Sí",
+       "Persecución o conflicto que pone en riesgo su vida"
+      ],
+      [
+       "Migrante",
+       "Generalmente sí",
+       "Buscar trabajo, estudio o mejores condiciones de vida"
+      ]
+     ]
+    },
+    "mnemonic": "🧠 DIH = \"Distinguir, limitar, proteger\": distinguir a los civiles, limitar los medios de guerra y proteger a quienes no combaten.",
+    "quiz": [
+     {
+      "level": "Competencia: Pensamiento social",
+      "q": "Una familia campesina abandona su vereda por amenazas de un grupo armado y se traslada a una ciudad del mismo país. ¿Cómo se denomina su situación?",
+      "opts": [
+       "Refugiada.",
+       "Migrante económica.",
+       "Desplazada interna.",
+       "Apátrida."
+      ],
+      "ans": 2,
+      "exp": "La familia huye por la violencia, pero no sale de su país: es desplazada interna. Sería refugiada si hubiera tenido que cruzar una frontera para proteger su vida."
+     },
+     {
+      "level": "Competencia: Pensamiento social",
+      "q": "Durante un enfrentamiento armado, uno de los bandos usa una escuela con niños como escondite. ¿Qué principio del Derecho Internacional Humanitario incumple?",
+      "opts": [
+       "El principio de soberanía, porque la escuela pertenece al Estado.",
+       "El derecho a la educación, porque los niños no pueden estudiar ese día.",
+       "Ninguno, porque en una guerra no hay normas.",
+       "El principio de distinción, que obliga a separar a los combatientes de la población civil y de sus bienes."
+      ],
+      "ans": 3,
+      "exp": "Esconderse en una escuela convierte a civiles, en este caso niños, en blanco de ataques. El principio de distinción obliga a mantener a la población civil y a sus bienes fuera de las hostilidades."
+     },
+     {
+      "level": "Competencia: Interpretación y análisis de perspectivas",
+      "q": "Ante la llegada de muchos migrantes a una ciudad, un sector afirma que \"quitan empleos\" y otro que \"aportan trabajo y consumo\". ¿Qué información sería más útil para evaluar estas posturas?",
+      "opts": [
+       "Las opiniones de los habitantes en redes sociales.",
+       "Datos sobre empleo, salarios y actividad económica antes y después de la llegada de los migrantes.",
+       "El número de restaurantes de la ciudad.",
+       "La nacionalidad del alcalde."
+      ],
+      "ans": 1,
+      "exp": "Las dos posturas hacen afirmaciones sobre la economía; para evaluarlas se necesitan datos económicos comparables en el tiempo, no opiniones ni información que no se relaciona con el empleo."
+     }
+    ]
+   },
+   "diversidad": {
+    "tagClass": "badge-cs",
+    "title": "Diversidad, Igualdad y No Discriminación",
+    "tag": "Análisis de casos",
+    "def": "La Constitución de 1991 reconoce que Colombia es un país <strong>diverso</strong>: protege la diversidad étnica y cultural y obliga al Estado a promover una <strong>igualdad real</strong>, no solo en el papel, con medidas a favor de grupos discriminados o marginados.",
+    "points": [
+     "Artículo 7: el Estado reconoce y protege la diversidad étnica y cultural de la nación",
+     "Artículo 13: todas las personas nacen libres e iguales y no pueden ser discriminadas por sexo, raza, origen, lengua, religión u opinión",
+     "Igualdad formal: la misma regla para todos. Igualdad real: medidas especiales para quienes parten en desventaja (acciones afirmativas)",
+     "Los pueblos indígenas pueden aplicar sus propias normas en su territorio (jurisdicción especial indígena), siempre que no contraríen la Constitución y las leyes",
+     "Enfoque diferencial: las políticas públicas deben tener en cuenta las necesidades particulares de mujeres, niños, pueblos étnicos, personas con discapacidad y población LGBTIQ+"
+    ],
+    "table": {
+     "headers": [
+      "Situación",
+      "Principio que aplica"
+     ],
+     "rows": [
+      [
+       "Cupos especiales para estudiantes indígenas en una universidad pública",
+       "Igualdad real (acción afirmativa)"
+      ],
+      [
+       "Rampas y señalización para personas con discapacidad",
+       "Accesibilidad e igualdad de oportunidades"
+      ],
+      [
+       "Un cabildo resuelve un conflicto interno con sus normas",
+       "Jurisdicción especial indígena"
+      ],
+      [
+       "Pagar menos a una mujer por el mismo trabajo",
+       "Discriminación prohibida por el artículo 13"
+      ]
+     ]
+    },
+    "mnemonic": "🧠 \"Igual no siempre es justo\": darle a todos lo mismo puede mantener la desventaja de quien empezó más atrás.",
+    "quiz": [
+     {
+      "level": "Competencia: Interpretación y análisis de perspectivas",
+      "q": "Una universidad pública reserva algunos cupos para estudiantes de comunidades indígenas y afrodescendientes. ¿Qué principio justifica esta medida?",
+      "opts": [
+       "La igualdad formal, que exige tratar a todos exactamente igual.",
+       "La libertad de empresa, porque la universidad decide a quién recibe.",
+       "La igualdad real, que permite medidas a favor de grupos históricamente discriminados.",
+       "El principio de mayoría, porque esos grupos son minoría."
+      ],
+      "ans": 2,
+      "exp": "La Constitución pide promover una igualdad real y efectiva. Las acciones afirmativas compensan desventajas históricas; no contradicen la igualdad, la hacen posible."
+     },
+     {
+      "level": "Competencia: Pensamiento social",
+      "q": "En una empresa, a una mujer se le paga menos que a un hombre por hacer el mismo trabajo con la misma experiencia. ¿Qué derecho se vulnera?",
+      "opts": [
+       "El derecho a la igualdad y a no ser discriminada.",
+       "El derecho a la libre asociación.",
+       "El derecho a la intimidad.",
+       "El derecho a la propiedad privada."
+      ],
+      "ans": 0,
+      "exp": "Recibir un trato distinto por ser mujer, en igualdad de condiciones, es discriminación por sexo, prohibida por el artículo 13 de la Constitución."
+     },
+     {
+      "level": "Competencia: Pensamiento reflexivo y sistémico",
+      "q": "Un cabildo indígena sanciona a uno de sus miembros según sus propias normas, dentro de su territorio. Un ciudadano opina que eso es ilegal porque \"solo los jueces del Estado pueden castigar\". ¿Qué le faltó considerar?",
+      "opts": [
+       "Que los cabildos son empresas privadas.",
+       "Que los indígenas no son ciudadanos colombianos.",
+       "Que las sanciones indígenas solo se aplican fuera del territorio.",
+       "Que la Constitución reconoce la jurisdicción especial indígena, siempre que respete la Constitución y las leyes."
+      ],
+      "ans": 3,
+      "exp": "La Constitución permite a las autoridades indígenas ejercer funciones judiciales en su territorio según sus normas, con el límite de no contrariar la Constitución y las leyes."
+     }
+    ]
+   },
+   "participacion": {
+    "tagClass": "badge-cs",
+    "title": "Participación Ciudadana y Control del Poder",
+    "tag": "Análisis de casos",
+    "def": "En una democracia los ciudadanos no solo votan: también <strong>participan</strong> en decisiones y <strong>controlan</strong> a quienes gobiernan. La Constitución de 1991 creó mecanismos de participación y acciones para proteger los derechos, y separó el poder en ramas que se vigilan entre sí.",
+    "points": [
+     "Mecanismos de participación (artículo 103): voto, plebiscito, referendo, consulta popular, cabildo abierto, iniciativa legislativa y revocatoria del mandato",
+     "Acción de tutela (artículo 86): protege de forma rápida los derechos fundamentales cuando son vulnerados o amenazados",
+     "Derecho de petición (artículo 23): permite pedir información o actuaciones a las autoridades, que deben responder en un plazo",
+     "Separación de poderes: la rama legislativa hace las leyes, la ejecutiva gobierna y la judicial juzga; cada una limita a las otras",
+     "Órganos de control: la Procuraduría vigila a los servidores públicos, la Contraloría el uso del dinero público y la Defensoría del Pueblo los derechos humanos"
+    ],
+    "table": {
+     "headers": [
+      "Mecanismo",
+      "Para qué sirve",
+      "Ejemplo"
+     ],
+     "rows": [
+      [
+       "Acción de tutela",
+       "Proteger derechos fundamentales de forma inmediata",
+       "Una EPS niega un tratamiento urgente"
+      ],
+      [
+       "Derecho de petición",
+       "Solicitar información o una actuación",
+       "Pedir a la alcaldía el presupuesto de una obra"
+      ],
+      [
+       "Consulta popular",
+       "Que los ciudadanos decidan sobre un asunto",
+       "Decidir si se permite cierta actividad en el municipio"
+      ],
+      [
+       "Revocatoria del mandato",
+       "Retirar del cargo a un alcalde o gobernador",
+       "Por incumplir su programa de gobierno"
+      ],
+      [
+       "Cabildo abierto",
+       "Debatir públicamente con el concejo o la asamblea",
+       "Discutir el problema de basuras del barrio"
+      ]
+     ]
+    },
+    "mnemonic": "🧠 \"Tutela para derechos, petición para información, revocatoria para mandatarios\".",
+    "quiz": [
+     {
+      "level": "Competencia: Pensamiento social",
+      "q": "A un estudiante con una enfermedad grave su EPS le niega un medicamento que su médico le ordenó. ¿Qué mecanismo es el más adecuado para proteger rápidamente su derecho a la salud?",
+      "opts": [
+       "El referendo.",
+       "La acción de tutela.",
+       "La revocatoria del mandato.",
+       "El cabildo abierto."
+      ],
+      "ans": 1,
+      "exp": "La tutela protege derechos fundamentales de manera rápida; el juez debe decidir en pocos días. Los demás son mecanismos de participación política, no de protección de derechos individuales."
+     },
+     {
+      "level": "Competencia: Pensamiento reflexivo y sistémico",
+      "q": "Un presidente propone cerrar el Congreso porque \"solo estorba para gobernar\". ¿Qué principio de la democracia se pondría en riesgo?",
+      "opts": [
+       "La libertad de prensa.",
+       "El derecho al trabajo de los congresistas.",
+       "La separación de poderes y el control entre las ramas del poder público.",
+       "La descentralización administrativa."
+      ],
+      "ans": 2,
+      "exp": "El Congreso hace las leyes y ejerce control político sobre el Gobierno. Sin él, el poder se concentraría en una sola rama y desaparecería uno de los contrapesos de la democracia."
+     },
+     {
+      "level": "Competencia: Pensamiento social",
+      "q": "Los habitantes de un municipio están inconformes porque el alcalde no ha cumplido su programa de gobierno. ¿Qué mecanismo de participación les permite intentar quitarle el cargo?",
+      "opts": [
+       "La consulta previa.",
+       "La acción de tutela.",
+       "El plebiscito.",
+       "La revocatoria del mandato."
+      ],
+      "ans": 3,
+      "exp": "La revocatoria del mandato permite a los ciudadanos retirar del cargo a un alcalde o gobernador, por ejemplo, por incumplir el programa con el que fue elegido."
+     }
+    ]
+   },
+   "modelos": {
+    "tagClass": "badge-cs",
+    "title": "Modelos Económicos y Decisiones Públicas",
+    "tag": "Análisis de casos",
+    "def": "Distintas corrientes de pensamiento explican de dónde viene la riqueza, por qué hay pobreza y qué papel deben tener el Estado y el mercado. El ICFES presenta estas ideas en casos y pide reconocer qué postura hay detrás de una propuesta.",
+    "points": [
+     "Adam Smith (siglo XVIII): la división del trabajo aumenta la productividad, y el mercado libre asigna los recursos (\"mano invisible\")",
+     "Karl Marx (siglo XIX): el capitalismo produce un conflicto entre los dueños de los medios de producción y los trabajadores",
+     "John Maynard Keynes (siglo XX): en una crisis, el Estado debe aumentar el gasto para reactivar la economía y el empleo",
+     "Teoría de la dependencia (América Latina, años sesenta): los países periféricos siguen pobres por su relación desigual con los países centrales: exportan materias primas e importan productos industriales",
+     "Impuestos progresivos: quien más gana paga un porcentaje mayor. Regresivos: pesan más sobre quien menos tiene"
+    ],
+    "table": {
+     "headers": [
+      "Corriente",
+      "Papel del Estado",
+      "Idea clave"
+     ],
+     "rows": [
+      [
+       "Liberalismo económico (Smith)",
+       "Mínimo",
+       "El mercado se regula solo"
+      ],
+      [
+       "Keynesianismo",
+       "Activo en las crisis",
+       "El gasto público genera empleo"
+      ],
+      [
+       "Marxismo",
+       "Central",
+       "Conflicto entre clases sociales"
+      ],
+      [
+       "Teoría de la dependencia",
+       "Debe proteger la industria nacional",
+       "Relación desigual entre centro y periferia"
+      ]
+     ]
+    },
+    "mnemonic": "🧠 Pregúntate siempre: ¿esta propuesta le da más poder al mercado o al Estado? Esa pista suele bastar para reconocer la corriente.",
+    "quiz": [
+     {
+      "level": "Competencia: Pensamiento social",
+      "q": "Un país exporta café y petróleo e importa computadores y maquinaria. Según la teoría de la dependencia, ¿por qué esta situación dificulta su desarrollo?",
+      "opts": [
+       "Porque el café y el petróleo no tienen valor en el mercado.",
+       "Porque las importaciones siempre son ilegales.",
+       "Porque depende de vender materias primas, cuyos precios cambian mucho, y de comprar productos industriales más costosos.",
+       "Porque los países centrales no compran materias primas."
+      ],
+      "ans": 2,
+      "exp": "La teoría de la dependencia sostiene que vender materias primas baratas y comprar bienes industriales caros mantiene a los países periféricos en desventaja frente a los centrales."
+     },
+     {
+      "level": "Competencia: Pensamiento social",
+      "q": "Un gobierno decide cobrar un impuesto mayor, en porcentaje, a las personas con ingresos más altos. ¿Qué tipo de impuesto es?",
+      "opts": [
+       "Progresivo.",
+       "Regresivo.",
+       "Indirecto.",
+       "Arancel."
+      ],
+      "ans": 0,
+      "exp": "Un impuesto es progresivo cuando el porcentaje aumenta con el ingreso. Uno regresivo pesa proporcionalmente más sobre los ingresos bajos, como un IVA alto en alimentos básicos."
+     },
+     {
+      "level": "Competencia: Interpretación y análisis de perspectivas",
+      "q": "Durante una crisis económica, un economista propone que el Estado construya vías y colegios para generar empleo; otro propone reducir el gasto público y dejar que el mercado se ajuste solo. ¿Qué corrientes representan?",
+      "opts": [
+       "Los dos representan ideas de Karl Marx.",
+       "El primero, el liberalismo económico; el segundo, ideas de Keynes.",
+       "Los dos representan la teoría de la dependencia.",
+       "El primero, ideas cercanas a Keynes; el segundo, ideas cercanas al liberalismo económico."
+      ],
+      "ans": 3,
+      "exp": "Aumentar el gasto público para generar empleo en una crisis es la receta de Keynes. Confiar en que el mercado se ajuste solo, con menos intervención del Estado, corresponde al liberalismo económico."
+     }
+    ]
+   },
+   "fuentes": {
+    "tagClass": "badge-cs",
+    "title": "Leer Fuentes Históricas",
+    "tag": "Análisis de casos",
+    "def": "El ICFES no pide memorizar fechas: presenta <strong>documentos</strong> (cartas, discursos, leyes, noticias) y pide entender quién los escribió, en qué contexto, con qué intención y desde qué perspectiva.",
+    "points": [
+     "Fuente primaria: producida en la época estudiada (cartas, discursos, periódicos, leyes, fotografías)",
+     "Fuente secundaria: análisis posterior hecho por historiadores u otros autores",
+     "Para leer una fuente pregunta: ¿quién la escribió?, ¿cuándo?, ¿para quién?, ¿con qué propósito?",
+     "Dos fuentes sobre el mismo hecho pueden contradecirse porque sus autores tienen intereses distintos",
+     "Anacronismo: juzgar el pasado con las ideas o las condiciones del presente"
+    ],
+    "timeline": [
+     {
+      "year": "1810",
+      "text": "Grito de independencia en Santafé (20 de julio)"
+     },
+     {
+      "year": "1811–1816",
+      "text": "Patria Boba: enfrentamiento entre centralistas y federalistas"
+     },
+     {
+      "year": "1886",
+      "text": "Constitución centralista de Núñez y Caro"
+     },
+     {
+      "year": "1948",
+      "text": "Asesinato de Jorge Eliécer Gaitán y Bogotazo (9 de abril)"
+     },
+     {
+      "year": "1957",
+      "text": "Las mujeres votan por primera vez en Colombia (plebiscito)"
+     },
+     {
+      "year": "1958–1974",
+      "text": "Frente Nacional: alternancia entre liberales y conservadores"
+     },
+     {
+      "year": "1991",
+      "text": "Nueva Constitución Política"
+     },
+     {
+      "year": "2016",
+      "text": "Acuerdo de paz entre el Gobierno y las FARC-EP"
+     }
+    ],
+    "mnemonic": "🧠 \"QCPP\": Quién la escribió, Cuándo, Para quién y Para qué. Con eso entiendes casi cualquier documento histórico.",
+    "quiz": [
+     {
+      "level": "Competencia: Pensamiento social",
+      "q": "Un estudiante investiga cómo vivieron los habitantes de Bogotá el 9 de abril de 1948. ¿Cuál de las siguientes es una fuente primaria?",
+      "opts": [
+       "Un libro de historia escrito en 2010 sobre el Bogotazo.",
+       "Un artículo de una enciclopedia en internet.",
+       "Una carta escrita por un testigo en abril de 1948.",
+       "Un documental reciente con entrevistas a historiadores."
+      ],
+      "ans": 2,
+      "exp": "La fuente primaria se produce en la época de los hechos: la carta de un testigo de 1948. Los libros, enciclopedias y documentos recientes son fuentes secundarias."
+     },
+     {
+      "level": "Competencia: Interpretación y análisis de perspectivas",
+      "q": "Durante la llamada Patria Boba (1810-1816), Antonio Nariño defendía un gobierno central fuerte, mientras Camilo Torres defendía la autonomía de las provincias. ¿Qué debate representaban?",
+      "opts": [
+       "Monarquía contra república.",
+       "Centralismo contra federalismo.",
+       "Liberalismo económico contra socialismo.",
+       "Iglesia contra Estado."
+      ],
+      "ans": 1,
+      "exp": "Nariño encabezó a los centralistas y Camilo Torres a los federalistas. El debate era cómo organizar el poder en el nuevo Estado: concentrado en un gobierno central o repartido entre las provincias."
+     },
+     {
+      "level": "Competencia: Pensamiento reflexivo y sistémico",
+      "q": "Un estudiante lee una crónica de 1850 sobre un viaje en champán por el río Magdalena y concluye que \"los viajeros eran perezosos porque tardaban semanas en llegar\". ¿Qué error comete?",
+      "opts": [
+       "Juzgar el pasado con los criterios del presente, sin considerar los medios de transporte de la época.",
+       "Usar una crónica como fuente histórica.",
+       "Leer una fuente primaria en lugar de una secundaria.",
+       "Confundir el autor de la crónica con sus lectores."
+      ],
+      "ans": 0,
+      "exp": "En 1850 el viaje por el Magdalena se hacía en embarcaciones movidas a remo o pértiga y podía durar semanas. Juzgarlo con la rapidez de hoy es un anacronismo."
+     }
+    ]
+   }
+  },
   "hist": {
    "independencia": {
     "title": "Independencia de Colombia (1810–1830)",
@@ -4595,6 +5174,90 @@ const DB = {
       "exp": "El autor afirma que \"la mayoría del uso en el aula no es educativo\". Si los estudiantes usan el celular para aprender activamente, esto contradiría esa premisa y debilitaría el argumento."
      }
     ]
+   },
+   "coherencia": {
+    "tagClass": "badge-lc",
+    "title": "Paráfrasis, Resumen y Coherencia",
+    "tag": "Análisis",
+    "def": "Varias preguntas del ICFES piden <strong>reformular</strong> una idea (paráfrasis), <strong>condensar</strong> un texto (resumen) o elegir la oración que lo <strong>continúa</strong> de forma coherente. Todas dependen de entender bien la relación entre las ideas.",
+    "points": [
+     "Una paráfrasis conserva el sentido completo: no agrega ni quita ideas",
+     "Un buen resumen incluye la idea principal y las ideas de apoyo más importantes, sin detalles ni opiniones nuevas",
+     "Para continuar un texto, la oración debe seguir el mismo tema y la misma línea de razonamiento",
+     "Los conectores revelan la relación entre ideas: contraste, consecuencia, adición, ejemplo"
+    ],
+    "table": {
+     "headers": [
+      "Conector",
+      "Relación",
+      "Ejemplo"
+     ],
+     "rows": [
+      [
+       "sin embargo, aunque, pero",
+       "Contraste",
+       "Estudió mucho; sin embargo, se sintió inseguro."
+      ],
+      [
+       "por lo tanto, por eso, así que",
+       "Consecuencia",
+       "Llovió toda la noche; por eso el río creció."
+      ],
+      [
+       "además, también, asimismo",
+       "Adición",
+       "Es útil y, además, económico."
+      ],
+      [
+       "por ejemplo, es decir",
+       "Ejemplo o aclaración",
+       "Hay frutas cítricas, por ejemplo, la naranja."
+      ]
+     ]
+    },
+    "passage": {
+     "title": "Dormir no es tiempo perdido",
+     "meta": "Texto expositivo — escrito para esta plataforma",
+     "text": "Dormir no es tiempo perdido. Durante el sueño, el cerebro organiza lo aprendido en el día y el cuerpo repara tejidos y regula hormonas. Los especialistas recomiendan que los adolescentes duerman entre 8 y 10 horas cada noche. Sin embargo, muchos duermen menos porque usan pantallas hasta tarde, y la luz de esos dispositivos retrasa la producción de melatonina, la hormona que induce el sueño."
+    },
+    "quiz": [
+     {
+      "level": "Nivel 2 — Relacionar e interpretar",
+      "q": "¿Cuál es una paráfrasis correcta de la oración \"Dormir no es tiempo perdido\"?",
+      "opts": [
+       "Dormir mucho hace perder el tiempo.",
+       "Quien duerme poco aprovecha mejor el día.",
+       "El tiempo de sueño debe reducirse para estudiar.",
+       "Durante el sueño ocurren procesos útiles para el cuerpo y la mente."
+      ],
+      "ans": 3,
+      "exp": "La oración afirma que el sueño tiene utilidad, y el resto del texto explica cuál: organizar lo aprendido, reparar tejidos y regular hormonas. Las otras opciones dicen lo contrario."
+     },
+     {
+      "level": "Nivel 3 — Reflexionar y evaluar",
+      "q": "¿Cuál oración continúa el texto de forma coherente?",
+      "opts": [
+       "Además, los osos hibernan durante el invierno.",
+       "Por eso, se recomienda apagar las pantallas al menos una hora antes de dormir.",
+       "Sin embargo, el sueño no tiene ninguna función en el cerebro.",
+       "Por ejemplo, las pantallas de los celulares son cada vez más grandes."
+      ],
+      "ans": 1,
+      "exp": "El texto termina explicando que las pantallas retrasan el sueño; la consecuencia lógica es recomendar apagarlas antes de dormir. Las demás cambian de tema o contradicen el texto."
+     },
+     {
+      "level": "Nivel 1 — Identificar",
+      "q": "¿Qué función cumple el conector \"Sin embargo\" en el texto?",
+      "opts": [
+       "Introduce un ejemplo de lo dicho antes.",
+       "Agrega una idea del mismo tipo.",
+       "Introduce una idea que contrasta con la recomendación de dormir lo suficiente.",
+       "Presenta una consecuencia de lo anterior."
+      ],
+      "ans": 2,
+      "exp": "\"Sin embargo\" marca contraste: después de la recomendación de dormir 8 a 10 horas, el texto presenta lo que ocurre en realidad (muchos duermen menos)."
+     }
+    ]
    }
   },
   "crit": {
@@ -4780,6 +5443,74 @@ const DB = {
       "exp": "Si hay países con mucho gasto pero bajo desarrollo, la premisa \"mayor gasto → mayor desarrollo\" es falsa o incompleta. La distinción entre cantidad y calidad del gasto debilita directamente la lógica del argumento."
      }
     ]
+   },
+   "dostextos": {
+    "tagClass": "badge-lc",
+    "title": "Relacionar y Comparar Dos Textos",
+    "tag": "Evaluación crítica",
+    "def": "Con frecuencia el ICFES presenta <strong>dos textos sobre un mismo tema</strong> y pregunta qué tienen en común, en qué se diferencian o cómo uno complementa, critica o contradice al otro.",
+    "points": [
+     "Lee cada texto por separado e identifica su tesis",
+     "Pregúntate si están de acuerdo, en desacuerdo o si tratan aspectos distintos del mismo tema",
+     "Busca qué aporta uno que el otro no dice",
+     "Cuidado con las opciones que atribuyen a un texto lo que dice el otro",
+     "Relaciones posibles: el texto 2 puede dar un ejemplo, una crítica, una causa o una solución a lo planteado en el texto 1"
+    ],
+    "strategies": [
+     {
+      "type": "tip",
+      "icon": "💡",
+      "text": "<strong>Tabla de dos columnas:</strong> anota la tesis y un argumento de cada texto. La relación entre ellos suele saltar a la vista."
+     },
+     {
+      "type": "ok",
+      "icon": "✅",
+      "text": "<strong>Propuestas que integran:</strong> cuando pregunten por una solución que tenga en cuenta ambos textos, busca la opción que conserve lo valioso de cada uno."
+     }
+    ],
+    "passage": {
+     "title": "Dos miradas sobre las tareas",
+     "meta": "Dos textos de opinión — escritos para esta plataforma",
+     "text": "<strong>Texto 1.</strong> Las tareas para la casa son indispensables: permiten repasar lo visto en clase, crean hábitos de estudio y enseñan a organizar el tiempo. Un estudiante que no practica en casa olvida rápidamente lo aprendido.\n<strong>Texto 2.</strong> Muchas tareas para la casa aumentan la desigualdad. Mientras algunos estudiantes cuentan con internet, libros y un adulto que les ayuda, otros deben trabajar o cuidar a sus hermanos al llegar del colegio. Si la tarea define la nota, se termina calificando la situación de cada hogar y no lo que el estudiante aprendió."
+    },
+    "quiz": [
+     {
+      "level": "Nivel 3 — Reflexionar y evaluar",
+      "q": "¿Qué relación hay entre los dos textos?",
+      "opts": [
+       "Los dos defienden que las tareas deben eliminarse.",
+       "El texto 2 da ejemplos que confirman la tesis del texto 1.",
+       "El texto 1 destaca los beneficios de las tareas y el texto 2 señala un problema de equidad que generan.",
+       "Los dos textos tratan temas distintos."
+      ],
+      "ans": 2,
+      "exp": "Ambos hablan de las tareas, pero desde ángulos distintos: el texto 1 se centra en sus beneficios para el aprendizaje y el texto 2 en cómo pueden aumentar la desigualdad. Ninguno pide eliminarlas por completo."
+     },
+     {
+      "level": "Nivel 2 — Relacionar e interpretar",
+      "q": "¿Qué idea del texto 2 NO considera el texto 1?",
+      "opts": [
+       "Que las tareas ayudan a crear hábitos de estudio.",
+       "Que las condiciones de cada hogar influyen en la posibilidad de hacer las tareas.",
+       "Que repasar en casa evita olvidar lo aprendido.",
+       "Que las tareas enseñan a organizar el tiempo."
+      ],
+      "ans": 1,
+      "exp": "El texto 1 supone que todos pueden hacer las tareas en igualdad de condiciones; el texto 2 muestra que el apoyo, los recursos y las obligaciones de cada hogar son distintos. Las demás opciones son ideas del texto 1."
+     },
+     {
+      "level": "Nivel 3 — Reflexionar y evaluar",
+      "q": "¿Cuál propuesta tiene en cuenta las ideas de los dos textos?",
+      "opts": [
+       "Dejar tareas cortas de repaso y abrir espacios en el colegio para hacerlas con apoyo.",
+       "Eliminar todo trabajo fuera del aula.",
+       "Asignar más tareas a quienes tienen internet.",
+       "Calificar solo las tareas hechas con ayuda de un adulto."
+      ],
+      "ans": 0,
+      "exp": "La propuesta conserva el repaso (texto 1) y reduce la desventaja de quienes no tienen apoyo en casa (texto 2). Las demás ignoran a uno de los dos textos o aumentan la desigualdad."
+     }
+    ]
    }
   },
   "tex": {
@@ -4892,6 +5623,152 @@ const DB = {
       ],
       "ans": 1,
       "exp": "El autor argumenta que la lectura desarrolla empatía e interpretación de metáforas, y que por lo tanto es una \"necesidad cognitiva\". Para que funcione, debe asumir que esas habilidades SON valiosas. Sin ese supuesto, el argumento quedaría incompleto."
+     }
+    ]
+   },
+   "infografias": {
+    "tagClass": "badge-lc",
+    "title": "Infografías y Textos Discontinuos",
+    "tag": "Tipos de texto",
+    "def": "Los <strong>textos discontinuos</strong> combinan palabras con imágenes, gráficas, íconos, flechas y tablas: infografías, cómics, avisos, mapas. En el ICFES aparecen varias veces y preguntan por su intención, por la función de cada elemento y por la relación entre la imagen y lo escrito.",
+    "points": [
+     "Lee primero el título, el subtítulo y la fuente: te dicen de qué trata y para qué sirve",
+     "Descubre el recorrido de lectura: de arriba abajo, en pasos numerados, en círculo",
+     "Cada elemento visual cumple una función: el ícono representa, la flecha indica secuencia o causa, el color agrupa o resalta",
+     "La intención puede ser informar, explicar un proceso o persuadir (como en las campañas)",
+     "Relaciona texto e imagen: ¿la imagen repite, completa o contradice lo escrito?"
+    ],
+    "strategies": [
+     {
+      "type": "tip",
+      "icon": "💡",
+      "text": "<strong>Pregunta por la función:</strong> si te preguntan para qué sirve una parte (un recuadro, una flecha, un color), piensa qué pasaría si se borrara."
+     },
+     {
+      "type": "warn",
+      "icon": "⚠️",
+      "text": "<strong>No inventes datos:</strong> responde solo con lo que muestra la infografía. Una opción puede ser cierta en la vida real y aun así no estar en el texto."
+     },
+     {
+      "type": "ok",
+      "icon": "✅",
+      "text": "<strong>Busca el mensaje final:</strong> muchas infografías cierran con una frase que revela su intención (por ejemplo, invitar a ahorrar)."
+     }
+    ],
+    "passage": {
+     "title": "Infografía de práctica",
+     "meta": "Texto discontinuo — infografía",
+     "text": "<div style=\"border:2px solid #0284c7;border-radius:12px;padding:14px;background:#f0f9ff;font-family:Outfit,sans-serif;line-height:1.4\"><div style=\"font-weight:800;font-size:17px;color:#0c4a6e\">💧 Un día de agua en casa</div><div style=\"font-size:13px;color:#475569;margin-bottom:10px\">¿En qué usa el agua cada persona? (datos ilustrativos, para practicar)</div><div style=\"display:flex;align-items:center;gap:8px;margin:5px 0\"><span style=\"width:150px;font-size:14px\">🚿 Ducha</span><span style=\"flex:1;background:#e2e8f0;border-radius:6px;height:14px\"><span style=\"display:block;height:14px;border-radius:6px;background:#0284c7;width:40%\"></span></span><b style=\"width:40px;text-align:right\">40 %</b></div><div style=\"display:flex;align-items:center;gap:8px;margin:5px 0\"><span style=\"width:150px;font-size:14px\">🚽 Sanitario</span><span style=\"flex:1;background:#e2e8f0;border-radius:6px;height:14px\"><span style=\"display:block;height:14px;border-radius:6px;background:#0284c7;width:30%\"></span></span><b style=\"width:40px;text-align:right\">30 %</b></div><div style=\"display:flex;align-items:center;gap:8px;margin:5px 0\"><span style=\"width:150px;font-size:14px\">👕 Lavado de ropa</span><span style=\"flex:1;background:#e2e8f0;border-radius:6px;height:14px\"><span style=\"display:block;height:14px;border-radius:6px;background:#0284c7;width:15%\"></span></span><b style=\"width:40px;text-align:right\">15 %</b></div><div style=\"display:flex;align-items:center;gap:8px;margin:5px 0\"><span style=\"width:150px;font-size:14px\">🍲 Cocina y bebida</span><span style=\"flex:1;background:#e2e8f0;border-radius:6px;height:14px\"><span style=\"display:block;height:14px;border-radius:6px;background:#0284c7;width:10%\"></span></span><b style=\"width:40px;text-align:right\">10 %</b></div><div style=\"display:flex;align-items:center;gap:8px;margin:5px 0\"><span style=\"width:150px;font-size:14px\">🧽 Otros usos</span><span style=\"flex:1;background:#e2e8f0;border-radius:6px;height:14px\"><span style=\"display:block;height:14px;border-radius:6px;background:#0284c7;width:5%\"></span></span><b style=\"width:40px;text-align:right\">5 %</b></div><div style=\"margin-top:12px;padding-top:10px;border-top:1px dashed #94a3b8;font-size:14px\"><b>Tú puedes ahorrar:</b> ① Duchas de 5 minutos ② Cerrar la llave al cepillarte ③ Lavar ropa con carga completa ④ Reportar fugas</div><div style=\"margin-top:8px;font-size:13px;color:#0c4a6e;font-weight:700\">El agua que no gastas hoy es la que tendrás mañana.</div></div>"
+    },
+    "quiz": [
+     {
+      "level": "Nivel 2 — Relacionar e interpretar",
+      "q": "¿Cuál es la intención principal de la infografía?",
+      "opts": [
+       "Narrar la historia del acueducto de una ciudad.",
+       "Mostrar en qué se usa el agua en una casa y promover su ahorro.",
+       "Comparar el consumo de agua entre países.",
+       "Vender un producto para ahorrar agua."
+      ],
+      "ans": 1,
+      "exp": "La infografía muestra cómo se reparte el uso del agua y cierra con recomendaciones y una frase que invita a ahorrar: informa y persuade a la vez. No narra, no compara países ni vende un producto."
+     },
+     {
+      "level": "Nivel 3 — Reflexionar y evaluar",
+      "q": "Según la infografía, ¿en qué actividad tendría más efecto una medida de ahorro?",
+      "opts": [
+       "En la cocina, porque allí se bebe el agua.",
+       "En \"otros usos\", porque no se sabe qué incluyen.",
+       "En el lavado de ropa, porque se hace todos los días.",
+       "En la ducha, porque representa la mayor parte del consumo."
+      ],
+      "ans": 3,
+      "exp": "La ducha es la barra más larga (40 %). Reducir el consumo donde más agua se gasta tiene más efecto que hacerlo donde se usa poco."
+     },
+     {
+      "level": "Nivel 1 — Identificar",
+      "q": "¿Qué función cumplen las barras de colores en la infografía?",
+      "opts": [
+       "Decorar el texto para que sea llamativo.",
+       "Representar visualmente qué parte del consumo corresponde a cada actividad.",
+       "Indicar el orden en que se hacen las actividades durante el día.",
+       "Mostrar el precio del agua en cada actividad."
+      ],
+      "ans": 1,
+      "exp": "El largo de cada barra corresponde al porcentaje de agua que se usa en cada actividad. Permite comparar de un vistazo; no indica orden ni precio."
+     }
+    ]
+   },
+   "filosofico": {
+    "tagClass": "badge-lc",
+    "title": "Textos Filosóficos",
+    "tag": "Tipos de texto",
+    "def": "Los <strong>textos filosóficos</strong> discuten preguntas abstractas (¿qué es la felicidad?, ¿podemos conocer la verdad?, ¿qué es justo?) mediante argumentos. En el ICFES aparecen en casi todos los cuadernillos y piden la pregunta central, la tesis, la paráfrasis de una idea o la función de un ejemplo.",
+    "points": [
+     "Busca la PREGUNTA que el texto intenta responder",
+     "Identifica la tesis del autor y las razones que la sostienen",
+     "Los ejemplos sirven para ilustrar una idea o para ponerla a prueba",
+     "Fíjate en las distinciones: el autor suele separar conceptos parecidos (placer y felicidad, opinión y conocimiento)",
+     "Si el texto expone las ideas de otro filósofo, distingue lo que dice ese filósofo de lo que opina el autor"
+    ],
+    "strategies": [
+     {
+      "type": "tip",
+      "icon": "💡",
+      "text": "<strong>Convierte el texto en pregunta:</strong> si el párrafo habla de \"placer verdadero\" y \"deseos vanos\", la pregunta de fondo es qué hace feliz a una persona."
+     },
+     {
+      "type": "warn",
+      "icon": "⚠️",
+      "text": "<strong>Ojo con las opciones literales:</strong> en filosofía, una opción que copia palabras del texto pero cambia la relación entre ellas suele ser la trampa."
+     },
+     {
+      "type": "ok",
+      "icon": "✅",
+      "text": "<strong>Parafrasea con tus palabras:</strong> si puedes explicar la idea a un compañero sin repetir el texto, la entendiste."
+     }
+    ],
+    "passage": {
+     "title": "Placeres que alivian y placeres que esclavizan",
+     "meta": "Texto filosófico — escrito para esta plataforma a partir de las ideas de Epicuro",
+     "text": "Epicuro, filósofo griego que vivió entre los siglos IV y III antes de nuestra era, sostenía que la felicidad consiste en el placer. Pero no en cualquier placer: para él, el placer verdadero es la ausencia de dolor en el cuerpo y de inquietud en el alma.\nPor eso distinguía tres clases de deseos: los naturales y necesarios, como comer cuando se tiene hambre o tener amigos; los naturales pero no necesarios, como comer platos refinados; y los vanos, como la fama o la riqueza sin límite. Quien persigue estos últimos nunca queda satisfecho, porque siempre puede tener más.\nAsí, el sabio no es quien acumula placeres, sino quien aprende a elegirlos: a veces acepta un pequeño dolor, como el esfuerzo de estudiar, porque le traerá una tranquilidad mayor. La felicidad, concluía, se parece más a la calma de un mar sin olas que a una fiesta interminable."
+    },
+    "quiz": [
+     {
+      "level": "Nivel 2 — Relacionar e interpretar",
+      "q": "¿Cuál es la pregunta central que busca responder el texto?",
+      "opts": [
+       "¿Qué es la felicidad y cómo se alcanza?",
+       "¿Por qué los griegos comían platos refinados?",
+       "¿En qué siglo vivió Epicuro?",
+       "¿Es posible conocer el mundo por medio de los sentidos?"
+      ],
+      "ans": 0,
+      "exp": "Todo el texto gira alrededor de qué es la felicidad (ausencia de dolor e inquietud) y de cómo lograrla (eligiendo bien los deseos). Las demás preguntas son detalles o temas que el texto no trata."
+     },
+     {
+      "level": "Nivel 1 — Identificar",
+      "q": "Según el texto, ¿por qué el sabio aceptaría el esfuerzo de estudiar?",
+      "opts": [
+       "Porque para Epicuro todo dolor es bueno.",
+       "Porque estudiar es un deseo vano.",
+       "Porque la fama que da el estudio es el mayor placer.",
+       "Porque un pequeño dolor puede traer después una tranquilidad mayor."
+      ],
+      "ans": 3,
+      "exp": "El texto dice que el sabio \"a veces acepta un pequeño dolor\" porque le traerá \"una tranquilidad mayor\". No dice que todo dolor sea bueno, y la fama aparece como un deseo vano."
+     },
+     {
+      "level": "Nivel 2 — Relacionar e interpretar",
+      "q": "¿Cuál es una paráfrasis adecuada de la última oración del texto?",
+      "opts": [
+       "Para ser feliz hay que viajar por el mar.",
+       "La felicidad es un estado de serenidad, no una búsqueda constante de diversión.",
+       "Las fiestas son contrarias a la filosofía de Epicuro.",
+       "La felicidad cambia como las olas del mar."
+      ],
+      "ans": 1,
+      "exp": "La comparación con \"la calma de un mar sin olas\" expresa serenidad; la \"fiesta interminable\" representa buscar placeres sin parar. La paráfrasis conserva ese contraste sin tomar la imagen al pie de la letra."
      }
     ]
    }
@@ -7934,7 +8811,7 @@ const STATE = {
   points: 0,
   done: {
     'cn-bio':{}, 'cn-quim':{}, 'cn-fis':{}, 'cn-ecol':{},
-    'cs-hist':{}, 'cs-geo':{}, 'cs-civil':{}, 'cs-econ':{},
+    'cs-casos':{}, 'cs-hist':{}, 'cs-geo':{}, 'cs-civil':{}, 'cs-econ':{},
     'lc-comp':{}, 'lc-anal':{}, 'lc-crit':{}, 'lc-tex':{},
     'en-voc':{}, 'en-gram':{}, 'en-read':{}, 'en-list':{},
     'mat-alg':{}, 'mat-geo':{}, 'mat-est':{}, 'mat-calc':{}
@@ -7950,8 +8827,8 @@ const SUBJECT_CONFIG = {
     areaLabels:{ bio:'Biología', quim:'Química', fis:'Física', ecol:'Ecología' }
   },
   cs: {
-    color:'var(--cs)', areas:['hist','geo','civil','econ'],
-    areaLabels:{ hist:'Historia', geo:'Geografía', civil:'Constitución', econ:'Economía' }
+    color:'var(--cs)', areas:['casos','hist','geo','civil','econ'],
+    areaLabels:{ casos:'Análisis de casos', hist:'Historia', geo:'Geografía', civil:'Constitución', econ:'Economía' }
   },
   lc: {
     color:'var(--lc)', areas:['comp','anal','crit','tex'],
@@ -8071,6 +8948,15 @@ function buildAllTopicGrids() {
   ]);
 
   // CS
+  buildTopicGrid('cs', 'casos', [
+    { key:'actores', icon:'🧭', title:'Cómo Analizar un Caso', sub:'Actores, intereses, posturas, supuestos' },
+    { key:'ambiente', icon:'🌳', title:'Conflictos Ambientales', sub:'Territorio, páramos, consulta previa' },
+    { key:'derechos', icon:'🕊️', title:'Derechos Humanos y DIH', sub:'Desplazamiento, refugio, víctimas' },
+    { key:'diversidad', icon:'🤝', title:'Diversidad e Igualdad', sub:'Igualdad real, enfoque diferencial' },
+    { key:'participacion', icon:'🗳️', title:'Participación y Control', sub:'Tutela, revocatoria, separación de poderes' },
+    { key:'modelos', icon:'💹', title:'Modelos Económicos', sub:'Smith, Marx, Keynes, dependencia' },
+    { key:'fuentes', icon:'📜', title:'Leer Fuentes Históricas', sub:'Primarias, secundarias, contexto' }
+  ]);
   buildTopicGrid('cs', 'hist', [
     { key:'independencia',icon:'🗡️', title:'Independencia de Colombia', sub:'1810–1830, Bolívar, Santander' },
     { key:'guerras',   icon:'🌍', title:'Guerras Mundiales',  sub:'SGM, IIGM, causas y consecuencias' },
@@ -8100,16 +8986,20 @@ function buildAllTopicGrids() {
   ]);
   buildTopicGrid('lc', 'anal', [
     { key:'estructura',icon:'🏗️', title:'Estructura del Texto', sub:'Introducción, desarrollo, conclusión' },
-    { key:'argumentos',icon:'⚖️', title:'Argumentos y Evidencias', sub:'Tesis, argumentos, contraargumentos' }
+    { key:'argumentos',icon:'⚖️', title:'Argumentos y Evidencias', sub:'Tesis, argumentos, contraargumentos' },
+    { key:'coherencia', icon:'🧩', title:'Paráfrasis y Coherencia', sub:'Resumen, continuación, conectores' }
   ]);
   buildTopicGrid('lc', 'crit', [
     { key:'posicion',  icon:'🎭', title:'Posición del Autor',   sub:'Intención, propósito, punto de vista' },
     { key:'falacias',  icon:'🚨', title:'Falacias y Sesgos',    sub:'Argumentos falsos, manipulación' },
-    { key:'evaluar',   icon:'🔬', title:'Evaluar Argumentos',   sub:'Validez, pertinencia, solidez' }
+    { key:'evaluar',   icon:'🔬', title:'Evaluar Argumentos',   sub:'Validez, pertinencia, solidez' },
+    { key:'dostextos', icon:'🔀', title:'Comparar Dos Textos', sub:'Coincidencias, diferencias, propuestas' }
   ]);
   buildTopicGrid('lc', 'tex', [
     { key:'narrativo', icon:'📖', title:'Texto Narrativo',      sub:'Cuento, novela, crónica, fábula' },
-    { key:'argumentativo',icon:'🗣️', title:'Texto Argumentativo', sub:'Ensayo, editorial, columna' }
+    { key:'argumentativo',icon:'🗣️', title:'Texto Argumentativo', sub:'Ensayo, editorial, columna' },
+    { key:'infografias', icon:'📊', title:'Infografías y Discontinuos', sub:'Imagen, ícono, recorrido de lectura' },
+    { key:'filosofico', icon:'🏛️', title:'Textos Filosóficos', sub:'Pregunta central, tesis, paráfrasis' }
   ]);
 
   // EN
