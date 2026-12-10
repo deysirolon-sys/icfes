@@ -904,7 +904,7 @@ body{font-family:'Outfit',sans-serif;background:#f0f4f8;color:#1a2233;min-height
       <div class="subject-card cn" onclick="goSubject('cn')">
         <div class="sc-header">
           <div class="sc-icon">🔬</div>
-          <div><div class="sc-title">Ciencias Naturales</div><div class="sc-sub">Biología · Química · Ecología</div></div>
+          <div><div class="sc-title">Ciencias Naturales</div><div class="sc-sub">Biología · Química · Física · Ecología</div></div>
         </div>
         <div class="sc-topics">
           <span class="sc-topic-tag">La Célula</span><span class="sc-topic-tag">ADN</span><span class="sc-topic-tag">Fotosíntesis</span><span class="sc-topic-tag">Tabla Periódica</span><span class="sc-topic-tag">+12 más</span>
@@ -1088,7 +1088,7 @@ body{font-family:'Outfit',sans-serif;background:#f0f4f8;color:#1a2233;min-height
   <div class="screen" id="screen-cn">
     <div class="subject-header cn">
       <div class="sh-icon">🔬</div>
-      <div class="sh-text"><h2>Ciencias Naturales</h2><p>Biología · Química · Ecología</p></div>
+      <div class="sh-text"><h2>Ciencias Naturales</h2><p>Biología · Química · Física · Ecología</p></div>
       <div class="sh-score"><div class="val" id="cn-pts" style="color:var(--cn)">0</div><div class="lbl">puntos</div></div>
     </div>
 
@@ -1105,6 +1105,11 @@ body{font-family:'Outfit',sans-serif;background:#f0f4f8;color:#1a2233;min-height
         <div style="font-size:11px;font-weight:700;color:var(--cn);font-family:'Space Mono',monospace" id="pv-cn-quim">0%</div>
       </div>
       <div style="flex:1;min-width:80px;background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:.6rem .9rem">
+        <div style="font-size:11px;color:var(--text3);margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:.4px">Física</div>
+        <div style="height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-bottom:3px"><div id="pb-cn-fis" style="height:100%;background:var(--cn);border-radius:3px;width:0%;transition:width .5s"></div></div>
+        <div style="font-size:11px;font-weight:700;color:var(--cn);font-family:'Space Mono',monospace" id="pv-cn-fis">0%</div>
+      </div>
+      <div style="flex:1;min-width:80px;background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:.6rem .9rem">
         <div style="font-size:11px;color:var(--text3);margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:.4px">Ecología</div>
         <div style="height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-bottom:3px"><div id="pb-cn-ecol" style="height:100%;background:var(--cn);border-radius:3px;width:0%;transition:width .5s"></div></div>
         <div style="font-size:11px;font-weight:700;color:var(--cn);font-family:'Space Mono',monospace" id="pv-cn-ecol">0%</div>
@@ -1114,12 +1119,14 @@ body{font-family:'Outfit',sans-serif;background:#f0f4f8;color:#1a2233;min-height
     <div class="sub-nav">
       <button class="sub-tab act-cn" onclick="showSubsec('cn','bio')">🧬 Biología</button>
       <button class="sub-tab" onclick="showSubsec('cn','quim')">⚗️ Química</button>
+      <button class="sub-tab" onclick="showSubsec('cn','fis')">🧲 Física</button>
       <button class="sub-tab" onclick="showSubsec('cn','ecol')">🌿 Ecología</button>
       <button class="sub-tab" onclick="showSubsec('cn','exam')">📝 Simulacro</button>
     </div>
 
     <div class="subsection active" id="ss-cn-bio"><div id="topics-cn-bio"></div><div id="lesson-cn-bio" class="hidden"></div></div>
     <div class="subsection" id="ss-cn-quim"><div id="topics-cn-quim"></div><div id="lesson-cn-quim" class="hidden"></div></div>
+    <div class="subsection" id="ss-cn-fis"><div id="topics-cn-fis"></div><div id="lesson-cn-fis" class="hidden"></div></div>
     <div class="subsection" id="ss-cn-ecol"><div id="topics-cn-ecol"></div><div id="lesson-cn-ecol" class="hidden"></div></div>
     <div class="subsection" id="ss-cn-exam" id="ss-cn-exam"></div>
   </div>
@@ -2174,6 +2181,707 @@ const DB = {
       ],
       "ans": 3,
       "exp": "Los isótopos tienen el mismo número de protones (mismo elemento) pero diferente número de neutrones. Ejemplo: ¹H, ²H (deuterio) y ³H (tritio) son isótopos del hidrógeno."
+     }
+    ]
+   }
+  },
+  "fis": {
+   "movimiento": {
+    "tagClass": "badge-cn",
+    "title": "Movimiento: Velocidad y Aceleración",
+    "tag": "Física",
+    "def": "La <strong>cinemática</strong> describe cómo se mueven los cuerpos. En el ICFES casi siempre aparece con gráficas o tablas: hay que leer qué pasa con la posición, la velocidad y la aceleración a lo largo del tiempo.",
+    "points": [
+     "Rapidez media = distancia total ÷ tiempo total (120 km en 2 h → 60 km/h)",
+     "Velocidad: rapidez con dirección. Si la dirección cambia, la velocidad cambia aunque la rapidez sea la misma",
+     "Aceleración: cuánto cambia la velocidad en cada unidad de tiempo, a = Δv / Δt (m/s²)",
+     "MRU (movimiento rectilíneo uniforme): velocidad constante y aceleración cero",
+     "MRUA (uniformemente acelerado): la velocidad cambia la misma cantidad cada segundo",
+     "Caída libre: sin resistencia del aire, todos los cuerpos caen con la misma aceleración g ≈ 9,8 m/s²"
+    ],
+    "table": {
+     "headers": [
+      "Gráfica",
+      "Línea horizontal",
+      "Línea inclinada"
+     ],
+     "rows": [
+      [
+       "Posición contra tiempo",
+       "El cuerpo está quieto",
+       "Se mueve con velocidad constante (la pendiente es la velocidad)"
+      ],
+      [
+       "Velocidad contra tiempo",
+       "Velocidad constante (MRU)",
+       "Acelera o frena (la pendiente es la aceleración)"
+      ],
+      [
+       "Aceleración contra tiempo",
+       "Aceleración constante (MRUA)",
+       "La aceleración cambia"
+      ]
+     ]
+    },
+    "mnemonic": "🧠 La PENDIENTE de la gráfica de posición es la velocidad; la PENDIENTE de la de velocidad es la aceleración. El ÁREA bajo la gráfica de velocidad es la distancia recorrida.",
+    "concepts": [
+     {
+      "name": "Desplazamiento",
+      "def": "Cambio de posición entre el punto inicial y el final, con dirección. Puede ser menor que la distancia recorrida."
+     },
+     {
+      "name": "Velocidad media",
+      "def": "Desplazamiento total dividido entre el tiempo total."
+     },
+     {
+      "name": "Frenado",
+      "def": "Aceleración en sentido contrario al movimiento: la velocidad disminuye."
+     }
+    ],
+    "formulas": [
+     "v = d / t",
+     "a = (v<sub>f</sub> − v<sub>i</sub>) / t",
+     "MRUA: v<sub>f</sub> = v<sub>i</sub> + a · t",
+     "MRUA: d = v<sub>i</sub> · t + ½ · a · t²"
+    ],
+    "examples": [
+     "<strong>Bus intermunicipal:</strong> recorre 90 km en 1,5 h. Su rapidez media es 90 ÷ 1,5 = 60 km/h, aunque en algunos tramos vaya más rápido y en otros se detenga.",
+     "<strong>Moto que arranca:</strong> pasa de 0 a 20 m/s en 5 s. Su aceleración es (20 − 0) ÷ 5 = 4 m/s²."
+    ],
+    "quiz": [
+     {
+      "q": "Un carro va de un pueblo a otro a 60 km/h y regresa por la misma vía a 40 km/h. ¿Cuál fue su rapidez media en el viaje completo?",
+      "opts": [
+       "45 km/h",
+       "48 km/h",
+       "50 km/h",
+       "52 km/h"
+      ],
+      "ans": 1,
+      "exp": "Supón que la distancia es 120 km: la ida dura 120 ÷ 60 = 2 h y el regreso 120 ÷ 40 = 3 h. Rapidez media = 240 km ÷ 5 h = 48 km/h. No es 50 km/h porque el carro pasa más tiempo yendo despacio."
+     },
+     {
+      "q": "La gráfica de velocidad contra tiempo de un bus muestra una línea horizontal en 15 m/s durante 10 s y luego una línea que baja hasta 0 m/s en 5 s. ¿Qué describe mejor el movimiento del bus?",
+      "opts": [
+       "Se detiene 10 s y luego retrocede durante 5 s.",
+       "Acelera durante 10 s y luego mantiene su velocidad.",
+       "Avanza con aceleración constante durante todo el recorrido.",
+       "Avanza con velocidad constante y luego frena hasta detenerse."
+      ],
+      "ans": 3,
+      "exp": "En una gráfica de velocidad contra tiempo, una línea horizontal significa velocidad constante (15 m/s). Cuando la línea baja hasta 0, el bus frena hasta detenerse. Para retroceder, la velocidad tendría que volverse negativa."
+     },
+     {
+      "q": "Un estudiante deja caer al mismo tiempo, desde 2 m de altura, una canica y una pelota de ping-pong. La canica llega primero al piso. ¿Qué explica mejor este resultado?",
+      "opts": [
+       "Los cuerpos más pesados siempre caen con mayor aceleración.",
+       "La pelota de ping-pong no pesa lo suficiente para caer.",
+       "La gravedad atrae más rápido a los objetos de vidrio.",
+       "La resistencia del aire frena más a la pelota, que es muy liviana para su tamaño."
+      ],
+      "ans": 3,
+      "exp": "Sin aire, las dos caerían juntas con g ≈ 9,8 m/s², como mostró Galileo. La pelota de ping-pong tiene mucha superficie para su poca masa, así que el aire la frena proporcionalmente más."
+     }
+    ]
+   },
+   "fuerzas": {
+    "tagClass": "badge-cn",
+    "title": "Fuerzas y Leyes de Newton",
+    "tag": "Física",
+    "def": "Una <strong>fuerza</strong> es una interacción que puede cambiar el movimiento de un cuerpo o deformarlo. Las tres leyes de Newton explican por qué los objetos se quedan quietos, aceleran o frenan.",
+    "points": [
+     "1.ª ley (inercia): si la fuerza neta es cero, el cuerpo sigue en reposo o con velocidad constante",
+     "2.ª ley: la fuerza neta produce aceleración, F = m · a. A más masa, más difícil es acelerar",
+     "3.ª ley (acción y reacción): si A empuja a B, B empuja a A con la misma fuerza en sentido contrario",
+     "Peso: fuerza con que la Tierra atrae un cuerpo, P = m · g. La masa no cambia en otro planeta; el peso sí",
+     "Fricción: se opone al deslizamiento entre superficies y convierte energía de movimiento en calor (frenos)",
+     "Equilibrio: las fuerzas se compensan, como en las cuerdas que sostienen una lámpara"
+    ],
+    "table": {
+     "headers": [
+      "Fuerza",
+      "Dirección",
+      "Ejemplo"
+     ],
+     "rows": [
+      [
+       "Peso (P)",
+       "Hacia el centro de la Tierra",
+       "Un morral colgado"
+      ],
+      [
+       "Normal (N)",
+       "Perpendicular a la superficie de apoyo",
+       "La mesa empuja el libro hacia arriba"
+      ],
+      [
+       "Tensión (T)",
+       "A lo largo de la cuerda",
+       "Cuerdas que sostienen una lámpara"
+      ],
+      [
+       "Fricción (f)",
+       "Contraria al deslizamiento",
+       "Pastillas de freno contra el disco"
+      ],
+      [
+       "Empuje",
+       "Hacia arriba dentro de un fluido",
+       "Un barco que flota"
+      ]
+     ]
+    },
+    "mnemonic": "🧠 Fuerza neta cero NO significa quieto: significa que la velocidad no cambia. Un carro a 60 km/h constantes en línea recta tiene fuerza neta cero.",
+    "concepts": [
+     {
+      "name": "Fuerza neta",
+      "def": "Suma de todas las fuerzas que actúan sobre un cuerpo, teniendo en cuenta sus direcciones."
+     },
+     {
+      "name": "Inercia",
+      "def": "Tendencia de un cuerpo a mantener su estado de movimiento. Depende de la masa."
+     },
+     {
+      "name": "Newton (N)",
+      "def": "Unidad de fuerza: 1 N acelera 1 kg a razón de 1 m/s²."
+     }
+    ],
+    "formulas": [
+     "F<sub>neta</sub> = m · a",
+     "P = m · g  (g ≈ 9,8 m/s²)",
+     "En equilibrio: ΣF = 0"
+    ],
+    "examples": [
+     "<strong>Cinturón de seguridad:</strong> cuando el carro frena de golpe, el pasajero sigue hacia adelante por inercia; el cinturón le aplica la fuerza que lo detiene.",
+     "<strong>Dron:</strong> sus hélices empujan el aire hacia abajo y el aire empuja el dron hacia arriba (acción y reacción)."
+    ],
+    "quiz": [
+     {
+      "q": "Una lámpara cuelga en reposo del techo sostenida por una sola cuerda. ¿Qué se puede afirmar sobre las fuerzas que actúan sobre la lámpara?",
+      "opts": [
+       "La tensión de la cuerda es igual al peso de la lámpara y tiene sentido contrario.",
+       "La tensión de la cuerda es mayor que el peso de la lámpara.",
+       "Sobre la lámpara no actúa ninguna fuerza porque está quieta.",
+       "El peso es mayor que la tensión, pero el techo compensa la diferencia."
+      ],
+      "ans": 0,
+      "exp": "Si la lámpara está en reposo, la fuerza neta es cero. Las dos fuerzas sobre ella, la tensión hacia arriba y el peso hacia abajo, deben tener el mismo valor. Que esté quieta no significa que no haya fuerzas."
+     },
+     {
+      "q": "Una caja de 20 kg está sobre un piso sin fricción. Si se empuja con una fuerza horizontal de 60 N, ¿cuál es su aceleración?",
+      "opts": [
+       "0,3 m/s²",
+       "3 m/s²",
+       "40 m/s²",
+       "1.200 m/s²"
+      ],
+      "ans": 1,
+      "exp": "a = F ÷ m = 60 N ÷ 20 kg = 3 m/s². El valor 1.200 sale de multiplicar en vez de dividir, y 40 de restar."
+     },
+     {
+      "q": "Una persona en patines empuja una pared y sale rodando hacia atrás. ¿Qué explica este movimiento?",
+      "opts": [
+       "La pared no ejerce fuerza porque no se mueve.",
+       "La fuerza de la persona es mayor que la de la pared.",
+       "La persona pierde masa al empujar la pared.",
+       "La pared empuja a la persona con una fuerza igual y de sentido contrario."
+      ],
+      "ans": 3,
+      "exp": "Por la tercera ley de Newton, al empujar la pared la persona recibe una fuerza igual y opuesta. La pared no se mueve porque está unida al edificio; la persona, sobre patines con poca fricción, sí acelera hacia atrás."
+     }
+    ]
+   },
+   "energia": {
+    "tagClass": "badge-cn",
+    "title": "Energía, Trabajo y Potencia",
+    "tag": "Física",
+    "def": "La <strong>energía</strong> es la capacidad de producir cambios. No se crea ni se destruye: se transforma. Muchas preguntas del ICFES piden seguir esas transformaciones en situaciones reales, como una montaña rusa, un panel solar o una hidroeléctrica.",
+    "points": [
+     "Energía cinética: la tiene todo cuerpo en movimiento, E<sub>c</sub> = ½ · m · v². Si la velocidad se duplica, la energía se cuadruplica",
+     "Energía potencial gravitacional: depende de la altura, E<sub>p</sub> = m · g · h",
+     "Energía mecánica = cinética + potencial. Sin fricción, se conserva",
+     "Con fricción, parte de la energía mecánica se convierte en calor y sonido; la energía total sigue conservándose",
+     "Trabajo: energía transferida por una fuerza que desplaza un cuerpo, W = F · d (en julios, J)",
+     "Potencia: rapidez con que se transfiere la energía, P = E / t (en vatios, W)"
+    ],
+    "table": {
+     "headers": [
+      "Dispositivo",
+      "Recibe",
+      "Entrega"
+     ],
+     "rows": [
+      [
+       "Panel solar",
+       "Energía luminosa",
+       "Energía eléctrica"
+      ],
+      [
+       "Hidroeléctrica",
+       "Energía potencial del agua",
+       "Energía eléctrica"
+      ],
+      [
+       "Bombillo",
+       "Energía eléctrica",
+       "Luz y calor"
+      ],
+      [
+       "Licuadora",
+       "Energía eléctrica",
+       "Energía cinética y calor"
+      ],
+      [
+       "Cuerpo humano",
+       "Energía química de los alimentos",
+       "Movimiento y calor"
+      ]
+     ]
+    },
+    "mnemonic": "🧠 En una montaña rusa sin fricción: ARRIBA hay mucha energía potencial y poca cinética; ABAJO, poca potencial y mucha cinética. La suma no cambia.",
+    "concepts": [
+     {
+      "name": "Julio (J)",
+      "def": "Unidad de energía y de trabajo."
+     },
+     {
+      "name": "Vatio (W)",
+      "def": "Unidad de potencia: 1 W equivale a 1 J por segundo."
+     },
+     {
+      "name": "Eficiencia",
+      "def": "Porcentaje de la energía que se aprovecha para lo que se quiere. El resto suele perderse como calor."
+     }
+    ],
+    "formulas": [
+     "E<sub>c</sub> = ½ · m · v²",
+     "E<sub>p</sub> = m · g · h",
+     "W = F · d",
+     "P = E / t"
+    ],
+    "examples": [
+     "<strong>Hidroeléctrica:</strong> el agua de un embalse alto tiene energía potencial; al caer gana energía cinética, mueve las turbinas y el generador la convierte en energía eléctrica.",
+     "<strong>Frenos de un carro:</strong> la energía cinética se transforma en calor por fricción; por eso los discos se calientan."
+    ],
+    "quiz": [
+     {
+      "q": "Una pelota se suelta desde lo alto de una rampa sin fricción. ¿Qué ocurre con su energía mientras baja?",
+      "opts": [
+       "La energía potencial aumenta y la cinética disminuye.",
+       "Las dos energías aumentan al mismo tiempo.",
+       "La energía total disminuye porque la pelota pierde altura.",
+       "La energía potencial disminuye y la cinética aumenta en la misma cantidad."
+      ],
+      "ans": 3,
+      "exp": "Al bajar, la pelota pierde altura (menos energía potencial) y gana velocidad (más energía cinética). Sin fricción, lo que pierde en una lo gana en la otra: la energía mecánica total se conserva."
+     },
+     {
+      "q": "Dos carros de igual masa se mueven, uno a 10 m/s y otro a 20 m/s. ¿Cuántas veces mayor es la energía cinética del segundo?",
+      "opts": [
+       "2 veces",
+       "3 veces",
+       "4 veces",
+       "8 veces"
+      ],
+      "ans": 2,
+      "exp": "La energía cinética depende del cuadrado de la velocidad: (20 ÷ 10)² = 2² = 4. Por eso un choque a 80 km/h es mucho más grave que uno a 40 km/h."
+     },
+     {
+      "q": "Un colegio instala paneles solares en su techo. ¿Qué transformación de energía ocurre en ellos?",
+      "opts": [
+       "De energía luminosa a energía eléctrica.",
+       "De energía eléctrica a energía luminosa.",
+       "De energía térmica a energía química.",
+       "De energía química a energía eléctrica."
+      ],
+      "ans": 0,
+      "exp": "Los paneles reciben la luz del Sol y la convierten directamente en electricidad. Los bombillos hacen lo contrario, y las pilas convierten energía química en eléctrica."
+     }
+    ]
+   },
+   "choques": {
+    "tagClass": "badge-cn",
+    "title": "Cantidad de Movimiento y Choques",
+    "tag": "Física",
+    "def": "La <strong>cantidad de movimiento</strong> combina masa y velocidad, p = m · v. En un choque entre dos cuerpos, la cantidad de movimiento total se conserva si no actúan fuerzas externas importantes.",
+    "points": [
+     "p = m · v: un camión lento puede tener más cantidad de movimiento que una bicicleta rápida",
+     "Conservación: la cantidad de movimiento total antes del choque es igual a la de después",
+     "Choque elástico: los cuerpos rebotan y la energía cinética también se conserva",
+     "Choque inelástico: los cuerpos quedan unidos o deformados y se pierde energía cinética (calor, sonido, deformación)",
+     "Impulso: si una fuerza actúa durante más tiempo, se logra el mismo cambio de velocidad con menos fuerza (airbags, cascos)"
+    ],
+    "table": {
+     "headers": [
+      "Tipo de choque",
+      "¿Se conserva p?",
+      "¿Se conserva la energía cinética?"
+     ],
+     "rows": [
+      [
+       "Elástico",
+       "Sí",
+       "Sí"
+      ],
+      [
+       "Inelástico",
+       "Sí",
+       "No"
+      ],
+      [
+       "Perfectamente inelástico (quedan unidos)",
+       "Sí",
+       "No: se pierde la mayor parte"
+      ]
+     ]
+    },
+    "mnemonic": "🧠 La cantidad de movimiento SIEMPRE se conserva en el choque; la energía cinética, solo si los cuerpos rebotan sin deformarse.",
+    "formulas": [
+     "p = m · v",
+     "m₁v₁ + m₂v₂ = m₁v₁′ + m₂v₂′",
+     "Si quedan unidos: v<sub>final</sub> = (m₁v₁ + m₂v₂) / (m₁ + m₂)"
+    ],
+    "examples": [
+     "<strong>Carros de juguete:</strong> uno de 0,5 kg a 2 m/s choca con otro igual en reposo y quedan pegados con plastilina. Después se mueven juntos a (0,5 · 2) ÷ 1 = 1 m/s.",
+     "<strong>Airbag:</strong> alarga el tiempo en que la persona se detiene; así la fuerza sobre su cuerpo es menor."
+    ],
+    "quiz": [
+     {
+      "q": "Un carro de juguete de 1 kg que va a 4 m/s choca contra otro carro de 1 kg en reposo y ambos quedan unidos. ¿Con qué velocidad se mueven juntos?",
+      "opts": [
+       "1 m/s",
+       "2 m/s",
+       "4 m/s",
+       "8 m/s"
+      ],
+      "ans": 1,
+      "exp": "Antes del choque: p = 1 kg · 4 m/s = 4 kg·m/s. Después, los dos carros (2 kg) se mueven juntos: v = 4 ÷ 2 = 2 m/s."
+     },
+     {
+      "q": "En el choque anterior, ¿qué pasa con la energía cinética total?",
+      "opts": [
+       "Disminuye, porque parte se transforma en calor, sonido y deformación.",
+       "Aumenta, porque ahora se mueven dos carros.",
+       "Se conserva, igual que la cantidad de movimiento.",
+       "Se vuelve cero, porque los carros quedan unidos."
+      ],
+      "ans": 0,
+      "exp": "Antes: ½ · 1 · 4² = 8 J. Después: ½ · 2 · 2² = 4 J. Se perdió la mitad, que se transformó en calor, sonido y deformación. La cantidad de movimiento sí se conservó."
+     },
+     {
+      "q": "¿Por qué los cascos de las motos tienen espuma por dentro?",
+      "opts": [
+       "Porque la espuma aumenta la masa de la cabeza.",
+       "Porque la espuma evita que actúe cualquier fuerza sobre la cabeza.",
+       "Porque la espuma reduce la velocidad de la moto.",
+       "Porque la espuma alarga el tiempo del impacto y así disminuye la fuerza sobre la cabeza."
+      ],
+      "ans": 3,
+      "exp": "El cambio de velocidad de la cabeza en un choque es el mismo, pero si ocurre en más tiempo la fuerza es menor. La espuma se deforma poco a poco y alarga ese tiempo."
+     }
+    ]
+   },
+   "calor": {
+    "tagClass": "badge-cn",
+    "title": "Calor, Temperatura y Dilatación",
+    "tag": "Física",
+    "def": "La <strong>temperatura</strong> mide qué tan agitadas están las partículas de un cuerpo; el <strong>calor</strong> es la energía que pasa de un cuerpo caliente a uno frío hasta que los dos quedan a la misma temperatura (equilibrio térmico).",
+    "points": [
+     "El calor fluye espontáneamente del cuerpo más caliente al más frío, nunca al revés",
+     "Conducción: por contacto directo, como una cuchara metálica en una sopa caliente",
+     "Convección: por movimiento de fluidos; el aire caliente sube y el frío baja",
+     "Radiación: sin necesidad de materia, por ondas, como el calor del Sol",
+     "Dilatación: casi todos los materiales se expanden al calentarse y se contraen al enfriarse",
+     "Durante un cambio de fase (fusión, ebullición) la temperatura se mantiene constante aunque se siga dando calor"
+    ],
+    "table": {
+     "headers": [
+      "Material",
+      "Conduce el calor",
+      "Uso típico"
+     ],
+     "rows": [
+      [
+       "Metales (cobre, aluminio)",
+       "Muy bien",
+       "Ollas, disipadores"
+      ],
+      [
+       "Vidrio y cerámica",
+       "Regular",
+       "Vasos, baldosas"
+      ],
+      [
+       "Madera, plástico, icopor",
+       "Mal (aislantes)",
+       "Mangos de ollas, neveras portátiles"
+      ],
+      [
+       "Aire quieto",
+       "Muy mal",
+       "Ropa de lana, ventanas dobles"
+      ]
+     ]
+    },
+    "mnemonic": "🧠 \"Co-Co-Ra\": COnducción (contacto), COnvección (corrientes), RAdiación (rayos).",
+    "concepts": [
+     {
+      "name": "Equilibrio térmico",
+      "def": "Estado en que dos cuerpos en contacto alcanzan la misma temperatura y deja de fluir calor entre ellos."
+     },
+     {
+      "name": "Calor específico",
+      "def": "Energía necesaria para subir 1 °C la temperatura de 1 g de una sustancia. El agua tiene un calor específico alto: se calienta y se enfría lentamente."
+     },
+     {
+      "name": "Juntas de dilatación",
+      "def": "Espacios que se dejan en puentes, rieles y andenes para que el material se expanda sin romperse."
+     }
+    ],
+    "formulas": [
+     "Q = m · c · ΔT",
+     "Dilatación lineal: ΔL = α · L₀ · ΔT"
+    ],
+    "examples": [
+     "<strong>Puertas metálicas:</strong> una puerta hecha a la medida en una ciudad fría puede quedar apretada al instalarla en una ciudad cálida, porque el metal se dilata con el calor.",
+     "<strong>Agua hirviendo:</strong> a nivel del mar el agua hierve a 100 °C y, aunque la estufa siga encendida, no pasa de esa temperatura mientras quede líquido."
+    ],
+    "quiz": [
+     {
+      "q": "Se deja un vaso con agua a 80 °C en un cuarto que está a 20 °C. ¿Qué ocurrirá después de mucho tiempo?",
+      "opts": [
+       "El agua quedará a una temperatura cercana a 20 °C, la del cuarto.",
+       "El agua se mantendrá a 80 °C porque el vaso la aísla.",
+       "El frío del cuarto entrará al agua hasta congelarla.",
+       "El agua quedará a 50 °C, el promedio de las dos temperaturas."
+      ],
+      "ans": 0,
+      "exp": "El calor fluye del agua al aire hasta el equilibrio térmico. Como el cuarto es muy grande comparado con el vaso, la temperatura final queda muy cerca de 20 °C. No existe un \"frío\" que fluya: lo que se mueve es el calor."
+     },
+     {
+      "q": "Un investigador calienta un bloque de hielo y observa que, mientras el hielo se derrite, el termómetro marca 0 °C todo el tiempo. ¿Cómo se explica?",
+      "opts": [
+       "El termómetro está dañado, porque la temperatura siempre sube al dar calor.",
+       "El hielo no está recibiendo calor durante ese tiempo.",
+       "El agua líquida es más fría que el hielo.",
+       "El calor se usa para cambiar de fase y no para subir la temperatura."
+      ],
+      "ans": 3,
+      "exp": "Durante la fusión, la energía que llega se usa para romper la estructura del hielo, no para agitar más las partículas. Por eso la temperatura se mantiene en 0 °C hasta que todo el hielo se derrite."
+     },
+     {
+      "q": "Para cocinar se recomiendan ollas de aluminio con mango de madera. ¿Por qué?",
+      "opts": [
+       "Porque la madera se dilata más que el aluminio.",
+       "Porque el aluminio es aislante y la madera es conductora.",
+       "Porque los dos materiales conducen el calor igual de bien.",
+       "Porque el aluminio conduce bien el calor y la madera es aislante."
+      ],
+      "ans": 3,
+      "exp": "El aluminio lleva rápido el calor de la estufa a los alimentos; la madera conduce mal el calor, así que el mango no quema la mano."
+     }
+    ]
+   },
+   "ondas": {
+    "tagClass": "badge-cn",
+    "title": "Ondas, Sonido y Luz",
+    "tag": "Física",
+    "def": "Una <strong>onda</strong> transporta energía de un lugar a otro sin transportar materia. El sonido necesita un medio (aire, agua, sólidos) para propagarse; la luz y las ondas de radio, wifi y celular no lo necesitan.",
+    "points": [
+     "Frecuencia (f): oscilaciones por segundo, en hercios (Hz). A mayor frecuencia, sonido más agudo",
+     "Longitud de onda (λ): distancia entre dos crestas seguidas",
+     "Velocidad de una onda: v = λ · f. En un mismo medio, si la frecuencia aumenta, la longitud de onda disminuye",
+     "Amplitud: tamaño de la oscilación; en el sonido se relaciona con el volumen",
+     "Reflexión: la onda rebota (eco, espejos). Refracción: cambia de dirección al pasar a otro medio porque cambia su velocidad",
+     "La intensidad de una onda disminuye al alejarse de la fuente, porque la energía se reparte en un área cada vez mayor"
+    ],
+    "table": {
+     "headers": [
+      "Fenómeno",
+      "Qué pasa",
+      "Ejemplo"
+     ],
+     "rows": [
+      [
+       "Reflexión",
+       "La onda rebota en una superficie",
+       "Eco en una montaña"
+      ],
+      [
+       "Refracción",
+       "Cambia de dirección al cambiar de medio",
+       "Un lápiz parece quebrado dentro de un vaso con agua"
+      ],
+      [
+       "Reflexión total interna",
+       "La luz queda atrapada y avanza rebotando",
+       "Fibra óptica de internet"
+      ],
+      [
+       "Difracción",
+       "La onda rodea obstáculos",
+       "Oír a alguien detrás de una pared"
+      ]
+     ]
+    },
+    "mnemonic": "🧠 v = λ · f: si la onda va igual de rápido y sube la frecuencia, las ondas se \"aprietan\" (la longitud de onda se acorta).",
+    "concepts": [
+     {
+      "name": "Onda mecánica",
+      "def": "Necesita un medio material para propagarse. Ejemplo: el sonido."
+     },
+     {
+      "name": "Onda electromagnética",
+      "def": "Se propaga incluso en el vacío. Ejemplos: luz, rayos X, wifi, radio."
+     },
+     {
+      "name": "Velocidad del sonido",
+      "def": "Unos 340 m/s en el aire; es mayor en el agua y en los sólidos."
+     }
+    ],
+    "formulas": [
+     "v = λ · f",
+     "T = 1 / f  (periodo)"
+    ],
+    "examples": [
+     "<strong>Rayo y trueno:</strong> vemos el rayo antes de oír el trueno porque la luz viaja muchísimo más rápido que el sonido.",
+     "<strong>Fibra óptica:</strong> la luz viaja por un hilo de vidrio rebotando en sus paredes (reflexión total interna) y lleva la señal de internet a grandes distancias."
+    ],
+    "quiz": [
+     {
+      "q": "Dos ondas viajan por el mismo medio con la misma velocidad. La frecuencia de la onda 2 es el doble de la frecuencia de la onda 1. ¿Cómo es la longitud de onda de la onda 2?",
+      "opts": [
+       "El doble de la longitud de onda de la onda 1.",
+       "Cuatro veces la longitud de onda de la onda 1.",
+       "Igual a la longitud de onda de la onda 1.",
+       "La mitad de la longitud de onda de la onda 1."
+      ],
+      "ans": 3,
+      "exp": "Como v = λ · f y la velocidad es la misma, si f se duplica, λ debe reducirse a la mitad para que el producto no cambie."
+     },
+     {
+      "q": "Una persona sumergida en una piscina escucha una música que suena en el borde, pero percibe que el sonido llega desde otra dirección. ¿Qué fenómeno lo explica?",
+      "opts": [
+       "La reflexión, porque el sonido rebota en el fondo de la piscina.",
+       "La difracción, porque el sonido rodea a la persona.",
+       "La refracción, porque el sonido cambia de velocidad y de dirección al pasar del aire al agua.",
+       "La absorción, porque el agua elimina parte del sonido."
+      ],
+      "ans": 2,
+      "exp": "El sonido viaja más rápido en el agua que en el aire. Al cambiar de medio cambia su velocidad y se desvía (refracción), por eso parece venir de otro lugar."
+     },
+     {
+      "q": "En el espacio exterior no hay aire. ¿Cuál de estas ondas NO podría viajar de un astronauta a otro a través del vacío?",
+      "opts": [
+       "El sonido de su voz.",
+       "La luz de una linterna.",
+       "Las ondas de radio.",
+       "Las microondas."
+      ],
+      "ans": 0,
+      "exp": "El sonido es una onda mecánica: necesita un medio material para propagarse. La luz, la radio y las microondas son ondas electromagnéticas y viajan en el vacío; por eso los astronautas se comunican por radio."
+     }
+    ]
+   },
+   "electricidad": {
+    "tagClass": "badge-cn",
+    "title": "Electricidad y Circuitos",
+    "tag": "Física",
+    "def": "La <strong>corriente eléctrica</strong> es el movimiento ordenado de cargas a través de un conductor. Para que circule se necesita un circuito cerrado y una fuente, como una pila o la red eléctrica.",
+    "points": [
+     "Voltaje (V): \"empuje\" que da la fuente a las cargas, en voltios",
+     "Corriente (I): cantidad de carga que pasa por segundo, en amperios (A)",
+     "Resistencia (R): oposición al paso de la corriente, en ohmios (Ω)",
+     "Ley de Ohm: V = I · R. Con el mismo voltaje, a mayor resistencia, menor corriente",
+     "En serie: un solo camino; si un bombillo se funde, todos se apagan",
+     "En paralelo: varios caminos; si un bombillo se funde, los demás siguen encendidos (así están instaladas las casas)"
+    ],
+    "table": {
+     "headers": [
+      "",
+      "Circuito en serie",
+      "Circuito en paralelo"
+     ],
+     "rows": [
+      [
+       "Caminos para la corriente",
+       "Uno solo",
+       "Varios"
+      ],
+      [
+       "Si un elemento falla",
+       "Todo se apaga",
+       "Los demás siguen funcionando"
+      ],
+      [
+       "Corriente",
+       "La misma en todos los elementos",
+       "Se reparte entre las ramas"
+      ],
+      [
+       "Voltaje",
+       "Se reparte entre los elementos",
+       "El mismo en cada rama"
+      ]
+     ]
+    },
+    "mnemonic": "🧠 Triángulo de Ohm: V arriba, I y R abajo. Tapa lo que buscas: V = I · R, I = V / R, R = V / I.",
+    "concepts": [
+     {
+      "name": "Conductor",
+      "def": "Material que deja pasar la corriente con facilidad: cobre, aluminio, agua con sales."
+     },
+     {
+      "name": "Aislante",
+      "def": "Material que casi no deja pasar la corriente: plástico, caucho, vidrio."
+     },
+     {
+      "name": "Potencia eléctrica",
+      "def": "P = V · I, en vatios. El recibo de energía cobra kilovatios-hora (kWh)."
+     }
+    ],
+    "formulas": [
+     "V = I · R",
+     "P = V · I",
+     "Energía = P · t  (kWh en el recibo)"
+    ],
+    "examples": [
+     "<strong>Instalación de una casa:</strong> los tomacorrientes están en paralelo; por eso cada aparato recibe 120 V y se puede apagar uno sin afectar a los demás.",
+     "<strong>Recibo de energía:</strong> un televisor de 100 W encendido 5 horas gasta 100 × 5 = 500 Wh = 0,5 kWh."
+    ],
+    "quiz": [
+     {
+      "q": "Por un bombillo conectado a 120 V circula una corriente de 0,5 A. ¿Cuál es su resistencia?",
+      "opts": [
+       "60 Ω",
+       "120 Ω",
+       "240 Ω",
+       "600 Ω"
+      ],
+      "ans": 2,
+      "exp": "R = V ÷ I = 120 V ÷ 0,5 A = 240 Ω. El valor 60 sale de multiplicar 120 · 0,5 en lugar de dividir."
+     },
+     {
+      "q": "En una casa, al fundirse el bombillo de la cocina, los demás bombillos siguen encendidos. ¿Qué se puede concluir sobre la instalación?",
+      "opts": [
+       "Los bombillos están conectados en paralelo.",
+       "Los bombillos están conectados en serie.",
+       "La cocina recibe más voltaje que el resto de la casa.",
+       "El bombillo fundido tenía menos resistencia que los demás."
+      ],
+      "ans": 0,
+      "exp": "En paralelo cada bombillo tiene su propio camino para la corriente; si uno se interrumpe, los demás siguen funcionando. En serie, todos se habrían apagado."
+     },
+     {
+      "q": "Un estudiante quiere comprobar si el grafito de un lápiz conduce la electricidad. ¿Qué montaje le permite hacerlo?",
+      "opts": [
+       "Conectar el grafito a un bombillo sin pila y ver si se calienta.",
+       "Frotar el grafito con lana y acercarlo a pedacitos de papel.",
+       "Medir la longitud del grafito antes y después de conectarlo.",
+       "Armar un circuito con una pila, un bombillo y el grafito como parte del camino, y observar si el bombillo enciende."
+      ],
+      "ans": 3,
+      "exp": "Para probar si un material conduce, debe formar parte de un circuito cerrado con una fuente. Si el bombillo enciende, la corriente pasó por el grafito. Sin fuente no hay corriente, y frotar con lana prueba la electricidad estática, no la conducción."
      }
     ]
    }
@@ -6460,6 +7168,418 @@ const DB = {
       "exp": "Frecuencia relativa = fi/n = 15/50 = 0.30 = 30%. La frecuencia relativa se expresa como decimal entre 0 y 1, o como porcentaje."
      }
     ]
+   },
+   "dispersion": {
+    "tagClass": "badge-mat",
+    "title": "Medidas de Dispersión: Rango, Varianza y Desviación",
+    "tag": "Estadística",
+    "def": "Dos grupos pueden tener el mismo promedio y comportarse muy distinto. Las <strong>medidas de dispersión</strong> dicen qué tan separados están los datos del promedio: a mayor dispersión, datos menos parejos.",
+    "points": [
+     "Rango = dato mayor − dato menor. Es rápido, pero solo usa dos datos",
+     "Varianza: promedio de los cuadrados de las distancias de cada dato a la media",
+     "Desviación estándar: raíz cuadrada de la varianza; se expresa en las mismas unidades de los datos",
+     "Si todos los datos son iguales, la varianza y la desviación estándar son 0",
+     "Para saber qué grupo es más constante u homogéneo, se elige el de MENOR desviación estándar"
+    ],
+    "table": {
+     "headers": [
+      "Grupo",
+      "Datos (minutos de espera)",
+      "Media",
+      "Rango"
+     ],
+     "rows": [
+      [
+       "Ventanilla A",
+       "9, 10, 10, 11",
+       "10",
+       "2"
+      ],
+      [
+       "Ventanilla B",
+       "2, 6, 14, 18",
+       "10",
+       "16"
+      ]
+     ]
+    },
+    "mnemonic": "🧠 \"Promedio igual no es grupo igual\": antes de concluir, mira qué tan lejos están los datos de la media.",
+    "concepts": [
+     {
+      "name": "Dato atípico",
+      "def": "Valor muy alejado del resto; aumenta mucho el rango y la desviación estándar."
+     },
+     {
+      "name": "Homogéneo",
+      "def": "Grupo con datos parecidos entre sí: baja dispersión."
+     },
+     {
+      "name": "Desviación de un dato",
+      "def": "Diferencia entre el dato y la media: xᵢ − x̄."
+     }
+    ],
+    "formulas": [
+     "Rango = x<sub>máx</sub> − x<sub>mín</sub>",
+     "Varianza: s² = Σ(xᵢ − x̄)² / n",
+     "Desviación estándar: s = √s²"
+    ],
+    "examples": [
+     "<strong>Notas de dos estudiantes:</strong> Ana sacó 3,0 – 3,0 – 3,0 y Luis 1,0 – 3,0 – 5,0. Los dos tienen promedio 3,0, pero Luis tiene mucha más dispersión: su desempeño es menos constante.",
+     "<strong>Resultados de un simulacro:</strong> si la desviación estándar del colegio baja de 48 a 39 puntos, los estudiantes quedaron más parejos entre sí."
+    ],
+    "quiz": [
+     {
+      "q": "Una empresa registra durante cinco días el tiempo, en minutos, que tardan dos rutas de bus en hacer el mismo recorrido. Ruta 1: 38, 39, 40, 41, 42. Ruta 2: 25, 32, 40, 48, 55. Las dos tienen un promedio de 40 minutos. ¿Cuál ruta es más confiable para llegar a tiempo?",
+      "opts": [
+       "La ruta 1, porque sus tiempos están más cerca del promedio.",
+       "La ruta 2, porque tiene el tiempo más corto de todos.",
+       "Ninguna, porque las dos tienen el mismo promedio.",
+       "La ruta 2, porque su rango es mayor."
+      ],
+      "ans": 0,
+      "exp": "Con el mismo promedio, la ruta más confiable es la de menor dispersión. La ruta 1 tiene rango 4 minutos; la ruta 2, rango 30 minutos. Un rango o una desviación mayor significa tiempos menos predecibles."
+     },
+     {
+      "q": "¿Cuál es el rango del conjunto de datos 15, 22, 9, 30, 18?",
+      "opts": [
+       "9",
+       "15",
+       "21",
+       "30"
+      ],
+      "ans": 2,
+      "exp": "Rango = dato mayor − dato menor = 30 − 9 = 21. No hace falta ordenar todos los datos: basta con encontrar el máximo y el mínimo."
+     },
+     {
+      "q": "Si a cada dato de un conjunto se le suma 5, ¿qué pasa con la media y con la desviación estándar?",
+      "opts": [
+       "Las dos aumentan en 5.",
+       "La media aumenta en 5 y la desviación estándar no cambia.",
+       "La media no cambia y la desviación estándar aumenta en 5.",
+       "Ninguna de las dos cambia."
+      ],
+      "ans": 1,
+      "exp": "Todos los datos se corren 5 unidades, así que la media también sube 5. Pero las distancias entre cada dato y la media siguen siendo las mismas, por eso la desviación estándar no cambia."
+     }
+    ]
+   },
+   "cuartiles": {
+    "tagClass": "badge-mat",
+    "title": "Cuartiles, Percentiles y Diagramas de Caja",
+    "tag": "Estadística",
+    "def": "Los <strong>cuartiles</strong> dividen los datos ordenados en cuatro partes con la misma cantidad de datos. Son útiles cuando hay valores extremos y se representan en el <strong>diagrama de caja</strong>.",
+    "points": [
+     "Primero se ordenan los datos de menor a mayor",
+     "Q1: deja por debajo el 25 % de los datos",
+     "Q2: es la mediana; deja por debajo el 50 %",
+     "Q3: deja por debajo el 75 % de los datos",
+     "Rango intercuartílico (RIC) = Q3 − Q1: mide la dispersión del 50 % central",
+     "Percentil 90: valor que supera al 90 % de los datos (así se interpreta tu puesto en el ICFES)"
+    ],
+    "table": {
+     "headers": [
+      "Parte del diagrama de caja",
+      "Qué representa"
+     ],
+     "rows": [
+      [
+       "Bigote izquierdo",
+       "Del valor mínimo a Q1 (el 25 % más bajo)"
+      ],
+      [
+       "Caja",
+       "De Q1 a Q3 (el 50 % central)"
+      ],
+      [
+       "Línea dentro de la caja",
+       "La mediana (Q2)"
+      ],
+      [
+       "Bigote derecho",
+       "De Q3 al valor máximo (el 25 % más alto)"
+      ]
+     ]
+    },
+    "mnemonic": "🧠 \"Cuartil = cuarta parte\": Q1 → 25 %, Q2 → 50 %, Q3 → 75 %. La caja guarda la mitad central de los datos.",
+    "formulas": [
+     "RIC = Q3 − Q1",
+     "Posición de la mediana con n datos ordenados: (n + 1) / 2"
+    ],
+    "examples": [
+     "<strong>Estaturas de 7 estudiantes (cm):</strong> 150, 155, 158, 160, 163, 168, 172. La mediana (Q2) es 160; Q1 es 155 y Q3 es 168, que son las medianas de cada mitad.",
+     "<strong>Puntaje ICFES:</strong> estar en el percentil 80 significa que tu puntaje fue mayor que el del 80 % de los evaluados."
+    ],
+    "quiz": [
+     {
+      "q": "Las edades de los 9 integrantes de un equipo, ordenadas, son: 15, 16, 16, 17, 18, 19, 21, 22, 25. ¿Cuál es la mediana?",
+      "opts": [
+       "16",
+       "17",
+       "18",
+       "19"
+      ],
+      "ans": 2,
+      "exp": "Con 9 datos ordenados, la mediana ocupa la posición (9 + 1) ÷ 2 = 5. El quinto dato es 18."
+     },
+     {
+      "q": "En un diagrama de caja de los puntajes de un curso, Q1 = 220 y Q3 = 290. ¿Qué se puede afirmar?",
+      "opts": [
+       "El 50 % de los estudiantes obtuvo entre 220 y 290 puntos.",
+       "El 25 % de los estudiantes obtuvo exactamente 220 puntos.",
+       "El promedio del curso es 255 puntos.",
+       "Ningún estudiante obtuvo menos de 220 puntos."
+      ],
+      "ans": 0,
+      "exp": "Entre Q1 y Q3 está el 50 % central de los datos. El 25 % está por debajo de 220, no exactamente en 220, y el diagrama de caja no muestra el promedio."
+     },
+     {
+      "q": "Un estudiante quedó en el percentil 70 de su colegio. ¿Qué significa?",
+      "opts": [
+       "Respondió bien el 70 % de las preguntas.",
+       "Su puntaje fue de 70 puntos.",
+       "Su puntaje superó al de aproximadamente el 70 % de los estudiantes del colegio.",
+       "El 70 % de los estudiantes obtuvo más puntaje que él."
+      ],
+      "ans": 2,
+      "exp": "El percentil indica posición, no cantidad de aciertos: estar en el percentil 70 es quedar por encima de cerca del 70 % del grupo."
+     }
+    ]
+   },
+   "conteo": {
+    "tagClass": "badge-mat",
+    "title": "Técnicas de Conteo",
+    "tag": "Estadística",
+    "def": "Antes de calcular una probabilidad muchas veces hay que <strong>contar</strong> cuántos casos posibles hay. El principio multiplicativo, las permutaciones y las combinaciones permiten contarlos sin escribirlos todos.",
+    "points": [
+     "Principio multiplicativo: si una elección tiene m opciones y otra tiene n, juntas tienen m · n",
+     "Permutación: importa el orden (puestos, claves, placas)",
+     "Combinación: NO importa el orden (comités, grupos, equipos)",
+     "Factorial: n! = n · (n − 1) · … · 1. Ejemplo: 4! = 24",
+     "Si no se pueden repetir elementos, las opciones disminuyen en cada paso"
+    ],
+    "table": {
+     "headers": [
+      "Pregunta clave",
+      "Se usa",
+      "Ejemplo"
+     ],
+     "rows": [
+      [
+       "¿Importa el orden?",
+       "Permutación",
+       "Elegir presidente y tesorero de un curso"
+      ],
+      [
+       "¿No importa el orden?",
+       "Combinación",
+       "Escoger 3 estudiantes para una exposición"
+      ],
+      [
+       "¿Son decisiones independientes?",
+       "Principio multiplicativo",
+       "Camisa × pantalón × zapatos"
+      ]
+     ]
+    },
+    "mnemonic": "🧠 \"Orden importa → permuta; orden no importa → combina\". Si cambiar el orden da un resultado distinto, es permutación.",
+    "formulas": [
+     "Principio multiplicativo: m · n · …",
+     "Permutaciones de n elementos tomados de r en r: P = n! / (n − r)!",
+     "Combinaciones de n elementos tomados de r en r: C = n! / [r! · (n − r)!]"
+    ],
+    "examples": [
+     "<strong>Placas:</strong> si una placa tiene 3 letras (de 26) y 3 dígitos (de 10), con repetición, hay 26³ · 10³ = 17.576.000 placas posibles.",
+     "<strong>Comité:</strong> para escoger 2 representantes entre 5 estudiantes hay C = 5! / (2! · 3!) = 10 parejas posibles."
+    ],
+    "quiz": [
+     {
+      "q": "Un restaurante ofrece 3 sopas, 4 platos fuertes y 2 postres. ¿Cuántos almuerzos distintos de sopa, plato fuerte y postre se pueden armar?",
+      "opts": [
+       "9",
+       "12",
+       "24",
+       "36"
+      ],
+      "ans": 2,
+      "exp": "Por el principio multiplicativo: 3 · 4 · 2 = 24 almuerzos. Sumar (3 + 4 + 2 = 9) es un error frecuente."
+     },
+     {
+      "q": "Con los dígitos 1, 3, 5, 7 y 9, sin repetir ninguno, ¿cuántos números de tres cifras se pueden formar?",
+      "opts": [
+       "15",
+       "60",
+       "125",
+       "243"
+      ],
+      "ans": 1,
+      "exp": "Hay 5 opciones para la primera cifra, 4 para la segunda y 3 para la tercera: 5 · 4 · 3 = 60. Si se pudieran repetir serían 5³ = 125."
+     },
+     {
+      "q": "Un profesor debe escoger 3 de sus 6 estudiantes para una exposición. ¿Por qué se usa una combinación y no una permutación para contar los grupos posibles?",
+      "opts": [
+       "Porque hay más estudiantes que puestos.",
+       "Porque el grupo es el mismo sin importar el orden en que se escojan los estudiantes.",
+       "Porque cada estudiante puede escogerse dos veces.",
+       "Porque las combinaciones siempre dan resultados mayores."
+      ],
+      "ans": 1,
+      "exp": "Escoger a Ana, Beto y Carla forma el mismo grupo que escoger a Carla, Ana y Beto. Cuando el orden no cambia el resultado, se usa combinación."
+     }
+    ]
+   },
+   "correlacion": {
+    "tagClass": "badge-mat",
+    "title": "Diagramas de Dispersión y Correlación",
+    "tag": "Estadística",
+    "def": "Un <strong>diagrama de dispersión</strong> muestra parejas de datos como puntos para ver si dos variables están relacionadas. La <strong>correlación</strong> indica qué tan fuerte es esa relación lineal y en qué sentido.",
+    "points": [
+     "Correlación positiva: cuando una variable aumenta, la otra también tiende a aumentar",
+     "Correlación negativa: cuando una variable aumenta, la otra tiende a disminuir",
+     "Sin correlación: los puntos no siguen ningún patrón",
+     "El coeficiente r va de −1 a 1: cerca de 1 o de −1 es fuerte; cerca de 0 es débil",
+     "Correlación NO implica causalidad: dos variables pueden moverse juntas por una tercera causa"
+    ],
+    "table": {
+     "headers": [
+      "Valor de r",
+      "Interpretación"
+     ],
+     "rows": [
+      [
+       "r ≈ 1",
+       "Correlación positiva fuerte"
+      ],
+      [
+       "r ≈ 0,5",
+       "Correlación positiva moderada"
+      ],
+      [
+       "r ≈ 0",
+       "No hay correlación lineal"
+      ],
+      [
+       "r ≈ −1",
+       "Correlación negativa fuerte"
+      ]
+     ]
+    },
+    "mnemonic": "🧠 \"Juntos no es culpables\": que dos cosas suban al mismo tiempo no prueba que una cause la otra.",
+    "examples": [
+     "<strong>Horas de estudio y puntaje:</strong> si los puntos suben de izquierda a derecha, a más horas de estudio, mayor puntaje (correlación positiva).",
+     "<strong>Helados y ahogamientos:</strong> en temporada de calor aumentan los dos, pero ninguno causa el otro: ambos dependen del clima."
+    ],
+    "quiz": [
+     {
+      "q": "Un estudio encontró que, a mayor número de horas frente a pantallas, menor número de horas de sueño. ¿Qué tipo de correlación hay entre esas variables?",
+      "opts": [
+       "Positiva.",
+       "Negativa.",
+       "Nula.",
+       "Positiva perfecta."
+      ],
+      "ans": 1,
+      "exp": "Cuando una variable aumenta y la otra disminuye, la correlación es negativa."
+     },
+     {
+      "q": "El coeficiente de correlación entre la estatura y la talla de zapato de un grupo es r = 0,92. ¿Qué indica este valor?",
+      "opts": [
+       "Las personas más altas tienden a usar zapatos de talla mayor.",
+       "La estatura causa el tamaño del pie.",
+       "El 92 % de las personas usa la misma talla.",
+       "No existe relación entre las dos variables."
+      ],
+      "ans": 0,
+      "exp": "Un r cercano a 1 indica una correlación positiva fuerte: las dos variables tienden a crecer juntas. El coeficiente no es un porcentaje de personas ni demuestra que una variable cause la otra."
+     },
+     {
+      "q": "Un periódico afirma: \"En los municipios con más bibliotecas hay más accidentes de tránsito; por tanto, las bibliotecas causan accidentes\". ¿Cuál es el error de este razonamiento?",
+      "opts": [
+       "Confunde correlación con causalidad: las dos variables pueden depender del tamaño de la población.",
+       "Los datos de accidentes nunca son confiables.",
+       "Las bibliotecas reducen los accidentes.",
+       "La correlación entre las variables debería ser negativa."
+      ],
+      "ans": 0,
+      "exp": "Los municipios más poblados tienen más bibliotecas y también más carros. La población es una tercera variable que explica la relación; las bibliotecas no causan los accidentes."
+     }
+    ]
+   },
+   "muestreo": {
+    "tagClass": "badge-mat",
+    "title": "Encuestas, Población y Muestra",
+    "tag": "Estadística",
+    "def": "Para conocer la opinión o las características de un grupo grande casi nunca se pregunta a todos: se escoge una <strong>muestra</strong>. Las conclusiones solo son confiables si la muestra representa bien a la población.",
+    "points": [
+     "Población: todo el grupo que se quiere estudiar",
+     "Muestra: parte de la población a la que realmente se le pregunta",
+     "Muestra representativa: tiene las mismas características de la población (edades, zonas, géneros…)",
+     "Sesgo: error que aparece cuando la muestra favorece a un grupo, por ejemplo, encuestar solo a quienes tienen internet",
+     "Variable cualitativa: describe una cualidad (color, opinión). Variable cuantitativa: se mide con números (edad, estatura)"
+    ],
+    "table": {
+     "headers": [
+      "Situación",
+      "¿Muestra adecuada?",
+      "Por qué"
+     ],
+     "rows": [
+      [
+       "Preguntar por el transporte escolar solo a quienes llegan en bus",
+       "No",
+       "Deja por fuera a quienes caminan o llegan en moto"
+      ],
+      [
+       "Escoger al azar 5 estudiantes de cada curso",
+       "Sí",
+       "Todos los cursos quedan representados"
+      ],
+      [
+       "Encuesta voluntaria en redes sociales",
+       "Con cuidado",
+       "Responden sobre todo los más interesados"
+      ]
+     ]
+    },
+    "mnemonic": "🧠 \"La muestra es una foto pequeña de la población\": si en la foto falta un grupo, la conclusión sale torcida.",
+    "examples": [
+     "<strong>Encuestas del DANE:</strong> no visitan todos los hogares del país, sino una muestra que representa regiones, zonas urbanas y rurales.",
+     "<strong>Elegir el menú del restaurante escolar:</strong> si solo se pregunta a los de grado 11, el resultado no representa a todo el colegio."
+    ],
+    "quiz": [
+     {
+      "q": "Un colegio quiere saber qué deporte prefieren sus 600 estudiantes. ¿Cuál de estas muestras es más representativa?",
+      "opts": [
+       "Los 30 estudiantes del equipo de fútbol.",
+       "Los estudiantes de grado 11 que llegan temprano.",
+       "Sesenta estudiantes escogidos al azar, diez de cada grado de 6.° a 11.°.",
+       "Los primeros 60 estudiantes que respondan en el grupo de WhatsApp del colegio."
+      ],
+      "ans": 2,
+      "exp": "La muestra al azar y repartida por grados incluye a todo tipo de estudiantes. Las demás favorecen a un grupo: futbolistas, grado 11 o quienes están más pendientes del celular."
+     },
+     {
+      "q": "En una encuesta a 200 personas, el 35 % prefiere al candidato X. ¿Cuántas personas prefieren al candidato X?",
+      "opts": [
+       "35",
+       "70",
+       "100",
+       "165"
+      ],
+      "ans": 1,
+      "exp": "35 % de 200 = 0,35 × 200 = 70 personas. El valor 165 corresponde a quienes NO lo prefieren."
+     },
+     {
+      "q": "Una persona quiere abrir una tienda de jugos en su barrio y pregunta solo a sus familiares qué sabor prefieren. ¿Cuál es la principal debilidad de esa encuesta?",
+      "opts": [
+       "Que el número de familiares es muy grande.",
+       "Que las respuestas no se pueden organizar en una tabla.",
+       "Que los familiares pueden tener gustos parecidos entre sí y no representar a los posibles clientes del barrio.",
+       "Que las encuestas no sirven para tomar decisiones."
+      ],
+      "ans": 2,
+      "exp": "La muestra está sesgada: los familiares no representan a todos los vecinos que podrían comprar jugos. Habría que preguntar a personas de distintas cuadras, edades y horarios."
+     }
+    ]
    }
   },
   "calc": {
@@ -6585,75 +7705,95 @@ const DB = {
      }
     ]
    },
-   "limite_derivada": {
-    "title": "Introducción a Límites y Derivadas",
-    "tag": "Precálculo",
+   "exponenciales": {
     "tagClass": "badge-mat",
-    "def": "El <strong>límite</strong> describe el comportamiento de una función cuando la variable se acerca a un valor. La <strong>derivada</strong> f'(x) mide la tasa de cambio instantánea de una función y corresponde a la pendiente de la recta tangente.",
+    "title": "Funciones Exponenciales y Logarítmicas",
+    "tag": "Precálculo",
+    "def": "Una <strong>función exponencial</strong> describe algo que crece o decrece multiplicándose por el mismo factor en cada periodo: poblaciones, ahorros, contagios. El <strong>logaritmo</strong> responde la pregunta inversa: ¿a qué exponente hay que elevar la base para obtener un número?",
     "points": [
-     "Límite: lím(x→a) f(x) = L significa que f(x) se acerca a L cuando x se acerca a a",
-     "Si f(a) existe y es igual al límite, la función es continua en a",
-     "Derivada: f'(x) = lím(h→0) [f(x+h)−f(x)]/h",
-     "Reglas básicas: (cte)'=0; (xⁿ)'=nxⁿ⁻¹; (cf)'=cf'; (f+g)'=f'+g'",
-     "Interpretación: si f(t) es posición, f'(t) es velocidad; si f(t) es velocidad, f'(t) es aceleración"
+     "Forma general: f(x) = a · bˣ, con b > 0 y b ≠ 1",
+     "Si b > 1 la función crece; si 0 < b < 1, decrece",
+     "El crecimiento lineal SUMA lo mismo en cada periodo; el exponencial MULTIPLICA por lo mismo",
+     "log<sub>b</sub>(y) = x significa que bˣ = y. Ejemplo: log₂(8) = 3 porque 2³ = 8",
+     "Duplicarse en cada periodo: 1, 2, 4, 8, 16… corresponde a f(x) = 2ˣ"
     ],
     "table": {
      "headers": [
-      "Función",
-      "Derivada",
-      "Regla"
+      "Periodo",
+      "Lineal (+100)",
+      "Exponencial (×2)"
      ],
      "rows": [
       [
-       "f(x) = c (constante)",
-       "f'(x) = 0",
-       "Derivada de constante"
+       "0",
+       "100",
+       "100"
       ],
       [
-       "f(x) = xⁿ",
-       "f'(x) = nxⁿ⁻¹",
-       "Regla de la potencia"
+       "1",
+       "200",
+       "200"
       ],
       [
-       "f(x) = cx^n",
-       "f'(x) = cnxⁿ⁻¹",
-       "Constante multiplicativa"
+       "2",
+       "300",
+       "400"
       ],
       [
-       "f(x) = sin(x)",
-       "f'(x) = cos(x)",
-       "Trigonométrica"
+       "3",
+       "400",
+       "800"
       ],
       [
-       "f(x) = eˣ",
-       "f'(x) = eˣ",
-       "Exponencial natural"
+       "4",
+       "500",
+       "1.600"
       ]
      ]
     },
-    "mnemonic": "🧠 Regla de la potencia: \"baja el exponente y resta 1\". f(x) = x⁵ → f'(x) = 5x⁴.",
+    "mnemonic": "🧠 \"Lineal SUMA, exponencial MULTIPLICA\": si la diferencia entre datos seguidos es constante, es lineal; si el cociente es constante, es exponencial.",
+    "formulas": [
+     "f(x) = a · bˣ",
+     "Crecimiento porcentual: f(t) = a · (1 + r)ᵗ",
+     "log<sub>b</sub>(y) = x  ⟺  bˣ = y"
+    ],
+    "examples": [
+     "<strong>Bacterias:</strong> un cultivo de 50 bacterias que se duplica cada hora tendrá 50 · 2⁵ = 1.600 bacterias a las 5 horas.",
+     "<strong>Depreciación:</strong> una moto de $8.000.000 que pierde el 20 % de su valor cada año vale 8.000.000 · 0,8ᵗ; después de 2 años vale $5.120.000."
+    ],
     "quiz": [
      {
-      "q": "¿Cuál es la derivada de f(x) = 3x⁴ − 2x² + 5?",
+      "q": "Una población de bacterias se duplica cada hora. Si al inicio hay 100, ¿cuántas habrá después de 4 horas?",
       "opts": [
-       "12x³ − 4x",
-       "12x³ − 4x + 5",
-       "3x³ − 2x",
-       "12x⁴ − 4x²"
+       "400",
+       "800",
+       "1.600",
+       "3.200"
       ],
-      "ans": 0,
-      "exp": "Aplicando la regla de la potencia término a término: (3x⁴)'=12x³, (−2x²)'=−4x, (5)'=0. Por lo tanto f'(x) = 12x³ − 4x."
+      "ans": 2,
+      "exp": "100 · 2⁴ = 100 · 16 = 1.600. El valor 400 sale de pensar que crece de forma lineal (sumando 100 cada hora)."
      },
      {
-      "q": "La posición de un objeto es s(t) = t² + 3t metros en el segundo t. ¿Cuál es su velocidad en t = 2?",
+      "q": "Una tabla muestra los valores 3, 6, 12 y 24 para x = 0, 1, 2 y 3. ¿Qué función los representa?",
       "opts": [
-       "10 m/s",
-       "7 m/s",
-       "4 m/s",
-       "14 m/s"
+       "f(x) = 3x + 3",
+       "f(x) = 3 · 2ˣ",
+       "f(x) = 6x",
+       "f(x) = x² + 3"
       ],
       "ans": 1,
-      "exp": "La velocidad es la derivada de la posición: s'(t) = 2t + 3. En t=2: s'(2) = 2(2)+3 = 4+3 = 7 m/s."
+      "exp": "Cada valor es el doble del anterior, así que es exponencial con base 2 y valor inicial 3: f(0) = 3, f(1) = 6, f(2) = 12, f(3) = 24. Las otras funciones fallan desde x = 0 o x = 2."
+     },
+     {
+      "q": "¿Cuál es el valor de log₃(81)?",
+      "opts": [
+       "3",
+       "4",
+       "9",
+       "27"
+      ],
+      "ans": 1,
+      "exp": "log₃(81) es el exponente al que hay que elevar 3 para obtener 81: 3⁴ = 81, por lo tanto log₃(81) = 4."
      }
     ]
    }
@@ -6793,7 +7933,7 @@ const DB = {
 const STATE = {
   points: 0,
   done: {
-    'cn-bio':{}, 'cn-quim':{}, 'cn-ecol':{},
+    'cn-bio':{}, 'cn-quim':{}, 'cn-fis':{}, 'cn-ecol':{},
     'cs-hist':{}, 'cs-geo':{}, 'cs-civil':{}, 'cs-econ':{},
     'lc-comp':{}, 'lc-anal':{}, 'lc-crit':{}, 'lc-tex':{},
     'en-voc':{}, 'en-gram':{}, 'en-read':{}, 'en-list':{},
@@ -6806,8 +7946,8 @@ const STATE = {
 // ── SUBJECT CONFIG ─────────────────────────────────────
 const SUBJECT_CONFIG = {
   cn: {
-    color:'var(--cn)', areas:['bio','quim','ecol'],
-    areaLabels:{ bio:'Biología', quim:'Química', ecol:'Ecología' }
+    color:'var(--cn)', areas:['bio','quim','fis','ecol'],
+    areaLabels:{ bio:'Biología', quim:'Química', fis:'Física', ecol:'Ecología' }
   },
   cs: {
     color:'var(--cs)', areas:['hist','geo','civil','econ'],
@@ -6915,6 +8055,15 @@ function buildAllTopicGrids() {
     { key:'acidos',    icon:'🧪', title:'Ácidos y Bases',      sub:'pH, neutralización' },
     { key:'materia',   icon:'⚛️', title:'Estructura del Átomo',sub:'Protones, neutrones, electrones' }
   ]);
+  buildTopicGrid('cn', 'fis', [
+    { key:'movimiento', icon:'🏃', title:'Movimiento', sub:'Velocidad, aceleración, gráficas' },
+    { key:'fuerzas', icon:'🧲', title:'Fuerzas y Leyes de Newton', sub:'Inercia, F = m·a, acción y reacción' },
+    { key:'energia', icon:'⚡', title:'Energía y Potencia', sub:'Cinética, potencial, transformaciones' },
+    { key:'choques', icon:'💥', title:'Choques', sub:'Cantidad de movimiento, impulso' },
+    { key:'calor', icon:'🌡️', title:'Calor y Temperatura', sub:'Transferencia, dilatación, cambios de fase' },
+    { key:'ondas', icon:'🌊', title:'Ondas, Sonido y Luz', sub:'Frecuencia, reflexión, refracción' },
+    { key:'electricidad', icon:'🔌', title:'Electricidad', sub:'Ley de Ohm, serie y paralelo' }
+  ]);
   buildTopicGrid('cn', 'ecol', [
     { key:'ecosistema',icon:'🌍', title:'Ecosistemas',         sub:'Factores bióticos y abióticos' },
     { key:'cadena',    icon:'🔄', title:'Cadenas Tróficas',    sub:'Productores, consumidores' },
@@ -7001,12 +8150,17 @@ function buildAllTopicGrids() {
   buildTopicGrid('mat', 'est', [
     { key:'estadistica',  icon:'📊', title:'Estadística Descriptiva', sub:'Media, mediana, moda, dispersión' },
     { key:'probabilidad', icon:'🎲', title:'Probabilidad', sub:'Eventos, complemento, reglas' },
-    { key:'graficas',     icon:'📉', title:'Lectura de Gráficas y Tablas', sub:'Barras, torta, histograma' }
+    { key:'graficas',     icon:'📉', title:'Lectura de Gráficas y Tablas', sub:'Barras, torta, histograma' },
+    { key:'dispersion', icon:'↔️', title:'Medidas de Dispersión', sub:'Rango, varianza, desviación estándar' },
+    { key:'cuartiles', icon:'📦', title:'Cuartiles y Diagramas de Caja', sub:'Q1, Q2, Q3, percentiles' },
+    { key:'conteo', icon:'🔢', title:'Técnicas de Conteo', sub:'Principio multiplicativo, combinaciones' },
+    { key:'correlacion', icon:'📈', title:'Correlación', sub:'Diagramas de dispersión, causalidad' },
+    { key:'muestreo', icon:'🗳️', title:'Encuestas y Muestras', sub:'Población, muestra, sesgo' }
   ]);
   buildTopicGrid('mat', 'calc', [
     { key:'funciones_avanzadas', icon:'🔗', title:'Composición e Inversa', sub:'f∘g, función inversa' },
     { key:'sucesiones',   icon:'🔢', title:'Sucesiones Aritméticas y Geométricas', sub:'Término n, sumas' },
-    { key:'limite_derivada', icon:'∂', title:'Límites y Derivadas', sub:'Tasa de cambio, regla de la potencia' }
+    { key:'exponenciales', icon:'📈', title:'Exponenciales y Logaritmos', sub:'Crecimiento, decrecimiento, log' }
   ]);
 }
 
